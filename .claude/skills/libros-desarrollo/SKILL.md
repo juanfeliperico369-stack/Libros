@@ -1,8 +1,8 @@
 ---
 name: libros-desarrollo
-description: Trabajar en Like Libros (repositorio Libros), la app de lectura de Infinite Tree para Android y web. Cubre el mapa del código, las leyes de la lectura, cómo se abre un archivo, cómo se preparan lugares y personajes, los grabados, el lector, el narrador, el servicio de Android, las pruebas y el relevo. Úsala antes de cambiar cualquier archivo de ese repositorio.
+description: Trabajar en Like Book (repositorio Libros), la app de lectura de Infinite Tree para Android y web. Cubre el mapa del código, las leyes de la lectura, cómo se abre un archivo, cómo se preparan lugares y personajes, los grabados, el lector, el narrador, el servicio de Android, las pruebas y el relevo. Úsala antes de cambiar cualquier archivo de ese repositorio.
 ---
-# Like Libros: cómo se trabaja
+# Like Book: cómo se trabaja
 Vanilla JS en módulos que `tools/construir.mjs` une en un solo HTML. Sin librerías ni servidor.
 
 ## Reglas del código
