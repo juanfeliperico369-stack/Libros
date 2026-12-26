@@ -27,6 +27,11 @@ Vanilla JS en módulos que `tools/construir.mjs` une en un solo HTML. Sin librer
 ## Lo que la persona corrige
 Va en la ficha del libro y manda sobre lo deducido: `l.mano[c] = [lugar, noche]` y `l.gente[clave] = { n, u, x, v, t }` (nombre, unida con, no es personaje, voz, tono). Lo aplican `corregirLugar`, `arreglarGente` y `darVoz`. Si cambias `LUGARES`, sube `MIRADA` en `estado.js`: los libros viejos se vuelven a mirar al abrirlos.
 
+## Otras pantallas
+- `ES_TV` (`base.js`) dice si es una TV; para probar en el navegador, `?tv` y 960 × 540. Las teclas pasan por `conControl` (`app.js`) y el foco por `mando.js`. En la TV todo se debe alcanzar con cuatro flechas, OK y Atrás.
+- «Una frase» y «En grande» van frase por frase: pregunta con `enFrase()`, no comparando `modo`.
+- Recibir por wifi: `Recibidor.java` sirve `web/recibir.html` y manda el archivo por `/entrada/<n>`. El letrero de la TV: `node tools/letrero.mjs`, también si cambia el nombre.
+
 ## El nombre de la app
 Solo en `package.json`, en `nombre`. En el código se escribe `__NOMBRE__`.
 

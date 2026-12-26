@@ -1,5 +1,5 @@
 // El estado de la app. Lo que se guarda se guarda en el equipo, en almacen.js.
-import { claveDia } from './base.js';
+import { ES_TV, claveDia } from './base.js';
 import { db } from './almacen.js';
 import { LUGARES, mapaDe } from './preparar.js';
 import { anotar } from './metricas.js';
@@ -8,7 +8,7 @@ export const AJUSTES_BASE = { tema: 'auto', papel: 'libro', letra: 'libro', cuer
 export const S = { libros: [], notas: [], dias: [], ajustes: { ...AJUSTES_BASE }, avisos: null };
 /** Un ajuste guardado o importado solo entra si existe y es del mismo tipo. Pura. */
 export const limpiarAjustes = (a) => Object.fromEntries(Object.entries(a || {}).filter(([k, v]) => k in AJUSTES_BASE && typeof v === typeof AJUSTES_BASE[k] && v !== null));
-export async function cargar() { const [l, n, d, a] = await Promise.all([db.todas('libros'), db.todas('notas'), db.todas('dias'), db.leer('varios', 'ajustes')]); S.libros = l; S.notas = n; S.dias = d; if (!a) S.ajustes.cuerpo = Math.round(20 * Math.min(1.6, window.LB_ESCALA || 1)); Object.assign(S.ajustes, limpiarAjustes(a)); navigator.storage?.persist?.().catch(() => {}); }
+export async function cargar() { const [l, n, d, a] = await Promise.all([db.todas('libros'), db.todas('notas'), db.todas('dias'), db.leer('varios', 'ajustes')]); S.libros = l; S.notas = n; S.dias = d; if (!a) S.ajustes.cuerpo = Math.round(20 * Math.min(1.6, window.LB_ESCALA || 1)); if (!a && ES_TV) Object.assign(S.ajustes, { modo: 'sala', cuerpo: 27, tema: 'noche', sonido: true, estante: 'caratulas' }); Object.assign(S.ajustes, limpiarAjustes(a)); navigator.storage?.persist?.().catch(() => {}); }
 export const guardarAjustes = () => db.guardar('varios', { ...S.ajustes }, 'ajustes');
 export const libroDe = (id) => S.libros.find((l) => l.id === id);
 export const notasDe = (id) => S.notas.filter((n) => n.l === id).sort((a, b) => a.c - b.c || a.b - b.b || a.o - b.o);

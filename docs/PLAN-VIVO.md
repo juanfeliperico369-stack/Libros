@@ -23,6 +23,14 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ✅ 1.1.0 · Notas al pie en una hoja (EPUB, Word, HTML) y tablas de verdad
 - ✅ 1.1.0 · El nombre de la app vive en un solo lugar (`package.json`)
 - ✅ Nombre definitivo: **Like Libros** (el autor, 26-dic). «Like Book» se descartó: «Likebook» es marca de lectores electrónicos
+- ✅ 1.2.0 · **En la TV** (Android TV y Google TV): sale en el inicio con su letrero, se maneja con el control remoto y no necesita pantalla táctil
+- ✅ 1.2.0 · **En grande:** el grabado del lugar llena la pantalla y la frase va abajo, con el nombre de quien habla. Sirve en todos los equipos; en la TV viene puesto
+- ✅ 1.2.0 · **Recibir un libro** de otro equipo por el wifi, con un código QR y sin internet (Android)
+- ✅ 1.2.0 · Celular acostado, plegable abierto, pantalla chica y tinta electrónica
+- ⏳ Probarla en una TV de verdad (Android TV o Google TV)
+- ⏳ Samsung (Tizen) y LG (webOS): son otras tiendas y otros paquetes; piden cuenta de desarrollador en cada una
+- ⏳ Pasar un libro con su avance del celular a la TV y de vuelta, sin cuenta
+- ⏳ Like Music en la TV: el control remoto (`mando.js`) ya sirve de base
 - ⏳ Más grabados distintos por lugar
 
 ## 1.2 · Hermana de Like Music

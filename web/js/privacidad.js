@@ -2,6 +2,7 @@
 export const PRIVACIDAD = [
   ['Tus libros no salen de aquí', 'Los libros, las citas, las notas y las horas de lectura se guardan en este equipo. __NOMBRE__ no tiene servidor, ni cuentas, ni anuncios, ni mide lo que haces.'],
   ['Lo único que puede salir', 'Cuando tocas «Significado» y después «Buscar en Wikcionario», viaja esa palabra a Wikcionario. Si escoges una voz marcada «en línea», el texto que se lee va a la empresa que hace esa voz. Las dos cosas son opcionales.'],
+  ['De un equipo a otro', 'Si mandas un libro del celular a la TV, pasa directo por tu wifi, sin internet. El equipo que recibe solo escucha mientras muestra el código y un minuto más, y solo acepta a quien lo tenga. Hazlo en el wifi de tu casa, no en uno público.'],
   ['Las copias', 'Una copia es un archivo que guardas donde quieras. Lleva el texto de tus libros y tus notas: cuídalo como cuidas los libros.'],
   ['Los permisos', 'En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. No se pide ver tus archivos: solo llega el que tú escojas.'],
   ['Borrar', 'Quitar un libro borra su texto, sus citas y sus imágenes. Desinstalar la app borra todo.'],

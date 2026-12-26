@@ -1,4 +1,4 @@
-# Relevo de Like Libros (26-dic-2026, versión 1.1.0)
+# Relevo de Like Libros (26-dic-2026, versión 1.2.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Libros** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -25,6 +25,7 @@
 | Narrador (web y Android) | ✅ en web con voz simulada · ⏳ en celular |
 | Citas, notas, tarjetas, búsqueda, estadísticas, copia | ✅ |
 | Corregir lugares y personajes, voz por personaje, notas al pie, tablas | ✅ 1.1.0 |
+| TV, modo «En grande», recibir por wifi, otros formatos | ✅ 1.2.0; ⏳ sin probar en una TV |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -37,6 +38,7 @@ La muestra web es una página privada del autor en claude.ai (se arma con `node 
 - El modo de una frase con TalkBack.
 
 - Los cinco sonidos y las voces por personaje de la 1.1.
+- La 1.2 en una TV: el control remoto, los botones de reproducir y recibir un libro por wifi se probaron en Chromium y en Java suelto, no en un aparato.
 
 ## Decisiones tomadas mientras el autor contesta
 - **Los libros abiertos en la 1.0** aprenden solos los lugares nuevos. Para ver sus notas al pie y sus tablas hay que volver a abrir el archivo: se conserva por dónde iba, las citas y lo corregido.

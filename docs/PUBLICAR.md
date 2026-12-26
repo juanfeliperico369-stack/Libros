@@ -11,4 +11,4 @@ Sin ellas compila igual, sin firmar.
 3. Seguridad de los datos: no recoge ni comparte nada. Declarar el servicio en primer plano de tipo «reproducción multimedia»: el narrador.
 4. Cuentas personales nuevas: prueba cerrada con 12 personas durante 14 días.
 ## La web
-GitHub Pages con el contenido de `dist/`. Falta que el autor la active.
+GitHub Pages con el contenido de `dist/`. Sale sola desde `main` cuando el autor la active: Settings, Pages, Source: GitHub Actions. Hasta entonces ese paso se salta.
