@@ -1,4 +1,4 @@
-# Like Book
+# Like Libros
 
 **Abres tu libro y la app te lo prepara: cómo se ve, cómo suena, cómo se siente y qué lo rodea. Sin anuncios y sin sacar el libro de tu equipo.**
 
@@ -12,7 +12,7 @@ App de lectura para Android y web, de Infinite Tree. El repositorio se llama `Li
 
 ```bash
 npm run -s construir   # dist/index.html, un solo archivo, y los recursos de Android
-npm run -s prueba      # 19 pruebas, menos de dos segundos
+npm run -s prueba      # 23 pruebas, menos de dos segundos
 ```
 
 Para trabajar aquí: `CLAUDE.md`, y después `docs/RELEVO.md`.

@@ -1,4 +1,4 @@
-# Instrucciones para agentes (Claude, Codex, Gemini, Antigravity, Cursor…) · Like Book
+# Instrucciones para agentes (Claude, Codex, Gemini, Antigravity, Cursor…) · Like Libros
 Lee en este orden:
 1. `docs/RELEVO.md`: el prompt de relevo, las reglas del autor, el estado y lo que no se ha probado;
 2. `docs/PLAN-VIVO.md`: cada pedido con su estado y las fases;

@@ -1,6 +1,4 @@
 <resources>
-    <string name="app" translatable="false">Like Book</string>
-    <string name="abrir">Leer en Like Book</string>
     <string name="canal">Narrador</string>
     <string name="antes">Frase anterior</string><string name="pausar">Pausar</string><string name="seguir">Seguir</string><string name="otra">Frase siguiente</string>
     <color name="fondo">#EEF1EE</color><color name="icono_fondo">#D4213A</color>

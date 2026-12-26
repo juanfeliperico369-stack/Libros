@@ -1,4 +1,4 @@
-# Plan vivo de Like Book
+# Plan vivo de Like Libros
 Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 
 ## 1.0 · Tu libro, preparado
@@ -16,10 +16,14 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ⏳ Probar en celular, tableta y iPhone
 
 ## 1.1 · Lo que lo rodea
-- ⏳ Corregir el lugar de un capítulo y el nombre de un personaje
-- ⏳ Más lugares (hospital, escuela, mercado, cárcel, espacio) y más grabados por lugar
-- ⏳ Voz por personaje escogida por la persona
-- ⏳ Notas al pie dentro de la hoja; tablas
+- ✅ 1.1.0 · Corregir el lugar de un capítulo (tocar el grabado, o desde el índice) y si es de noche
+- ✅ 1.1.0 · Ficha de cada personaje: nombre, lo que ha dicho, unir dos nombres, separarlos, quitarlo
+- ✅ 1.1.0 · Voz y tono por personaje
+- ✅ 1.1.0 · Escuela, hospital, mercado, cárcel y espacio: palabras, grabado, luz y sonido. Son catorce lugares
+- ✅ 1.1.0 · Notas al pie en una hoja (EPUB, Word, HTML) y tablas de verdad
+- ✅ 1.1.0 · El nombre de la app vive en un solo lugar (`package.json`)
+- ✅ Nombre definitivo: **Like Libros** (el autor, 26-dic). «Like Book» se descartó: «Likebook» es marca de lectores electrónicos
+- ⏳ Más grabados distintos por lugar
 
 ## 1.2 · Hermana de Like Music
 - ⏳ La música de Like Music debajo de la lectura, por lugar y ánimo
