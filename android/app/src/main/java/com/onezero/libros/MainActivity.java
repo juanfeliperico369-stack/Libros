@@ -3,10 +3,12 @@ package com.onezero.libros;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.UiModeManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -23,6 +25,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -36,6 +39,7 @@ import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -60,9 +64,11 @@ public final class MainActivity extends Activity {
     /** Solo la página propia conoce esta clave: el puente no le sirve a nadie más. */
     private final String clave = UUID.randomUUID().toString();
     private final Handler mano = new Handler(Looper.getMainLooper());
-    private WebView web; private FrameLayout marco; private boolean lista, leyendo, teclas, preguntoAvisos;
+    private WebView web; private FrameLayout marco; private boolean lista, leyendo, teclas, preguntoAvisos, tele; private Recibidor recibidor;
     private ValueCallback<Uri[]> eleccion;
-    /** Lo que otra app mandó abrir: { uri o texto }. La página lo pide por /entrada/<n>. */
+    /** Un archivo que llegó de otro equipo por la red de la casa. */
+    private static final class Recibido { final File f; final String n; Recibido(File f, String n) { this.f = f; this.n = n; } }
+    /** Lo que otra app mandó abrir: { uri, texto o Recibido }. La página lo pide por /entrada/<n>. */
     private final List<Object> entradas = new ArrayList<>(); private int entregadas;
     private FileOutputStream escribe; private File escrito; private String tipoEscrito;
 
@@ -73,7 +79,8 @@ public final class MainActivity extends Activity {
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override protected void onCreate(Bundle b) {
-        super.onCreate(b); visible = new WeakReference<>(this);
+        super.onCreate(b); visible = new WeakReference<>(this); tele = getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK) || ((UiModeManager) getSystemService(UI_MODE_SERVICE)).getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION;
+        File[] viejos = recibidos().listFiles(); if (viejos != null) for (File f : viejos) f.delete();
         marco = new FrameLayout(this); marco.setBackgroundColor(getColor(R.color.fondo)); web = new WebView(this); web.setBackgroundColor(Color.TRANSPARENT); marco.addView(web); setContentView(marco);
         marco.setOnApplyWindowInsetsListener((v, x) -> {
             if (Build.VERSION.SDK_INT >= 30) { Insets s = x.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(s.left, s.top, s.right, s.bottom); return WindowInsets.CONSUMED; }
@@ -94,7 +101,7 @@ public final class MainActivity extends Activity {
     }
     private void entregar() {
         if (!lista) return;
-        for (; entregadas < entradas.size(); entregadas++) { Object o = entradas.get(entregadas); try { emitir("entrada", new JSONObject().put("id", entregadas).put("n", o instanceof Uri ? nombre((Uri) o) : "Nota.txt")); } catch (JSONException e) { throw new IllegalStateException(e); } }
+        for (; entregadas < entradas.size(); entregadas++) { Object o = entradas.get(entregadas); try { emitir("entrada", new JSONObject().put("id", entregadas).put("n", o instanceof Uri ? nombre((Uri) o) : o instanceof Recibido ? ((Recibido) o).n : "Nota.txt")); } catch (JSONException e) { throw new IllegalStateException(e); } }
     }
     private String nombre(Uri u) {
         try (Cursor k = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) { if (k != null && k.moveToFirst() && k.getString(0) != null) return k.getString(0); } catch (RuntimeException e) { /* algunas apps no dicen el nombre: la página mira el contenido */ }
@@ -102,10 +109,33 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onResume() { super.onResume(); visible = new WeakReference<>(this); web.onResume(); if (lista) Narrador.voces(this); encender(); }
-    @Override protected void onDestroy() { if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
+    @Override protected void onStop() { super.onStop(); cerrarPuerta(); }
+    @Override protected void onDestroy() { cerrarPuerta(); if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
     /** Desde Android 16 el botón atrás ya no pasa por onBackPressed: llega por el despachador (API 33 en adelante). */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { atras(); }
     private void atras() { if (lista) emitir("atras", null); else moveTaskToBack(true); }
+
+    // ---- Recibir de otro equipo ----
+    private File recibidos() { return new File(getCacheDir(), "recibidos"); }
+    /** Abre la puerta en la red de la casa y le cuenta a la página la dirección; sin red, le cuenta que no hay. */
+    private void abrirPuerta() {
+        cerrarPuerta(); new Thread(() -> {
+            String u = ""; try (InputStream in = getAssets().open("recibir.html")) { Recibidor r = new Recibidor(recibidos(), new String(todo(in), StandardCharsets.UTF_8), (f, n) -> { synchronized (entradas) { entradas.add(new Recibido(f, n)); } runOnUiThread(this::entregar); }); runOnUiThread(() -> { cerrarPuerta(); recibidor = r; }); u = r.direccion(); } catch (IOException e) { /* sin wifi ni cable: la página lo explica */ }
+            try { emitir("puerta", new JSONObject().put("u", u)); } catch (JSONException e) { throw new IllegalStateException(e); }
+        }).start();
+    }
+    /** Al salir del código la puerta espera un minuto: si mandaron varios libros, alcanzan a llegar todos. */
+    private final Runnable cierre = this::cerrarPuerta;
+    private void cerrarPuerta() { if (recibidor != null) { recibidor.cerrar(); recibidor = null; } }
+
+    /** En la TV: el botón OK llega a la página como Enter, y los de reproducir y saltar manejan al narrador. */
+    @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        if (!tele) return super.dispatchKeyEvent(e); int k = e.getKeyCode();
+        if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_BUTTON_A) return super.dispatchKeyEvent(new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(), KeyEvent.KEYCODE_ENTER, e.getRepeatCount()));
+        String t = k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || k == KeyEvent.KEYCODE_HEADSETHOOK ? "cambia" : k == KeyEvent.KEYCODE_MEDIA_PLAY ? "suena" : k == KeyEvent.KEYCODE_MEDIA_PAUSE || k == KeyEvent.KEYCODE_MEDIA_STOP ? "calla" : k == KeyEvent.KEYCODE_MEDIA_NEXT || k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ? "sigue" : k == KeyEvent.KEYCODE_MEDIA_PREVIOUS || k == KeyEvent.KEYCODE_MEDIA_REWIND ? "antes" : null;
+        if (t == null || !leyendo) return super.dispatchKeyEvent(e);
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) try { encender(); emitir("medio", new JSONObject().put("t", t)); } catch (JSONException x) { throw new IllegalStateException(x); } return true;
+    }
 
     /** Leyendo, las teclas de volumen pasan la hoja; si el narrador está hablando, vuelven a ser volumen. */
     @Override public boolean onKeyDown(int k, KeyEvent e) {
@@ -115,7 +145,9 @@ public final class MainActivity extends Activity {
     @Override public boolean onKeyUp(int k, KeyEvent e) { return (k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_UP) && leyendo && teclas && !Narrador.suena() || super.onKeyUp(k, e); }
 
     /** Leyendo, la pantalla no se apaga; si nadie toca nada en diez minutos, sí. */
-    private final Runnable apagar = () -> getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    private final Runnable apagar = this::apagar;
+    /** En la TV, mientras el narrador habla, la pantalla sigue: se está siguiendo la historia desde el sofá. */
+    private void apagar() { if (tele && leyendo && Narrador.suena()) mano.postDelayed(apagar, PANTALLA); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }
     private void encender() { mano.removeCallbacks(apagar); if (leyendo) { getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); mano.postDelayed(apagar, PANTALLA); } else apagar.run(); }
     @Override public void onUserInteraction() { super.onUserInteraction(); if (leyendo) encender(); }
 
@@ -138,14 +170,14 @@ public final class MainActivity extends Activity {
             if (p.startsWith("/entrada/")) return entrada(p.substring(9));
             if (!p.equals("/index.html") && !p.equals("/")) return nada();
             try (InputStream in = getAssets().open("index.html")) {
-                String puente = "<script>(()=>{const n=window.LBNativo,k='" + clave + "';window.LB_ESCALA=" + String.format(Locale.US, "%.2f", getResources().getConfiguration().fontScale) + ";window.LBAndroid={orden:(j)=>n.orden(k,j),pedazo:(b)=>n.pedazo(k,b)}})()</script>";
+                String puente = "<script>(()=>{const n=window.LBNativo,k='" + clave + "';window.LB_TV=" + tele + ";window.LB_ESCALA=" + String.format(Locale.US, "%.2f", getResources().getConfiguration().fontScale) + ";window.LBAndroid={orden:(j)=>n.orden(k,j),pedazo:(b)=>n.pedazo(k,b)}})()</script>";
                 String h = new String(todo(in), StandardCharsets.UTF_8).replaceFirst("<head>", "<head>" + java.util.regex.Matcher.quoteReplacement(puente)); return new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(h.getBytes(StandardCharsets.UTF_8)));
             } catch (IOException e) { throw new IllegalStateException(e); }
         }
         private WebResourceResponse nada() { return new WebResourceResponse("text/plain", "utf-8", 404, "No existe", Collections.emptyMap(), new ByteArrayInputStream(new byte[0])); }
         private WebResourceResponse entrada(String id) {
             Object o; try { synchronized (entradas) { o = entradas.get(Integer.parseInt(id)); } } catch (NumberFormatException | IndexOutOfBoundsException e) { return nada(); }
-            try { InputStream in = o instanceof Uri ? getContentResolver().openInputStream((Uri) o) : new ByteArrayInputStream(((String) o).getBytes(StandardCharsets.UTF_8)); return in == null ? nada() : new WebResourceResponse("application/octet-stream", null, in); } catch (IOException | SecurityException e) { return nada(); }
+            try { InputStream in = o instanceof Uri ? getContentResolver().openInputStream((Uri) o) : o instanceof Recibido ? new FileInputStream(((Recibido) o).f) : new ByteArrayInputStream(((String) o).getBytes(StandardCharsets.UTF_8)); return in == null ? nada() : new WebResourceResponse("application/octet-stream", null, in); } catch (IOException | SecurityException e) { return nada(); }
         }
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (HOST.equals(r.getUrl().getHost()) || !r.isForMainFrame()) return false; if ("https".equals(r.getUrl().getScheme())) abrir(new Intent(Intent.ACTION_VIEW, r.getUrl())); return true; }
     }
@@ -176,6 +208,8 @@ public final class MainActivity extends Activity {
                     case "voces": Narrador.voces(MainActivity.this); return;
                     case "hablar": case "callar": Narrador.orden(MainActivity.this, o); return;
                     case "avisos": if (Build.VERSION.SDK_INT >= 33 && !preguntoAvisos && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) { preguntoAvisos = true; requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, PIDE_AVISOS); } return;
+                    case "recibir": mano.removeCallbacks(cierre); if (o.optBoolean("si")) abrirPuerta(); else mano.postDelayed(cierre, 60000); return;
+                    case "teclado": ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(web, 0); return;
                     case "vibra": vibrar(o.optJSONArray("p")); return;
                     case "afuera": moveTaskToBack(true); return;
                     case "ajustes-voz": if (!abrir(new Intent("com.android.settings.TTS_SETTINGS"))) abrir(new Intent(android.provider.Settings.ACTION_SETTINGS)); return;

@@ -84,7 +84,7 @@ public final class Narrador extends Service {
     @Override public IBinder onBind(Intent x) { return null; }
     @Override public void onCreate() {
         super.onCreate(); vivo = this; audio = (AudioManager) getSystemService(AUDIO_SERVICE);
-        despierto = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "likebook:narrador"); despierto.setReferenceCounted(false);
+        despierto = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "likelibros:narrador"); despierto.setReferenceCounted(false);
         if (Build.VERSION.SDK_INT >= 26) { NotificationChannel n = new NotificationChannel(CANAL, getString(R.string.canal), NotificationManager.IMPORTANCE_LOW); n.setShowBadge(false); getSystemService(NotificationManager.class).createNotificationChannel(n); }
         sesion = new MediaSession(this, getString(R.string.app)); sesion.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { seguir(); } @Override public void onPause() { pausar(true); } @Override public void onStop() { pausar(true); }

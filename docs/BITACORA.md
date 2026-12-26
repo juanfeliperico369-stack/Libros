@@ -5,3 +5,7 @@
 - **26-dic-2026 · 1.1.0.** Lo que la app deduce ya se puede corregir: el lugar de cada capítulo y los personajes. Voz propia por personaje, cinco lugares nuevos, notas al pie y tablas. 23 pruebas.
   - La llamada de una nota («1») sale del texto y se pinta por CSS: así el narrador no la lee, no parte frases y no entra en las citas.
 - **26-dic-2026.** Nombre definitivo del autor: **Like Libros**.
+- **26-dic-2026 · 1.2.0.** Todas las pantallas: Android TV con control remoto, modo «En grande», recibir libros por wifi con código QR, celular acostado, plegables y tinta electrónica. 25 pruebas.
+  - Las TV casi nunca traen un explorador de archivos: por eso el libro se manda desde el celular. La puerta solo escucha en la red de la casa, con una clave que cambia cada vez.
+  - En «En grande» el grabado cambia cada cuarenta frases, para no marcar las pantallas OLED.
+  - Si algún día se sube `targetSdk` a 37, Android puede pedir permiso para usar la red local: revisar `Recibidor.java`.

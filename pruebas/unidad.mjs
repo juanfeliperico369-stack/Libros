@@ -31,3 +31,13 @@ test('las notas al pie se separan del texto y una llamada sin nota vuelve a ser 
 test('una tabla queda como tabla, y una que solo acomoda queda como párrafos', () => { const t = (h) => aBloques(`<p>Antes</p><table><tbody>${h}</tbody></table><p>Después</p>`).bloques.map((b) => [b.k, b.x]); igual(t('<tr><th>Año</th><th>Lugar</th></tr><tr><td><b>1605</b></td><td><p>Madrid</p></td></tr>'), [['p', 'Antes'], ['t', 'Año\tLugar\n1605\tMadrid'], ['p', 'Después']]); igual(t('<tr><td>Solo</td></tr><tr><td>una columna</td></tr>').map((x) => x[0]), ['p', 'p', 'p', 'p']); });
 test('la persona corrige a los personajes: nombre, unión, quitar', () => { const g = (k, c, p) => ({ n: k, k, c, v: 1, p: [0, p] }); const d = { gente: [g('Quijote', 9, 4), g('Quijano', 3, 1), g('Mancha', 2, 0)], sitios: [] }; const r = arreglarGente(d, { Quijano: { u: 'Quijote' }, Quijote: { n: 'El hidalgo' }, Mancha: { x: 1 } }).gente; igual(r.map((x) => [x.k, x.n, x.c, x.p, x.otros]), [['Quijote', 'El hidalgo', 12, [0, 1], ['Quijano']]]); assert.equal(esQuien('a', { a: { u: 'b' }, b: { u: 'a' } }).length, 1); assert.equal(d.gente[0].c, 9); const caps = [{ b: [{ k: 'p', x: '—Ya voy —dijo Marta.' }, { k: 'p', x: '—No vengas —dijo Marta.' }] }]; igual(dichos(caps, 'Marta', {}, [0, 0]).map((x) => x.x), ['Ya voy']); });
 test('los lugares nuevos se reconocen y una palabra suelta no alcanza', () => { for (const [k, x] of [['escuela', 'La maestra borró el tablero y los alumnos cerraron el cuaderno.'], ['hospital', 'La enfermera empujó la camilla hasta el quirófano.'], ['mercado', 'En el mercado, los vendedores acomodaban las frutas en los canastos.'], ['carcel', 'El preso miró los barrotes de su celda.'], ['espacio', 'El astronauta vio el planeta desde la órbita.']]) assert.equal(sentir(x).a, k); assert.equal(sentir('Esa clase de personas').a, ''); });
+
+test('el control remoto va a lo que está enfrente, no a lo más cercano en diagonal', async () => {
+  const { masCerca } = await import('../web/js/mando.js'); const c = (l, t, w = 100, h = 40) => ({ left: l, top: t, right: l + w, bottom: t + h }); const de = c(200, 100);
+  const l = [c(320, 100), c(310, 300), c(200, 200), c(80, 145), c(0, 100, 60)];
+  assert.equal(masCerca(de, l, [1, 0]), 0); assert.equal(masCerca(de, l, [0, 1]), 2); assert.equal(masCerca(de, l, [-1, 0]), 4); assert.equal(masCerca(de, l, [0, -1]), -1);
+});
+test('el código para mandar un libro cabe y tiene sus tres esquinas', async () => {
+  const { cuadrosDe } = await import('../web/js/cuadros.js'); const q = cuadrosDe('http://192.168.100.200:8420/k3f9ab'); const N = q.length; assert.ok(N <= 33);
+  for (const [y, x] of [[0, 0], [0, N - 7], [N - 7, 0]]) { assert.ok(q[y][x] && q[y + 3][x + 3] && !q[y + 1][x + 1]); }
+});
