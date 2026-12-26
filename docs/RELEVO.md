@@ -1,4 +1,4 @@
-# Relevo de Like Libros (26-dic-2026, versión 1.2.0)
+# Relevo de Like Libros (26-dic-2026, versión 1.3.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Libros** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -26,6 +26,7 @@
 | Citas, notas, tarjetas, búsqueda, estadísticas, copia | ✅ |
 | Corregir lugares y personajes, voz por personaje, notas al pie, tablas | ✅ 1.1.0 |
 | TV, modo «En grande», recibir por wifi, otros formatos | ✅ 1.2.0; ⏳ sin probar en una TV |
+| Seguir en otra pantalla (`paso.js`, `Vecinos.java`, `Recibidor.java`) | ✅ 1.3.0 en la rama, **sin PR**; ⏳ sin probar que dos equipos reales se encuentren en el wifi |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 

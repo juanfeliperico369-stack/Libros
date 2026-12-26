@@ -31,6 +31,7 @@ Va en la ficha del libro y manda sobre lo deducido: `l.mano[c] = [lugar, noche]`
 - `ES_TV` (`base.js`) dice si es una TV; para probar en el navegador, `?tv` y 960 × 540. Las teclas pasan por `conControl` (`app.js`) y el foco por `mando.js`. En la TV todo se debe alcanzar con cuatro flechas, OK y Atrás.
 - «Una frase» y «En grande» van frase por frase: pregunta con `enFrase()`, no comparando `modo`.
 - Recibir por wifi: `Recibidor.java` sirve `web/recibir.html` y manda el archivo por `/entrada/<n>`. El letrero de la TV: `node tools/letrero.mjs`, también si cambia el nombre.
+- Seguir en otra pantalla: `paso.js` empaca y revisa el libro con su lugar; `Vecinos.java` encuentra los equipos (NSD) y `Recibidor.mandar` lo envía con el número de la pantalla. Un campo nuevo del libro se agrega en `empacarLibro` y en `revisarPaquete`, o se pierde en el camino.
 
 ## El nombre de la app
 Solo en `package.json`, en `nombre`. En el código se escribe `__NOMBRE__`.

@@ -9,3 +9,7 @@
   - Las TV casi nunca traen un explorador de archivos: por eso el libro se manda desde el celular. La puerta solo escucha en la red de la casa, con una clave que cambia cada vez.
   - En «En grande» el grabado cambia cada cuarenta frases, para no marcar las pantallas OLED.
   - Si algún día se sube `targetSdk` a 37, Android puede pedir permiso para usar la red local: revisar `Recibidor.java`.
+- **26-dic-2026 · 1.3.0.** «Seguir en otra pantalla»: el equipo que recibe se anuncia en el wifi (NSD) mientras tiene abierta «Traer un libro»; el otro lo encuentra y la persona escribe un número de cuatro cifras. 26 pruebas; el envío probado entre dos programas de Java (9 MB idénticos, número malo, ocho fallos) y la pantalla en Chromium con dos equipos simulados.
+  - Si en los dos equipos se leyó, gana el lugar del que leyó de último. Las citas se suman.
+  - Con ocho números malos la puerta deja de aceptar números hasta abrirla otra vez.
+  - Lo que llega se revisa en `revisarPaquete` (puro) antes de guardarse.

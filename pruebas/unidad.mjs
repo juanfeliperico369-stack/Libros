@@ -41,3 +41,9 @@ test('el código para mandar un libro cabe y tiene sus tres esquinas', async () 
   const { cuadrosDe } = await import('../web/js/cuadros.js'); const q = cuadrosDe('http://192.168.100.200:8420/k3f9ab'); const N = q.length; assert.ok(N <= 33);
   for (const [y, x] of [[0, 0], [0, N - 7], [N - 7, 0]]) { assert.ok(q[y][x] && q[y + 3][x + 3] && !q[y + 1][x + 1]); }
 });
+test('un libro que llega de otra pantalla se revisa entero antes de guardarse', async () => {
+  const { revisarPaquete } = await import('../web/js/paso.js'); const u = { id: 'labc12', ti: 'Faro', l: 'es', n: 9, caps: [{ t: 'Uno', n: 9, b: [{ k: 'p', x: 'Había un faro.' }] }], pos: { c: 0, b: 0, o: 4, p: 0.5 }, t: 7, lugar: 'mar', mano: { 0: ['mar', 1], 9: ['mar', 0], x: 1 } };
+  const r = revisarPaquete({ app: 'libros', uno: u, citas: [{ id: 'n1', c: 0, x: 'faro' }, { id: 'n2', c: 4, x: 'no existe' }] }); igual(r.sigue.pos, u.pos); igual(r.sigue.mano, { 0: ['mar', 1] }); igual(r.citas.map((n) => n.id), ['n1']); assert.equal(r.sigue.lugar, 'mar');
+  igual(revisarPaquete({ app: 'libros', uno: { ...u, pos: { c: 40, b: -2, p: 8 }, lugar: 'constructor' } }).sigue, { ...r.sigue, pos: { c: 0, b: 0, o: 0, p: 0 }, lugar: '' });
+  for (const mal of [null, {}, { app: 'libros' }, { app: 'libros', uno: { ...u, id: '../x' } }, { app: 'libros', uno: { ...u, caps: [] } }, { app: 'libros', uno: { ...u, caps: [{ b: [{ k: 'script', x: 'a' }] }] } }]) assert.equal(revisarPaquete(mal), null);
+});
