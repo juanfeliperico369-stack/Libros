@@ -1,6 +1,6 @@
 {
   "name": "libros",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "nombre": "Like Libros",
   "private": true,
   "type": "module",

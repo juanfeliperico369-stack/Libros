@@ -33,6 +33,14 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ✅ Like Music en la TV (3.1.0 de Like Music)
 - ⏳ Más grabados distintos por lugar
 
+## 1.5 · La biblioteca
+- ✅ 1.5.0 · **Cien clásicos libres de derechos** (el autor, 26-dic), completos y pulidos, en quince listas: los que todo el mundo nombra, joyas que casi nadie conoce, para una sentada, Colombia, miedo, para reír…
+- ✅ 1.5.0 · **Más intuitiva:** el inicio ya trae libros, un toque abre, «Para hoy» y «Para ti», búsqueda por tema, cinco botones abajo y los ajustes finos guardados
+- ✅ 1.5.0 · **Mejor lector:** la hoja sigue el dedo, pellizcar cambia la letra, el libro empieza donde empieza la historia, la barra dice a qué capítulo vas y se puede volver a donde ibas
+- ✅ 1.5.0 · Se abren EPUB que antes quedaban vacíos o partidos por página
+- ⏳ Más clásicos: agregar en `tools/biblioteca.mjs`
+- ⏳ Bajar una lista entera para leer sin internet
+
 ## 1.2 · Hermana de Like Music
 - ✅ 1.4.0 · **Música del libro:** cada libro tiene un tema propio, calculado, que cambia con el lugar, el ánimo y la noche. Un solo interruptor con el sonido del lugar. ⏳ Falta que alguien la oiga
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro

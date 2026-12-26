@@ -23,6 +23,7 @@ Vanilla JS en módulos que `tools/construir.mjs` une en un solo HTML. Sin librer
 | `voz`, `ambiente` | La cola del narrador y el sonido del lugar |
 | `musica` | El tema de cada libro. `temaDe` y `compasDe` son puras. Calla más de lo que suena, y un cambio llega con el compás siguiente |
 | `marca`, `citas` | El dibujo (nace en `Like-Music/web/js/marca.js`, `PIEZAS_LIBROS`) · las citas en texto. Íconos: `tools/iconos.mjs`, `letrero.mjs` y `tarjeta.mjs` |
+| `catalogo`, `biblioteca` | Los clásicos: `catalogo.js` lo escribe `tools/biblioteca.mjs` (no se edita). `SALAS` son las listas; `paraTi`, `hallarClasicos` y `dondeEmpieza` son puras; `traerClasico` baja y guarda. Toda pantalla con `ficha()` llama después a `mirarFichas()`. Un clásico nuevo: una línea en `L`, con las reglas de derechos de `docs/RELEVO.md`, y si sobra algo al comienzo o al final, `CORTE` |
 | `vistas`, `app` | Pantallas (solo HTML) y acciones (`data-a` → `A`) |
 | `Narrador.java` | Servicio en primer plano con la voz de Android. `MainActivity.java`: puente con clave, archivos, teclas |
 

@@ -13,3 +13,4 @@ android/build/
 android/app/build/
 android/app/src/main/assets/
 .DS_Store
+crudo/

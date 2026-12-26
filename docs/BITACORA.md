@@ -14,3 +14,7 @@
   - Con ocho números malos la puerta deja de aceptar números hasta abrirla otra vez.
   - Lo que llega se revisa en `revisarPaquete` (puro) antes de guardarse.
 - **26-dic-2026 · Claude · 1.4.0.** La marca de la casa, música propia de cada libro, citas para llevar e invitar con un código. Corregido: si a Android le falta memoria, la página se vuelve a abrir en vez de cerrarse la app.
+- **26-dic-2026 · Claude · 1.5.0.** La biblioteca: cien clásicos sin derechos (7,1 millones de palabras) en quince listas, inicio nuevo y lector que sigue el dedo. 33 pruebas.
+  - Corregido en el lector de EPUB: si el aviso legal y el texto venían en el mismo archivo, el libro quedaba vacío; y un índice con números de página («[p. 3]») partía el libro en una hoja por capítulo.
+  - Las carátulas se tallan cuando están por verse (`mirarFichas`): cien de una vez trabarían un celular modesto.
+  - Lo recién bajado queda en `crudo/`, fuera del repositorio; `node tools/biblioteca.mjs` lo vuelve a pulir en 17 segundos sin bajar nada.

@@ -1,4 +1,4 @@
-# Relevo de Like Libros (26-dic-2026, versión 1.4.0)
+# Relevo de Like Libros (26-dic-2026, versión 1.5.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Libros** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -15,7 +15,7 @@
 1. **Mientras se lee no se mueve nada.** La luz, el sonido y la vibración cambian al pasar la hoja. Máximo una vibración por hoja.
 2. Renglones de 45 a 75 letras (30 a 45 en celular), interlínea de 1,4 a 1,6, texto sin justificar de fábrica.
 3. Sin metas, rachas, regaños ni lectura veloz.
-4. El libro no sale del equipo. Lo único que viaja es una palabra a Wikcionario, si la persona lo pide.
+4. El libro no sale del equipo. Solo viaja una palabra a Wikcionario, si la persona lo pide. Un clásico se baja una vez de la web de la app y después queda en el equipo.
 5. Lo que la app deduce (lugares, personajes) sale con reglas, puede fallar, lo dice y se puede corregir. Los personajes, solo hasta donde va la persona.
 
 ## Estado
@@ -30,6 +30,7 @@
 | TV, modo «En grande», recibir por wifi, otros formatos | ✅ 1.2.0; ⏳ sin probar en una TV |
 | Seguir en otra pantalla (`paso.js`, `Vecinos.java`, `Recibidor.java`) | ✅ 1.3.0; ⏳ sin probar que dos equipos reales se encuentren en el wifi |
 | Música del libro, marca nueva, llevarse las citas, invitar | ✅ 1.4.0; 28 pruebas; el Quijote abre en 1,7 s y pasa hojas sin trabarse (Chromium). ⏳ nadie ha oído la música |
+| Biblioteca de cien clásicos, inicio por listas, lector que sigue el dedo | ✅ 1.5.0; 33 pruebas; abrir el Quijote desde la biblioteca toma 0,8 s (Chromium). ⏳ sin probar en un celular |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -51,4 +52,11 @@
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
 - **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.
 - **Los lomos se leen de abajo hacia arriba,** como se acostumbra en los libros en español.
-- **Wikisource, Gutenberg y Standard Ebooks van como enlaces:** no dejan bajar el archivo desde otra página.
+- **La biblioteca (1.5.0):** cien clásicos en `web/biblioteca/*.gz` (16 MB), que `tools/biblioteca.mjs` baja y pule. No van dentro del APK: la app los trae de la web la primera vez. Reglas para agregar uno:
+  - quien lo escribió **y quien lo tradujo** murieron antes de 1946 (en Colombia son 80 años);
+  - se publicó antes de 1931, porque la web se sirve desde Estados Unidos. Por eso no están *Bodas de sangre*, *Yerma* ni *San Manuel Bueno, mártir*;
+  - no se copian prólogos ni notas de editores modernos;
+  - si no se sabe quién tradujo, no entra (por eso falta *Corazón*).
+- **Los pedacitos numerados se unen:** las escenas en su acto, las octavas de la Eneida en su libro.
+- **Ajustes ya no está abajo:** se entra por «Tú». Quedaron cinco botones: Inicio, Biblioteca, Buscar, Citas y Tú.
+- **Wikisource, Gutenberg y Standard Ebooks siguen como enlaces** al final de la biblioteca, para quien busque otro.

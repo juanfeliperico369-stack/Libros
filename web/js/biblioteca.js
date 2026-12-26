@@ -1,0 +1,72 @@
+// La biblioteca: cien clásicos sin derechos de autor, ordenados en listas. Un toque baja el libro y lo abre; después queda en el equipo.
+import { $, $$, ES_ANDROID, WEB, duracion, esc, huella, llano } from './base.js';
+import { CATALOGO } from './catalogo.js';
+import { S, avanceDe, libroDe, ponerLibro } from './estado.js';
+import { ICO } from './iconos.js';
+import { caratula, lamina, tintasDe } from './laminas.js';
+import { ritmoDe } from './metricas.js';
+
+export const ID_CLASICO = 'clasico-'; const clasico = (id) => CATALOGO.find((x) => x.id === id); const deEstante = (...e) => (x) => e.includes(x.e); const suyos = (...l) => (x) => l.includes(x.id);
+/** Las listas. Las dos primeras están escogidas a mano; un libro puede salir en varias. */
+export const SALAS = [
+  { k: 'nombrados', t: 'Los que todo el mundo nombra', d: 'Y por fin se pueden abrir', f: suyos('quijote', 'maria', 'odisea', 'hamlet', 'voragine', 'fierro', 'lazarillo', 'comedia', 'iliada', 'poe', 'shakes', 'fausto', 'obrasb', 'regenta') },
+  { k: 'joyas', t: 'Joyas que casi nadie conoce', d: 'Raras, buenas y olvidadas', f: suyos('anacronopete', 'extranas', 'laucha', 'novtranvia', 'diestra', 'sobremesa', 'nuncaacabar', 'murcielagos', 'lirored', 'amistad', 'samper', 'sab', 'mendo', 'perez') },
+  { k: 'sentada', t: 'Para una sentada', d: 'Se acaban hoy mismo', f: (x) => x.n < 21000 && x.e !== 'Poesía' && x.e !== 'Teatro' },
+  { k: 'colombia', t: 'Colombia', d: 'La selva, la hacienda y la sobremesa', f: deEstante('Colombia') },
+  { k: 'miedo', t: 'Miedo y misterio', d: 'Mejor con la luz prendida', f: (x) => x.e === 'Miedo y misterio' || ['locura', 'desterrados', 'murcielagos'].includes(x.id) },
+  { k: 'america', t: 'Nuestra América', d: 'De México a la Patagonia', f: (x) => x.e === 'América' || ['selva', 'tradiciones', 'azul', 'ranqueles', 'monja', 'sab', 'laucha'].includes(x.id) },
+  { k: 'risa', t: 'Para reír', d: 'Pícaros, enredos y burlas finas', f: (x) => x.e === 'Risa' || ['lazarillo', 'entremeses', 'diestra', 'quijote'].includes(x.id) },
+  { k: 'cuentos', t: 'Cuentos sueltos', d: 'Uno antes de dormir', f: (x) => x.e === 'Cuentos' || ['ejemplares', 'amorpb', 'lucanor', 'extranas', 'alhambra', 'poe'].includes(x.id) },
+  { k: 'amor', t: 'De amor', d: 'Casi ninguno acaba bien', f: (x) => x.e === 'Amor' || ['maria', 'pepita', 'marianela', 'cumanda', 'fortunata'].includes(x.id) },
+  { k: 'aventura', t: 'Aventura', d: 'Barcos, guerras y viajes largos', f: (x) => x.e === 'Aventura' || ['trafalgar', 'zarco', 'samper'].includes(x.id) },
+  { k: 'chicos', t: 'Para los más chicos', d: 'Para leer en voz alta', f: (x) => x.e === 'Para los más chicos' || ['selva', 'edad'].includes(x.id) },
+  { k: 'poesia', t: 'Poesía', d: 'De a un poema por noche', f: (x) => x.e === 'Poesía' || ['fierro', 'fierro2', 'obrasb', 'eneida'].includes(x.id) },
+  { k: 'teatro', t: 'Teatro', d: 'Ponlo a leer: cada quien con su voz', f: (x) => x.e === 'Teatro' || ['mendo', 'trevelez'].includes(x.id) },
+  { k: 'espana', t: 'España', d: 'Del pícaro a la niebla', f: deEstante('España') },
+  { k: 'ideas', t: 'Para pensar', d: 'Con lápiz a la mano', f: (x) => x.e === 'Ideas' || ['ariel', 'larra', 'facundo', 'nolime'].includes(x.id) },
+];
+/** Los libros de una lista, de lo más corto a lo más largo menos en las escogidas a mano. Pura. */
+export const deSala = (k) => { const s = SALAS.find((x) => x.k === k); return s ? CATALOGO.filter(s.f) : []; };
+/** Lo que sigue según lo que la persona ya abrió: misma repisa, mismo autor, largo parecido. Cambia cada día. Pura. */
+export function paraTi(libros, dia, cuantos = 10) {
+  const suyo = libros.map((l) => ({ l, x: l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null })); const tiene = new Set(suyo.map((y) => y.x?.id)); const gusto = {}; const autor = {}; const lugar = {}; let peso = 0; let largo = 0;
+  for (const { l, x } of suyo) { const p = l.fin ? 3 : 0.4 + 2 * avanceDe(l); peso += p; largo += p * Math.log(l.n + 1); if (l.lugar) lugar[l.lugar] = (lugar[l.lugar] || 0) + p; if (x) { gusto[x.e] = (gusto[x.e] || 0) + p; autor[x.au] = (autor[x.au] || 0) + p; } }
+  return CATALOGO.filter((x) => !tiene.has(x.id)).map((x) => ({ x, v: (peso ? (3 * (gusto[x.e] || 0) + 2 * (autor[x.au] || 0) + (lugar[x.lu] || 0)) / peso - Math.abs(Math.log(x.n + 1) - largo / peso) * 0.35 : x.n < 60000 ? 1 : 0) + (huella(`${x.id}|${dia}`) % 1000) / 700 })).sort((a, b) => b.v - a.v).slice(0, cuantos).map((y) => y.x);
+}
+/** Título, autor o tema, sin tildes. Pura. */
+export function hallarClasicos(q) { const p = llano(q).split(/\s+/).filter((w) => w.length > 1); if (!p.length) return []; const en = (x) => llano(`${x.ti} ${x.au} ${x.e} ${x.d} ${SALAS.filter((s) => s.f(x)).map((s) => s.t).join(' ')}`); return CATALOGO.map((x) => ({ x, t: en(x), a: llano(`${x.ti} ${x.au}`) })).filter((y) => p.every((w) => y.t.includes(w))).sort((a, b) => p.every((w) => b.a.includes(w)) - p.every((w) => a.a.includes(w))).map((y) => y.x); }
+/** Qué leer al terminar un libro. */
+export const siguienteDe = (l) => { const x = l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null; const pares = { fierro: 'fierro2' }; const y = pares[x?.id]; return y && !libroDe(ID_CLASICO + y) ? clasico(y) : paraTi([l, ...S.libros], l.fin || 1, 1)[0]; };
+
+// ---- Pantallas ----
+const corto = (au) => au.split('. Traducción')[0].replace(', en versos de Miguel Antonio Caro', ''); const cuanto = (x) => duracion((x.n / ritmoDe(S.dias)) * 60000); const hoyB = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+/** Una carátula que se talla solo cuando está por verse: cien de una vez trabarían un celular modesto. */
+export const ficha = (x) => { const l = libroDe(ID_CLASICO + x.id); const v = l ? Math.round(avanceDe(l) * 100) : 0; return `<button type="button" class="ficha-b" data-a="clasico" data-id="${x.id}" aria-label="${esc(x.ti)}, de ${esc(corto(x.au))}. ${esc(x.d)}"><span class="cu" data-cu="${x.id}"></span><b>${esc(x.ti)}</b><small>${esc(corto(x.au))}</small><small class="tiempo">${l?.fin ? 'Terminado' : v ? `Vas en ${v} %` : cuanto(x)}</small></button>`; };
+export function tallar(n) { const x = clasico(n.dataset.cu); if (x && !n.firstChild) n.innerHTML = caratula({ id: ID_CLASICO + x.id, ti: x.ti, au: corto(x.au), lugar: x.lu, noche: !!x.o }); }
+let ojo = null; export function mirarFichas() { ojo?.disconnect(); ojo = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { ojo.unobserve(e.target); tallar(e.target); } }, { rootMargin: '260px 260px' }); $$('.cu:empty').forEach((n) => ojo.observe(n)); }
+const filaSala = (t, d, l, k = '') => (l.length ? `<section class="sala"><header><div><h2>${t}</h2>${d ? `<p>${d}</p>` : ''}</div>${k ? `<a href="#/biblioteca/${k}" aria-label="Ver todos: ${t}">Ver los ${l.length}</a>` : ''}</header><div class="riel">${l.map(ficha).join('')}</div></section>` : '');
+/** El libro del día. Con «Otro» sale uno distinto. */
+let vuelta = 0; export const otroDelDia = () => { vuelta++; }; const delDia = () => { const l = paraTi(S.libros, hoyB(), 24); return l[vuelta % l.length] || CATALOGO[0]; };
+export const vHoy = () => { const x = delDia(); return `<section class="hoy" id="hoy"><div class="hoy-l" aria-hidden="true">${lamina(x.lu, `${ID_CLASICO}${x.id}|0`, { w: 160, h: 74, tintas: tintasDe(ID_CLASICO + x.id, x.lu), noche: !!x.o })}</div><div class="hoy-t"><p class="nota">Para hoy</p><h2>${esc(x.ti)}</h2><p class="autor">${esc(x.au)}, ${x.a}</p><p class="donde">${esc(x.d)}.</p><p class="nota">${cuanto(x)} de lectura</p><p class="acciones"><button type="button" class="fuerte-b" data-a="clasico" data-id="${x.id}">${ICO.libro}<span>Empezar a leer</span></button><button type="button" data-a="otro-dia"><span>Otro</span></button></p></div></section>`; };
+export const vSalas = (n) => SALAS.slice(0, n).map((s) => filaSala(s.t, s.d, deSala(s.k), s.k)).join('');
+export const vParaTi = () => (S.libros.length ? filaSala('Para ti', 'Según lo que has abierto', paraTi(S.libros, hoyB())) : '');
+const vCreditos = `<section class="creditos"><h2>De dónde salen</h2><p>Los autores murieron hace más de ochenta años, y las traducciones también son antiguas: estos textos ya son de todos. Vienen de colecciones libres hechas por voluntarios. Los de <a href="https://es.wikisource.org" target="_blank" rel="noopener">Wikisource</a> se comparten con licencia CC BY-SA 4.0. Aquí se les quitó el papeleo de la imprenta y se ordenaron los capítulos; la ortografía es la de cada época.</p></section>`;
+export function vBiblioteca(k, q = '', fuentes = '') {
+  const s = SALAS.find((x) => x.k === k); if (s) { const l = [...deSala(k)].sort((a, b) => (k === 'nombrados' || k === 'joyas' ? 0 : a.n - b.n)); return `<p class="miga"><a href="#/biblioteca">${ICO.atras}<span>Biblioteca</span></a></p><h1>${s.t}</h1><p class="autor">${s.d}</p><div class="fichas">${l.map(ficha).join('')}</div>`; }
+  return `<h1>Biblioteca</h1><p class="autor">Cien clásicos completos. Toca uno y empieza.</p><label class="busca">${ICO.buscar}<input type="search" id="q-bib" placeholder="Título, autor o tema" value="${esc(q)}" aria-label="Buscar en la biblioteca"></label><div id="bib">${vBibCuerpo(q)}</div>${fuentes}${vCreditos}`;
+}
+export const vBibCuerpo = (q) => { if (q.trim().length > 1) { const l = hallarClasicos(q); return l.length ? `<div class="fichas">${l.map(ficha).join('')}</div>` : '<p>No está aquí. Si tienes el archivo, ábrelo con «Agregar».</p>'; } return `<nav class="saltos" aria-label="Listas">${SALAS.map((s) => `<a href="#/biblioteca/${s.k}">${s.t}</a>`).join('')}</nav>${vHoy()}${vParaTi()}${vSalas()}`; };
+
+// ---- Traer un libro ----
+const abrirGz = async (b) => { const u = new Uint8Array(b); if (u[0] !== 0x1f || u[1] !== 0x8b) return new TextDecoder().decode(u); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
+/** Baja un clásico y lo pone en el estante. Si ya estaba, lo devuelve como iba. */
+export async function traerClasico(id) {
+  const ya = libroDe(ID_CLASICO + id); const x = clasico(id); if (ya || !x) return { l: ya, x }; let b; const dentro = window.LB_LIBROS;
+  if (dentro) { if (!dentro[id]) throw new Error(`Este es de los largos: ábrelo en ${WEB.replace('https://', '')}`); b = Uint8Array.from(atob(dentro[id]), (c) => c.charCodeAt(0)); } else try { const r = await fetch(`${ES_ANDROID ? WEB : ''}biblioteca/${id}.gz`); if (!r.ok) throw new Error(r.status); b = await r.arrayBuffer(); } catch { throw new Error('No pude traerlo. La primera vez se necesita internet; después el libro queda aquí.'); }
+  const d = JSON.parse(await abrirGz(b)); const { l } = await ponerLibro({ id: ID_CLASICO + id, ti: x.ti, au: x.au, l: 'es', tipo: 'Clásico', lugar: x.lu, caps: d.caps, notas: d.notas, imagenes: {}, portada: null, n: d.n }); return { l, x, nuevo: 1 };
+}
+/** Dónde empieza de verdad un libro: después de créditos, dedicatorias y prólogos. Para los clásicos ya viene mirado. Pura. */
+export function dondeEmpieza(l) {
+  const x = l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null; if (x) return x.i || 0; if (l.propio || l.caps.length < 4) return 0;
+  const antes = /^\W*(cubierta|portada|portadilla|cr[ée]ditos|copyright|derechos|[íi]ndice|contenido|tabla de|sinopsis|dedicatoria|dedication|title page|contents|cover|sobre (el|la) autora?|about|nota (del|de la|a la) (editor|edici[óo]n|traductora?)|ep[íi]grafe|agradecimientos|acknowledg)/i; let i = 0; while (i < Math.min(8, l.caps.length - 1) && (antes.test(l.caps[i].t) || l.caps[i].n < 25)) i++; return i < 8 ? i : 0;
+}
