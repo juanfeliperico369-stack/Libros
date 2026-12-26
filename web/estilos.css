@@ -1,4 +1,4 @@
-/* Like Book. De día, papel fresco; de noche, azul de tinta. Los títulos van en Alegreya y la interfaz en Alegreya Sans. */
+/* Like Libros. De día, papel fresco; de noche, azul de tinta. Los títulos van en Alegreya y la interfaz en Alegreya Sans. */
 :root{--fondo:#EEF1EE;--carta:#FBFCFA;--tinta:#14202B;--suave:#4C5A64;--raya:#C9D1CC;--rojo:#C81E36;--sobre-rojo:#FFF;--verde:#0E6B52;--tabla:#8A5A33;--tabla2:#6A4122;--sombra:0 1px 2px #14202b1c,0 6px 18px #14202b14;--arriba:env(safe-area-inset-top,0px);--abajo:env(safe-area-inset-bottom,0px);color-scheme:light}
 :root[data-tema=noche]{--fondo:#0B1526;--carta:#13213A;--tinta:#F3E7D2;--suave:#B4B3AC;--raya:#2B3A55;--rojo:#FF6276;--sobre-rojo:#16060A;--verde:#62D0A8;--tabla:#5B3A20;--tabla2:#3A2413;--sombra:0 1px 2px #0006,0 8px 22px #0005;color-scheme:dark}
 :root.fuerte{--fondo:#fff;--carta:#fff;--tinta:#000;--suave:#000;--raya:#000;--rojo:#A30018;--sombra:none}:root.fuerte[data-tema=noche]{--fondo:#000;--carta:#000;--tinta:#fff;--suave:#fff;--raya:#fff;--rojo:#FFD23F;--sobre-rojo:#000}

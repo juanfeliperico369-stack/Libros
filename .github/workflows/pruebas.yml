@@ -1,12 +1,12 @@
 # En cada subida: arma la web, corre las pruebas y compila Android sin firma.
-name: Like Book
+name: Like Libros
 on:
   push:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: like-book-${{ github.ref }}
+  group: like-libros-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   comprobar:

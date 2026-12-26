@@ -1,4 +1,4 @@
-# Plan vivo de Like Book
+# Plan vivo de Like Libros
 Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 
 ## 1.0 · Tu libro, preparado
@@ -22,7 +22,7 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ✅ 1.1.0 · Escuela, hospital, mercado, cárcel y espacio: palabras, grabado, luz y sonido. Son catorce lugares
 - ✅ 1.1.0 · Notas al pie en una hoja (EPUB, Word, HTML) y tablas de verdad
 - ✅ 1.1.0 · El nombre de la app vive en un solo lugar (`package.json`)
-- 🔄 Nombre definitivo: el autor dijo Like Book; «Likebook» es marca de lectores electrónicos. Propuesta: Like Libros
+- ✅ Nombre definitivo: **Like Libros** (el autor, 26-dic). «Like Book» se descartó: «Likebook» es marca de lectores electrónicos
 - ⏳ Más grabados distintos por lugar
 
 ## 1.2 · Hermana de Like Music

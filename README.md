@@ -1,4 +1,4 @@
-# Like Book
+# Like Libros
 
 **Abres tu libro y la app te lo prepara: cómo se ve, cómo suena, cómo se siente y qué lo rodea. Sin anuncios y sin sacar el libro de tu equipo.**
 
