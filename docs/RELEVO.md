@@ -1,4 +1,4 @@
-# Relevo de Like Book (26-dic-2026, versión 1.5.1)
+# Relevo de Like Book (26-dic-2026, versión 1.6.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -31,6 +31,7 @@
 | Seguir en otra pantalla (`paso.js`, `Vecinos.java`, `Recibidor.java`) | ✅ 1.3.0; ⏳ sin probar que dos equipos reales se encuentren en el wifi |
 | Música del libro, marca nueva, llevarse las citas, invitar | ✅ 1.4.0; 28 pruebas; el Quijote abre en 1,7 s y pasa hojas sin trabarse (Chromium). ⏳ nadie ha oído la música |
 | Biblioteca de cien clásicos, inicio por listas, lector que sigue el dedo | ✅ 1.5.0; 33 pruebas; abrir el Quijote desde la biblioteca toma 0,8 s (Chromium). ⏳ sin probar en un celular |
+| Voces propias, apertura, «Leer un rato», orden, repisas, estrellas y letra propia | ✅ 1.6.0; 39 pruebas y una pasada en Chromium (las voces se bajan y leen). ⏳ nadie las ha oído en un celular; un equipo modesto puede quedarse corto y la app vuelve sola a la voz del sistema |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -48,6 +49,8 @@
 ## Decisiones tomadas mientras el autor contesta
 - **Los libros abiertos en la 1.0** aprenden solos los lugares nuevos. Para ver sus notas al pie y sus tablas hay que volver a abrir el archivo: se conserva por dónde iba, las citas y lo corregido.
 - **Nombre: Like Book, definitivo** (el autor, 26-dic: «el nombre es like book, ese es el nombre definitivo»). Se cambia en `nombre`, en `package.json`, y sale en todas partes. El repositorio y la dirección web siguen llamándose `Libros` para no romper los enlaces. Pendiente del autor: «Likebook» es marca de unos lectores electrónicos de Boyue; hay que consultarlo en la SIC antes de publicar en tiendas.
+- **Las voces de la casa (1.6.0)** se bajan de la página de Like Music (`Like-Music/voces/`), una vez y con huella comprobada: así las dos apps usan los mismos archivos. `garganta.js`, `fonemas.js` y `obertura.js` son iguales en los dos repositorios: se cambian en uno y se copian al otro.
+- **«Leer un rato»** no muestra reloj ni cuenta rachas (ley 3). Avisa al pasar la hoja o al acabar una frase, nunca a mitad de renglón.
 - **Id de Android `com.onezero.libros`,** sin el nombre comercial a propósito: el nombre puede cambiar sin perder las instalaciones. Después de publicar en Play ya no se cambia.
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
 - **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.

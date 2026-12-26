@@ -19,3 +19,4 @@
   - Las carátulas se tallan cuando están por verse (`mirarFichas`): cien de una vez trabarían un celular modesto.
   - Lo recién bajado queda en `crudo/`, fuera del repositorio; `node tools/biblioteca.mjs` lo vuelve a pulir en 17 segundos sin bajar nada.
 - **26-dic-2026 · Claude · 1.5.1.** Nombre definitivo del autor: **Like Book**. Cambia en la app, la web, el letrero de la TV y la tarjeta. Los libros guardados siguen igual. Prueba nueva: ningún comentario a mitad de renglón puede tragarse código (en Like Music uno así había dejado muda la radio de la web).
+- **26-dic-2026 · Claude · 1.6.0.** Voces propias (Faro, Marea y a tu medida), apertura con los colores del último libro, «Leer un rato» con respiración y pausa, estante con orden, filtros, repisas y estrellas, y letra propia. En Android, el servicio acompaña la voz de la página para que no se corte con la pantalla apagada. 39 pruebas.

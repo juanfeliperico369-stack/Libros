@@ -208,7 +208,7 @@ public final class MainActivity extends Activity {
                     case "tema": tema(o); return;
                     case "leyendo": leyendo = o.optBoolean("si"); teclas = o.optBoolean("teclas"); encender(); return;
                     case "voces": Narrador.voces(MainActivity.this); return;
-                    case "hablar": case "callar": Narrador.orden(MainActivity.this, o); return;
+                    case "hablar": case "acompanar": case "callar": Narrador.orden(MainActivity.this, o); return;
                     case "avisos": if (Build.VERSION.SDK_INT >= 33 && !preguntoAvisos && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) { preguntoAvisos = true; requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, PIDE_AVISOS); } return;
                     case "recibir": mano.removeCallbacks(cierre); if (o.optBoolean("si")) abrirPuerta(); else mano.postDelayed(cierre, 60000); return;
                     case "vecinos": if (!o.optBoolean("si")) { vecinos.parar(); return; } vecinos.buscar((l) -> { JSONArray a = new JSONArray(); for (Vecinos.Vecino v : l) a.put(v.nombre); try { emitir("vecinos", new JSONObject().put("l", a)); } catch (JSONException e) { throw new IllegalStateException(e); } }); return;
