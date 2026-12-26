@@ -11,6 +11,8 @@ android {
         minSdk 24
         targetSdk 36
         versionName pkg.version
+        resValue 'string', 'app', pkg.nombre // el nombre vive en package.json
+        resValue 'string', 'abrir', "Leer en ${pkg.nombre}"
         versionCode partes[0] * 10000 + partes[1] * 100 + partes[2]
     }
     signingConfigs {

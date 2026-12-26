@@ -1,4 +1,4 @@
-# Relevo de Like Book (26-dic-2026, versión 1.0.0)
+# Relevo de Like Book (26-dic-2026, versión 1.1.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -24,6 +24,7 @@
 | Grabados, luz y sonido por lugar | ✅ |
 | Narrador (web y Android) | ✅ en web con voz simulada · ⏳ en celular |
 | Citas, notas, tarjetas, búsqueda, estadísticas, copia | ✅ |
+| Corregir lugares y personajes, voz por personaje, notas al pie, tablas | ✅ 1.1.0 |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -35,8 +36,11 @@ La muestra web es una página privada del autor en claude.ai (se arma con `node 
 - El sonido del lugar se armó por cálculo y nadie lo ha oído todavía.
 - El modo de una frase con TalkBack.
 
+- Los cinco sonidos y las voces por personaje de la 1.1.
+
 ## Decisiones tomadas mientras el autor contesta
-- **Nombre: Like Book** (el autor, 26-dic). Ojo: «Likebook» es la marca de unos lectores electrónicos de Boyue, del mismo ramo. Falta consultar la marca en la SIC antes de publicar.
+- **Los libros abiertos en la 1.0** aprenden solos los lugares nuevos. Para ver sus notas al pie y sus tablas hay que volver a abrir el archivo: se conserva por dónde iba, las citas y lo corregido.
+- **Nombre: Like Book** (el autor, 26-dic; en revisión, propuesta: Like Libros). Se cambia en `nombre`, en `package.json`, y sale en todas partes. Ojo: «Likebook» es la marca de unos lectores electrónicos de Boyue, del mismo ramo. Falta consultar la marca en la SIC antes de publicar.
 - **Id de Android `com.onezero.libros`,** sin el nombre comercial a propósito: el nombre puede cambiar sin perder las instalaciones. Después de publicar en Play ya no se cambia.
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
 - **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.
