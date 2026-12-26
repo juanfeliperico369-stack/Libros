@@ -1,0 +1,8 @@
+<resources>
+    <string name="app" translatable="false">Libros</string>
+    <string name="abrir">Leer en Libros</string>
+    <string name="canal">Narrador</string>
+    <string name="antes">Frase anterior</string><string name="pausar">Pausar</string><string name="seguir">Seguir</string><string name="otra">Frase siguiente</string>
+    <color name="fondo">#EEF1EE</color><color name="icono_fondo">#D4213A</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/fondo</item></style>
+</resources>

@@ -1,0 +1,12 @@
+{
+  "name": "libros",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Abres tu libro y la app te lo prepara: cómo se ve, cómo suena y qué lo rodea.",
+  "scripts": {
+    "construir": "node tools/construir.mjs",
+    "prueba": "node --test pruebas/unidad.mjs",
+    "iconos": "node tools/iconos.mjs"
+  }
+}
