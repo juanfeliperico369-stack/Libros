@@ -25,8 +25,11 @@ const HACE = {
 };
 const callar = (k) => { if (!k) return; k.fuera = true; k.r.forEach(clearTimeout); k.g.gain.cancelScheduledValues(C.currentTime); k.g.gain.setTargetAtTime(0, C.currentTime, 0.7); setTimeout(() => { for (const x of k.x) try { x.stop(); } catch { /* ya paró */ } k.g.disconnect(); }, 4000); };
 const nivel = () => { if (salida) salida.gain.setTargetAtTime(S.ajustes.volumen * agachado, C.currentTime, 0.4); };
+/** La salida de sonido de la app: una sola para el lugar y la música. */
+export function mesaDe() { if (!C) { C = new (window.AudioContext || window.webkitAudioContext)(); salida = C.createGain(); salida.gain.value = 0; salida.connect(C.destination); } C.resume(); return C; }
+const OYEN = []; export const alNivel = (f) => { OYEN.push(f); };
 /** Pone el sonido de un lugar. Sin lugar o apagado, se va bajando hasta callar. */
-export function sonar(lugar, noche) { const si = S.ajustes.sonido && HACE[lugar]; if (!si) { callar(capa); capa = null; return; } const id = `${lugar}${noche ? 1 : 0}`; if (capa?.id === id) return nivel(); if (!C) { C = new (window.AudioContext || window.webkitAudioContext)(); salida = C.createGain(); salida.gain.value = 0; salida.connect(C.destination); } C.resume(); callar(capa); capa = { id, g: C.createGain(), x: [], r: [], fuera: false }; capa.g.gain.value = 0; capa.g.connect(salida); HACE[lugar](capa, noche); capa.g.gain.setTargetAtTime(1, C.currentTime, 1.4); nivel(); }
+export function sonar(lugar, noche) { const si = S.ajustes.sonido && S.ajustes.suena !== 'musica' && HACE[lugar]; if (!si) { callar(capa); capa = null; return; } const id = `${lugar}${noche ? 1 : 0}`; if (capa?.id === id) return nivel(); mesaDe(); callar(capa); capa = { id, g: C.createGain(), x: [], r: [], fuera: false }; capa.g.gain.value = 0; capa.g.connect(salida); HACE[lugar](capa, noche); capa.g.gain.setTargetAtTime(1, C.currentTime, 1.4); nivel(); }
 export const callarAmbiente = () => { callar(capa); capa = null; };
 /** Mientras el narrador habla, el lugar se oye más lejos. */
-export const agacharAmbiente = (si) => { agachado = si ? 0.4 : 1; if (C) nivel(); }; export const volumenAmbiente = () => { if (C) nivel(); };
+export const agacharAmbiente = (si) => { agachado = si ? 0.4 : 1; if (C) nivel(); for (const f of OYEN) f(agachado); }; export const volumenAmbiente = () => { if (C) nivel(); };

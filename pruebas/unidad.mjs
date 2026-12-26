@@ -47,3 +47,13 @@ test('un libro que llega de otra pantalla se revisa entero antes de guardarse', 
   igual(revisarPaquete({ app: 'libros', uno: { ...u, pos: { c: 40, b: -2, p: 8 }, lugar: 'constructor' } }).sigue, { ...r.sigue, pos: { c: 0, b: 0, o: 0, p: 0 }, lugar: '' });
   for (const mal of [null, {}, { app: 'libros' }, { app: 'libros', uno: { ...u, id: '../x' } }, { app: 'libros', uno: { ...u, caps: [] } }, { app: 'libros', uno: { ...u, caps: [{ b: [{ k: 'script', x: 'a' }] }] } }]) assert.equal(revisarPaquete(mal), null);
 });
+test('cada libro tiene su tema: es siempre el mismo, cabe en su compás y cambia con el ánimo', async () => {
+  const { compasDe, temaDe } = await import('../web/js/musica.js'); igual(temaDe('labc12'), temaDe('labc12')); const l = Array.from({ length: 60 }, (_, i) => temaDe(`l${i}`)); assert.ok(new Set(l.map((x) => JSON.stringify(x.motivo))).size > 40, 'los temas se parecen demasiado');
+  for (const x of l) for (const a of ['', 'tierno', 'tenso']) for (const o of [false, true]) for (let n = 0; n < 8; n++) for (const y of compasDe(x, n, a, o, 'mar')) assert.ok(y.hz > 50 && y.hz < 2400 && y.t >= 0 && y.t < x.pulso * 4 * 1.2 && y.dura > 0 && y.vol > 0 && y.vol <= 0.09, JSON.stringify(y));
+  assert.notDeepEqual(compasDe(l[0], 0, 'tenso').map((y) => y.hz), compasDe(l[0], 0, 'tierno').map((y) => y.hz)); assert.ok([0, 1, 2, 3, 4, 5, 6, 7].filter((n) => compasDe(l[0], n).length > 3).length <= 4, 'deja silencio para leer');
+});
+test('las citas se llevan en orden, por libro y con su capítulo', async () => {
+  const { citasEnTexto } = await import('../web/js/citas.js'); const de = (id) => (id === 'a' ? { ti: 'Faro', au: 'Ana', caps: [{ t: 'Uno' }, { t: 'Dos' }] } : null);
+  const x = citasEnTexto([{ l: 'a', c: 1, b: 0, a: 0, x: 'La luz.', n: 'Volver aquí' }, { l: 'a', c: 0, b: 2, a: 0, x: 'Había un faro.' }, { l: 'z', c: 0, x: 'Suelta' }], de).replaceAll('\r\n', '\n');
+  assert.ok(x.startsWith('FARO\nAna\n')); assert.ok(x.indexOf('Había un faro.') < x.indexOf('La luz.')); assert.ok(x.includes('Dos\n\n«La luz.»\n   Nota: Volver aquí')); assert.ok(x.includes('«Suelta»'));
+});

@@ -165,6 +165,8 @@ public final class MainActivity extends Activity {
 
     // ---- La página ----
     private final class Cliente extends WebViewClient {
+        /** Si al sistema le falta memoria y cierra la página, se abre otra vez en vez de cerrarse la app. El lugar del libro ya está guardado. */
+        @android.annotation.TargetApi(26) @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { if (v != web) return true; lista = false; ((android.view.ViewGroup) v.getParent()).removeView(v); v.destroy(); recreate(); return true; }
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl(); if (!HOST.equals(u.getHost())) return null; String p = String.valueOf(u.getPath());
             if (p.startsWith("/entrada/")) return entrada(p.substring(9));
@@ -213,6 +215,7 @@ public final class MainActivity extends Activity {
                     case "destino": destino = vecinos.cual(o.optString("n")); numero = o.optString("x").replaceAll("\\D", ""); return;
                     case "teclado": ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(web, 0); return;
                     case "vibra": vibrar(o.optJSONArray("p")); return;
+                    case "mandar": abrir(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.optString("x")), null)); return;
                     case "afuera": moveTaskToBack(true); return;
                     case "ajustes-voz": if (!abrir(new Intent("com.android.settings.TTS_SETTINGS"))) abrir(new Intent(android.provider.Settings.ACTION_SETTINGS)); return;
                     default:

@@ -1,4 +1,4 @@
-# Relevo de Like Libros (26-dic-2026, versión 1.3.0)
+# Relevo de Like Libros (26-dic-2026, versión 1.4.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Libros** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -7,6 +7,7 @@
 - Cada versión, profesional y completa. Diseño original: se inspira, no se copia.
 - Divertida, atractiva, intuitiva y profunda. Poco chat. Se decide lo que no esté contestado y se anota aquí.
 - Que no parezca hecha por una IA. Español de Colombia, todo público.
+- **Minimalismo de las acciones (26-dic):** la gente busca lo más rápido y no quiere añadir nada. Un toque, buenos valores de fábrica y lo opcional en Ajustes.
 - Verificar por sintaxis y conexiones; una sola prueba de navegador al final. Las largas, cuando el autor las pida.
 
 ## Las leyes de la lectura (no se rompen)
@@ -27,10 +28,11 @@
 | Corregir lugares y personajes, voz por personaje, notas al pie, tablas | ✅ 1.1.0 |
 | TV, modo «En grande», recibir por wifi, otros formatos | ✅ 1.2.0; ⏳ sin probar en una TV |
 | Seguir en otra pantalla (`paso.js`, `Vecinos.java`, `Recibidor.java`) | ✅ 1.3.0 en la rama, **sin PR**; ⏳ sin probar que dos equipos reales se encuentren en el wifi |
+| Música del libro, marca nueva, llevarse las citas, invitar | ✅ 1.4.0 en la rama, **sin PR**; 28 pruebas; el Quijote abre en 1,7 s y pasa hojas sin trabarse (Chromium). ⏳ nadie ha oído la música |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
-La muestra web es una página privada del autor en claude.ai (se arma con `node tools/enlace.mjs`; identificador `265a2c76-1d52-4b58-9ba9-97510fba5f29`). Ahí no se puede guardar archivos ni consultar Wikcionario.
+**La web pública** es https://juanfeliperico369-stack.github.io/Libros/ y se renueva al unir a `main` (hoy está en la 1.2.0). La muestra es una página privada del autor en claude.ai (se arma con `node tools/enlace.mjs`; identificador `265a2c76-1d52-4b58-9ba9-97510fba5f29`). Ahí no se puede guardar archivos ni consultar Wikcionario.
 
 ## Lo que NO se ha probado
 - Ningún celular, tableta ni iPhone de verdad. Tampoco una voz de verdad: el navegador de aquí no trae ninguna.

@@ -1,4 +1,6 @@
 // Utilidades compartidas. Sin dependencias.
+/** La página pública: a donde se invita. */
+export const WEB = 'https://juanfeliperico369-stack.github.io/Libros/';
 export const ES_ANDROID = typeof window !== 'undefined' && !!window.LBAndroid;
 /** Una TV: Android TV y Google TV lo dicen; en un navegador se nota por su nombre, o se fuerza con ?tv. */
 export const ES_TV = typeof window !== 'undefined' && (window.LB_TV === true || /[?&]tv\b/.test(window.location?.search || '') || /SMART-TV|SmartTV|Web0S|webOS\.TV|Tizen.*TV|GoogleTV|Android TV|HbbTV|BRAVIA|\bAFT[A-Z]/i.test(window.navigator?.userAgent || ''));

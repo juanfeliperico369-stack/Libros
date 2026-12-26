@@ -21,6 +21,8 @@ Vanilla JS en módulos que `tools/construir.mjs` une en un solo HTML. Sin librer
 | `estado`, `almacen` | IndexedDB: libros, textos, imagenes, notas, dias, varios |
 | `lector` | Hojas por columnas CSS, posición `{ c, b, o, p }`, guía, selección, seguimiento de la voz |
 | `voz`, `ambiente` | La cola del narrador y el sonido del lugar |
+| `musica` | El tema de cada libro. `temaDe` y `compasDe` son puras. Calla más de lo que suena, y un cambio llega con el compás siguiente |
+| `marca`, `citas` | El dibujo (nace en `Like-Music/web/js/marca.js`, `PIEZAS_LIBROS`) · las citas en texto. Íconos: `tools/iconos.mjs`, `letrero.mjs` y `tarjeta.mjs` |
 | `vistas`, `app` | Pantallas (solo HTML) y acciones (`data-a` → `A`) |
 | `Narrador.java` | Servicio en primer plano con la voz de Android. `MainActivity.java`: puente con clave, archivos, teclas |
 

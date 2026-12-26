@@ -13,3 +13,4 @@
   - Si en los dos equipos se leyó, gana el lugar del que leyó de último. Las citas se suman.
   - Con ocho números malos la puerta deja de aceptar números hasta abrirla otra vez.
   - Lo que llega se revisa en `revisarPaquete` (puro) antes de guardarse.
+- **26-dic-2026 · Claude · 1.4.0.** La marca de la casa, música propia de cada libro, citas para llevar e invitar con un código. Corregido: si a Android le falta memoria, la página se vuelve a abrir en vez de cerrarse la app.
