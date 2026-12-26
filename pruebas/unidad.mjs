@@ -41,3 +41,19 @@ test('el código para mandar un libro cabe y tiene sus tres esquinas', async () 
   const { cuadrosDe } = await import('../web/js/cuadros.js'); const q = cuadrosDe('http://192.168.100.200:8420/k3f9ab'); const N = q.length; assert.ok(N <= 33);
   for (const [y, x] of [[0, 0], [0, N - 7], [N - 7, 0]]) { assert.ok(q[y][x] && q[y + 3][x + 3] && !q[y + 1][x + 1]); }
 });
+test('un libro que llega de otra pantalla se revisa entero antes de guardarse', async () => {
+  const { revisarPaquete } = await import('../web/js/paso.js'); const u = { id: 'labc12', ti: 'Faro', l: 'es', n: 9, caps: [{ t: 'Uno', n: 9, b: [{ k: 'p', x: 'Había un faro.' }] }], pos: { c: 0, b: 0, o: 4, p: 0.5 }, t: 7, lugar: 'mar', mano: { 0: ['mar', 1], 9: ['mar', 0], x: 1 } };
+  const r = revisarPaquete({ app: 'libros', uno: u, citas: [{ id: 'n1', c: 0, x: 'faro' }, { id: 'n2', c: 4, x: 'no existe' }] }); igual(r.sigue.pos, u.pos); igual(r.sigue.mano, { 0: ['mar', 1] }); igual(r.citas.map((n) => n.id), ['n1']); assert.equal(r.sigue.lugar, 'mar');
+  igual(revisarPaquete({ app: 'libros', uno: { ...u, pos: { c: 40, b: -2, p: 8 }, lugar: 'constructor' } }).sigue, { ...r.sigue, pos: { c: 0, b: 0, o: 0, p: 0 }, lugar: '' });
+  for (const mal of [null, {}, { app: 'libros' }, { app: 'libros', uno: { ...u, id: '../x' } }, { app: 'libros', uno: { ...u, caps: [] } }, { app: 'libros', uno: { ...u, caps: [{ b: [{ k: 'script', x: 'a' }] }] } }]) assert.equal(revisarPaquete(mal), null);
+});
+test('cada libro tiene su tema: es siempre el mismo, cabe en su compás y cambia con el ánimo', async () => {
+  const { compasDe, temaDe } = await import('../web/js/musica.js'); igual(temaDe('labc12'), temaDe('labc12')); const l = Array.from({ length: 60 }, (_, i) => temaDe(`l${i}`)); assert.ok(new Set(l.map((x) => JSON.stringify(x.motivo))).size > 40, 'los temas se parecen demasiado');
+  for (const x of l) for (const a of ['', 'tierno', 'tenso']) for (const o of [false, true]) for (let n = 0; n < 8; n++) for (const y of compasDe(x, n, a, o, 'mar')) assert.ok(y.hz > 50 && y.hz < 2400 && y.t >= 0 && y.t < x.pulso * 4 * 1.2 && y.dura > 0 && y.vol > 0 && y.vol <= 0.09, JSON.stringify(y));
+  assert.notDeepEqual(compasDe(l[0], 0, 'tenso').map((y) => y.hz), compasDe(l[0], 0, 'tierno').map((y) => y.hz)); assert.ok([0, 1, 2, 3, 4, 5, 6, 7].filter((n) => compasDe(l[0], n).length > 3).length <= 4, 'deja silencio para leer');
+});
+test('las citas se llevan en orden, por libro y con su capítulo', async () => {
+  const { citasEnTexto } = await import('../web/js/citas.js'); const de = (id) => (id === 'a' ? { ti: 'Faro', au: 'Ana', caps: [{ t: 'Uno' }, { t: 'Dos' }] } : null);
+  const x = citasEnTexto([{ l: 'a', c: 1, b: 0, a: 0, x: 'La luz.', n: 'Volver aquí' }, { l: 'a', c: 0, b: 2, a: 0, x: 'Había un faro.' }, { l: 'z', c: 0, x: 'Suelta' }], de).replaceAll('\r\n', '\n');
+  assert.ok(x.startsWith('FARO\nAna\n')); assert.ok(x.indexOf('Había un faro.') < x.indexOf('La luz.')); assert.ok(x.includes('Dos\n\n«La luz.»\n   Nota: Volver aquí')); assert.ok(x.includes('«Suelta»'));
+});

@@ -29,15 +29,16 @@ final class Recibidor {
     interface Llega { void archivo(File f, String nombre); }
     private static final long TOPE = 300L * 1024 * 1024; private static final String LETRAS = "23456789abcdefghjkmnpqrstuvwxyz";
     private final ServerSocket puerta; private final ExecutorService manos = Executors.newFixedThreadPool(3); private final File carpeta; private final String pagina; private final Llega llega; private final InetAddress yo;
-    final String clave; private int cuenta;
+    final String clave, numero; private int cuenta, fallos;
 
     Recibidor(File carpeta, String pagina, Llega llega) throws IOException { this(casa(), carpeta, pagina, llega); }
     Recibidor(InetAddress donde, File carpeta, String pagina, Llega llega) throws IOException {
         yo = donde; if (yo == null) throw new IOException("sin red"); this.carpeta = carpeta; this.pagina = pagina; this.llega = llega; if (!carpeta.isDirectory() && !carpeta.mkdirs()) throw new IOException("sin espacio");
-        StringBuilder s = new StringBuilder(); SecureRandom r = new SecureRandom(); for (int i = 0; i < 6; i++) s.append(LETRAS.charAt(r.nextInt(LETRAS.length()))); clave = s.toString();
+        StringBuilder s = new StringBuilder(); SecureRandom r = new SecureRandom(); for (int i = 0; i < 6; i++) s.append(LETRAS.charAt(r.nextInt(LETRAS.length()))); clave = s.toString(); numero = String.format(Locale.ROOT, "%04d", r.nextInt(10000));
         ServerSocket p; try { p = new ServerSocket(8420, 8, yo); } catch (IOException e) { p = new ServerSocket(0, 8, yo); } puerta = p;
         Thread t = new Thread(() -> { while (!puerta.isClosed()) try { Socket c = puerta.accept(); try { manos.execute(() -> atender(c)); } catch (RejectedExecutionException e) { c.close(); } } catch (IOException e) { /* se cerró la puerta */ } }, "recibidor"); t.setDaemon(true); t.start();
     }
+    int puerto() { return puerta.getLocalPort(); }
     String direccion() { return "http://" + yo.getHostAddress() + ":" + puerta.getLocalPort() + "/" + clave; }
     void cerrar() { try { puerta.close(); } catch (IOException e) { /* ya estaba cerrada */ } manos.shutdown(); }
 
@@ -54,6 +55,8 @@ final class Recibidor {
             InputStream in = new BufferedInputStream(s.getInputStream(), 65536); OutputStream out = s.getOutputStream(); String[] p = renglon(in).split(" "); if (p.length < 2) return; long largo = -1;
             for (int i = 0; i < 80; i++) { String h = renglon(in); if (h.isEmpty()) break; if (h.toLowerCase(Locale.ROOT).startsWith("content-length:")) try { largo = Long.parseLong(h.substring(15).trim()); } catch (NumberFormatException e) { largo = -1; } }
             int q = p[1].indexOf('?'); String ruta = q < 0 ? p[1] : p[1].substring(0, q);
+            // La otra app encuentra este equipo sola y la persona escribe el número de la pantalla. Con ocho intentos malos, el número deja de servir.
+            if (p[0].equals("POST") && ruta.startsWith("/par/")) { boolean bien; synchronized (this) { bien = fallos < 8 && ruta.equals("/par/" + numero); if (!bien) fallos++; } if (!bien) { responder(out, "403 Forbidden", "text/plain", ""); return; } ruta = "/" + clave; }
             if (!ruta.equals("/" + clave)) { responder(out, "404 Not Found", "text/plain", "Mira otra vez la dirección en la pantalla."); return; }
             if (p[0].equals("GET")) { responder(out, "200 OK", "text/html", pagina); return; }
             if (!p[0].equals("POST")) { responder(out, "405 Method Not Allowed", "text/plain", ""); return; }
@@ -63,6 +66,16 @@ final class Recibidor {
             try (FileOutputStream o = new FileOutputStream(f)) { byte[] b = new byte[65536]; long falta = largo; for (int n; falta > 0 && (n = in.read(b, 0, (int) Math.min(b.length, falta))) > 0; falta -= n) o.write(b, 0, n); entero = falta == 0; } finally { if (!entero) f.delete(); }
             if (!entero) return; responder(out, "200 OK", "text/plain", "Listo"); llega.archivo(f, nombre.isEmpty() ? "Libro" : nombre);
         } catch (IOException e) { /* el otro equipo cortó: puede volver a intentarlo */ }
+    }
+    /** Manda un archivo a otro equipo con la app. Devuelve lo que contestó: 200 llegó, 403 el número no era, 413 no cupo; 0 si no se pudo hablar. */
+    static int mandar(InetAddress donde, int puerto, String numero, File f, String nombre) { int r = pedir(donde, puerto, numero, null, ""); return r == 411 ? pedir(donde, puerto, numero, f, nombre) : r; } // primero prueba el número, sin gastar el archivo
+    private static int pedir(InetAddress donde, int puerto, String numero, File f, String nombre) {
+        try (Socket s = new Socket(); InputStream de = f == null ? new java.io.ByteArrayInputStream(new byte[0]) : new java.io.FileInputStream(f)) {
+            s.connect(new java.net.InetSocketAddress(donde, puerto), 8000); s.setSoTimeout(60000); OutputStream o = s.getOutputStream();
+            o.write(("POST /par/" + numero + "?n=" + java.net.URLEncoder.encode(nombre, "UTF-8").replace("+", "%20") + " HTTP/1.1\r\nHost: equipo\r\nContent-Length: " + (f == null ? 0 : f.length()) + "\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+            try { byte[] b = new byte[65536]; for (int n; (n = de.read(b)) > 0; ) o.write(b, 0, n); o.flush(); } catch (IOException e) { /* contestó antes de recibirlo todo: abajo se lee por qué */ }
+            String[] r = renglon(new BufferedInputStream(s.getInputStream())).split(" "); return r.length > 1 ? Integer.parseInt(r[1]) : 0;
+        } catch (IOException | NumberFormatException e) { return 0; }
     }
     private static String renglon(InputStream in) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); for (int b; (b = in.read()) >= 0 && b != '\n'; ) { if (b != '\r') o.write(b); if (o.size() > 8192) throw new IOException("renglón muy largo"); } return new String(o.toByteArray(), StandardCharsets.UTF_8); }
     private static void responder(OutputStream o, String estado, String tipo, String t) throws IOException {

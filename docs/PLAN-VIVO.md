@@ -29,17 +29,20 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ✅ 1.2.0 · Celular acostado, plegable abierto, pantalla chica y tinta electrónica
 - ⏳ Probarla en una TV de verdad (Android TV o Google TV)
 - ⏳ Samsung (Tizen) y LG (webOS): son otras tiendas y otros paquetes; piden cuenta de desarrollador en cada una
-- ⏳ Pasar un libro con su avance del celular a la TV y de vuelta, sin cuenta
-- ⏳ Like Music en la TV: el control remoto (`mando.js`) ya sirve de base
+- ✅ 1.3.0 · **Seguir en otra pantalla:** el libro pasa por el wifi con el lugar, las citas y lo corregido, de ida y vuelta y sin cuenta (Android). En la web, con un archivo. ⏳ Falta con dos equipos reales
+- ✅ Like Music en la TV (3.1.0 de Like Music)
 - ⏳ Más grabados distintos por lugar
 
 ## 1.2 · Hermana de Like Music
-- ⏳ La música de Like Music debajo de la lectura, por lugar y ánimo
+- ✅ 1.4.0 · **Música del libro:** cada libro tiene un tema propio, calculado, que cambia con el lugar, el ánimo y la noche. Un solo interruptor con el sonido del lugar. ⏳ Falta que alguien la oiga
+- ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
+- ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro
 
 ## 1.3 · Documentos
 - ⏳ PDF escaneado (leer las letras de una foto), PDF de dos columnas difíciles
-- ⏳ Estudiar: resaltar, resumir a mano, exportar las citas
+- ✅ 1.4.0 · Llevarse las citas en un archivo de texto, por libro y capítulo
+- ⏳ Estudiar: resumir a mano
 
 ## Descartado
 - ⏹ Lectura veloz, rachas y retos: contradicen las leyes de la lectura

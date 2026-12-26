@@ -7,6 +7,7 @@ import { contarHoja } from './metricas.js';
 import { lamina, tintasDe } from './laminas.js';
 import { LETRAS, enFrase, hojaDe } from './acceso.js';
 import { callarAmbiente, sonar } from './ambiente.js';
+import { callarMusica, musicar } from './musica.js';
 
 export const L = { l: null, x: null, c: 0, i: 0, z: 0, f: [], hoja: 0, hojas: 1, desde: 0, urls: new Map(), sale: null, banda: 0 };
 const FAMILIA = { libro: '"LB Libro",Georgia,serif', sans: '"LB Voz",system-ui,sans-serif', clara: '"LB Clara",system-ui,sans-serif', sistema: 'system-ui,sans-serif' };
@@ -51,7 +52,7 @@ export function irAPos({ b, o }, quieto) { if (!L.f.length) return asentar(); co
 export function irAHoja(n, quieto) { L.hoja = Math.max(0, Math.min(L.hojas - 1, n)); const t = tinta(); t.style.transition = quieto || sinMover() ? 'none' : 'transform .19s cubic-bezier(.3,.1,.2,1)'; t.style.transform = `translate3d(${-L.hoja * L.paso}px,0,0)`; L.i = -1; const i = (() => { const c = t.style.transform; t.style.transition = 'none'; t.style.transform = 'none'; const v = primeraVisible(); L.z = primeraVisible(true); t.style.transform = c; return v; })(); L.i = Math.min(i, L.f.length - 1); if (S.ajustes.guia) guiaArriba(); if (!quieto && !sinMover()) { t.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 190 }); } asentar(); }
 /** Lo que pasa al quedar quieta una hoja: se guarda el lugar, cambian la luz y el sonido y empieza a correr el tiempo. */
 function asentar() { const p = posAhora(); L.l.pos = p; L.l.t = Date.now(); guardarLibro(L.l); L.desde = Date.now(); L.sale?.('hoja'); ambientar(p.b); }
-export function ambientar(b) { const m = L.x.mapas[L.c]; const t = tramoEn(m, b); const r = $('#lector'); if (r) { r.dataset.lugar = S.ajustes.luz ? t.a || m.a : ''; r.dataset.noche = t.noche ? 1 : 0; r.dataset.animo = t.m; } sonar(t.a || m.a, t.noche); }
+export function ambientar(b) { const m = L.x.mapas[L.c]; const t = tramoEn(m, b); const r = $('#lector'); if (r) { r.dataset.lugar = S.ajustes.luz ? t.a || m.a : ''; r.dataset.noche = t.noche ? 1 : 0; r.dataset.animo = t.m; } sonar(t.a || m.a, t.noche); musicar(L.l.id, t.m, t.noche, t.a || m.a); }
 /** Cuenta lo leído en la hoja que se deja. */
 export function contar() { if (!L.desde || !L.l || document.hidden) return; const ms = Date.now() - L.desde; L.desde = Date.now(); let n = 0; const z = enFrase() ? L.i + 1 : S.ajustes.modo === 'corrido' ? L.i : L.z; for (let i = Math.max(0, L.i); i < Math.min(z, L.f.length); i++) n += L.f[i].n; const r = contarHoja(ms, n || 40); sumarLectura(L.l.id, { ms: r.ms, n: n ? r.n : 0 }); }
 export async function pasar(d) {
@@ -102,5 +103,5 @@ export function textoEntre(c, b, o, zb, zo) { const l = L.x.caps[c].b; if (b ===
 export async function repintar() { const p = { b: L.f[Math.max(0, L.i)]?.b || 0, o: L.f[Math.max(0, L.i)]?.a || 0 }; const h = L.hoja; const y = hojaEl()?.scrollTop; await pintarCapitulo(p); if (S.ajustes.modo === 'hoja' && h < L.hojas) irAHoja(h, true); if (S.ajustes.modo === 'corrido') hojaEl().scrollTop = y; }
 /** Busca en todo el libro, sin importar tildes: [{ c, b, o, x: trozo, a, z }]. */
 export function buscarEn(caps, q, tope = 200) { const k = llano(q).trim(); const r = []; if (k.length < 2) return r; caps.forEach((c, i) => c.b.forEach((b, j) => { if (!b.x || r.length >= tope) return; const t = llano(b.x); for (let o = t.indexOf(k); o >= 0 && r.length < tope; o = t.indexOf(k, o + k.length)) { const a = Math.max(0, b.x.lastIndexOf(' ', Math.max(0, o - 40))); const f = o + k.length + 60; const z = f >= b.x.length ? b.x.length : Math.max(o + k.length, b.x.lastIndexOf(' ', f)); r.push({ c: i, b: j, o, x: b.x.slice(a, z), a: o - a, z: o - a + k.length }); } })); return r; }
-export function cerrarLector() { if (!L.l) return; contar(); callarAmbiente(); callarFrase(); for (const u of L.urls.values()) if (u) URL.revokeObjectURL(u); L.urls.clear(); L.l = null; L.x = null; L.f = []; L.desde = 0; }
+export function cerrarLector() { if (!L.l) return; contar(); callarAmbiente(); callarMusica(); callarFrase(); for (const u of L.urls.values()) if (u) URL.revokeObjectURL(u); L.urls.clear(); L.l = null; L.x = null; L.f = []; L.desde = 0; }
 export const letraDicha = () => LETRAS[S.ajustes.letra];
