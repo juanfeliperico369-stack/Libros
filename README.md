@@ -1,8 +1,8 @@
-# Libros
+# Like Book
 
 **Abres tu libro y la app te lo prepara: cómo se ve, cómo suena, cómo se siente y qué lo rodea. Sin anuncios y sin sacar el libro de tu equipo.**
 
-App de lectura para Android y web, de Infinite Tree. «Libros» es el nombre provisional.
+App de lectura para Android y web, de Infinite Tree. El repositorio se llama `Libros`.
 
 - **Abre** EPUB, PDF con texto, Word (.docx), HTML y texto.
 - **Prepara:** reconoce dónde ocurre cada capítulo (mar, lluvia, bosque, ciudad, fuego, montaña, desierto, camino, casa), si es de noche y quién habla. Con eso talla un grabado para abrirlo, pone una luz y, si quieres, un sonido.

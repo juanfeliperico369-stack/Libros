@@ -1,6 +1,6 @@
 {
-  "name": "Libros",
-  "short_name": "Libros",
+  "name": "Like Book",
+  "short_name": "Like Book",
   "description": "Abres tu libro y la app te lo prepara: cómo se ve, cómo suena y qué lo rodea.",
   "lang": "es-CO",
   "start_url": "./",

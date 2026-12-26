@@ -1,7 +1,7 @@
-# Relevo de Libros (26-dic-2026, versión 1.0.0)
+# Relevo de Like Book (26-dic-2026, versión 1.0.0)
 
 ## Prompt para quien sigue
-> Sigues el desarrollo de **Libros** (nombre provisional), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
+> Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
 
 ## Reglas del autor
 - Cada versión, profesional y completa. Diseño original: se inspira, no se copia.
@@ -25,7 +25,7 @@
 | Narrador (web y Android) | ✅ en web con voz simulada · ⏳ en celular |
 | Citas, notas, tarjetas, búsqueda, estadísticas, copia | ✅ |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
-| Nombre definitivo, precio, publicación | ⏳ decide el autor |
+| Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
 La muestra web es una página privada del autor en claude.ai (se arma con `node tools/enlace.mjs`; identificador `265a2c76-1d52-4b58-9ba9-97510fba5f29`). Ahí no se puede guardar archivos ni consultar Wikcionario.
 
@@ -36,7 +36,8 @@ La muestra web es una página privada del autor en claude.ai (se arma con `node 
 - El modo de una frase con TalkBack.
 
 ## Decisiones tomadas mientras el autor contesta
-- **Id de Android `com.onezero.libros`, provisional.** Se puede cambiar hasta el día en que se publique en Play; después no.
+- **Nombre: Like Book** (el autor, 26-dic). Ojo: «Likebook» es la marca de unos lectores electrónicos de Boyue, del mismo ramo. Falta consultar la marca en la SIC antes de publicar.
+- **Id de Android `com.onezero.libros`,** sin el nombre comercial a propósito: el nombre puede cambiar sin perder las instalaciones. Después de publicar en Play ya no se cambia.
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
 - **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.
 - **Los lomos se leen de abajo hacia arriba,** como se acostumbra en los libros en español.

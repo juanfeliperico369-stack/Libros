@@ -6,7 +6,7 @@ android {
     namespace 'com.onezero.libros'
     compileSdk 36
     defaultConfig {
-        // Provisional mientras el autor escoge el nombre. Después de publicar ya no se puede cambiar.
+        // No lleva el nombre comercial a propósito: así el nombre puede cambiar y las copias instaladas se siguen actualizando.
         applicationId 'com.onezero.libros'
         minSdk 24
         targetSdk 36

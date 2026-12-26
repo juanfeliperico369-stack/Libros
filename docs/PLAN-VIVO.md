@@ -1,4 +1,4 @@
-# Plan vivo de Libros
+# Plan vivo de Like Book
 Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 
 ## 1.0 · Tu libro, preparado
