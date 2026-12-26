@@ -1,7 +1,7 @@
-# Relevo de Like Libros (26-dic-2026, versión 1.5.0)
+# Relevo de Like Book (26-dic-2026, versión 1.5.1)
 
 ## Prompt para quien sigue
-> Sigues el desarrollo de **Like Libros** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
+> Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
 
 ## Reglas del autor
 - Cada versión, profesional y completa. Diseño original: se inspira, no se copia.
@@ -47,7 +47,7 @@
 
 ## Decisiones tomadas mientras el autor contesta
 - **Los libros abiertos en la 1.0** aprenden solos los lugares nuevos. Para ver sus notas al pie y sus tablas hay que volver a abrir el archivo: se conserva por dónde iba, las citas y lo corregido.
-- **Nombre: Like Libros** (el autor, 26-dic). Se cambia en `nombre`, en `package.json`, y sale en todas partes. «Like Book» se descartó: «Likebook» es marca de unos lectores electrónicos de Boyue. Falta consultar «Like Libros» en la SIC antes de publicar.
+- **Nombre: Like Book, definitivo** (el autor, 26-dic: «el nombre es like book, ese es el nombre definitivo»). Se cambia en `nombre`, en `package.json`, y sale en todas partes. El repositorio y la dirección web siguen llamándose `Libros` para no romper los enlaces. Pendiente del autor: «Likebook» es marca de unos lectores electrónicos de Boyue; hay que consultarlo en la SIC antes de publicar en tiendas.
 - **Id de Android `com.onezero.libros`,** sin el nombre comercial a propósito: el nombre puede cambiar sin perder las instalaciones. Después de publicar en Play ya no se cambia.
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
 - **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.

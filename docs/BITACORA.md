@@ -18,3 +18,4 @@
   - Corregido en el lector de EPUB: si el aviso legal y el texto venían en el mismo archivo, el libro quedaba vacío; y un índice con números de página («[p. 3]») partía el libro en una hoja por capítulo.
   - Las carátulas se tallan cuando están por verse (`mirarFichas`): cien de una vez trabarían un celular modesto.
   - Lo recién bajado queda en `crudo/`, fuera del repositorio; `node tools/biblioteca.mjs` lo vuelve a pulir en 17 segundos sin bajar nada.
+- **26-dic-2026 · Claude · 1.5.1.** Nombre definitivo del autor: **Like Book**. Cambia en la app, la web, el letrero de la TV y la tarjeta. Los libros guardados siguen igual. Prueba nueva: ningún comentario a mitad de renglón puede tragarse código (en Like Music uno así había dejado muda la radio de la web).

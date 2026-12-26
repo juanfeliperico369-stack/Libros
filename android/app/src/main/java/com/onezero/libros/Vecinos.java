@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Encuentra otros equipos con Like Libros en la misma red, para pasar un libro sin cuenta ni internet.
+ * Encuentra otros equipos con Like Book en la misma red, para pasar un libro sin cuenta ni internet.
  * El que recibe se anuncia solo mientras tiene la puerta abierta; el que manda busca solo mientras su hoja está abierta. Todo corre en el hilo de la pantalla.
  */
 final class Vecinos {

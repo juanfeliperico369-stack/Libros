@@ -1,5 +1,5 @@
 # En cada subida: arma la web, corre las pruebas y compila Android sin firma.
-name: Like Libros
+name: Like Book
 on:
   push:
   workflow_dispatch:
