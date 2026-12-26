@@ -27,6 +27,8 @@
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Nombre definitivo, precio, publicación | ⏳ decide el autor |
 
+La muestra web es una página privada del autor en claude.ai (se arma con `node tools/enlace.mjs`; identificador `265a2c76-1d52-4b58-9ba9-97510fba5f29`). Ahí no se puede guardar archivos ni consultar Wikcionario.
+
 ## Lo que NO se ha probado
 - Ningún celular, tableta ni iPhone de verdad. Tampoco una voz de verdad: el navegador de aquí no trae ninguna.
 - El narrador con la pantalla apagada por horas, los audífonos y las llamadas.
