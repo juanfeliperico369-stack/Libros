@@ -33,6 +33,15 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ✅ Like Music en la TV (3.1.0 de Like Music)
 - ⏳ Más grabados distintos por lugar
 
+## 1.6 · Voces, tranquilidad y tu estante
+El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gente, en `docs/LO-QUE-PIDE-LA-GENTE.md`.
+- ✅ 1.6.0 · **Voces de la casa** (el autor, 27-dic): Faro, un hombre de voz grave y pareja; Marea, una mujer serena; y una a tu medida con cuatro perillas. Se bajan con un toque (20 MB) y leen sin internet. Cómo se hacen: `docs/VOCES.md`. ⏳ Falta oírlas en un celular
+- ✅ 1.6.0 · **Apertura:** rayos de grabado con los colores del último libro y la página que se levanta. No estorba: se salta con un toque y sale máximo cada media hora
+- ✅ 1.6.0 · **Leer un rato:** 10, 20, 40 minutos o sin límite; un minuto de aire antes, si se quiere; al cumplirse, una pausa para mirar lejos y contar lo leído, que queda en las notas. Sin reloj a la vista
+- ✅ 1.6.0 · **Tu estante:** ordenar, filtrar, repisas propias y estrellas con medias
+- ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
+- ⏳ Más colores para subrayar, series, índices de varios niveles
+
 ## 1.5 · La biblioteca
 - ✅ 1.5.0 · **Cien clásicos libres de derechos** (el autor, 26-dic), completos y pulidos, en quince listas: los que todo el mundo nombra, joyas que casi nadie conoce, para una sentada, Colombia, miedo, para reír…
 - ✅ 1.5.0 · **Más intuitiva:** el inicio ya trae libros, un toque abre, «Para hoy» y «Para ti», búsqueda por tema, cinco botones abajo y los ajustes finos guardados

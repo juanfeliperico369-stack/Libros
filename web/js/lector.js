@@ -10,7 +10,7 @@ import { callarAmbiente, sonar } from './ambiente.js';
 import { callarMusica, musicar } from './musica.js';
 
 export const L = { l: null, x: null, c: 0, i: 0, z: 0, f: [], hoja: 0, hojas: 1, desde: 0, urls: new Map(), sale: null, banda: 0 };
-const FAMILIA = { libro: '"LB Libro",Georgia,serif', sans: '"LB Voz",system-ui,sans-serif', clara: '"LB Clara",system-ui,sans-serif', sistema: 'system-ui,sans-serif' };
+const FAMILIA = { libro: '"LB Libro",Georgia,serif', sans: '"LB Voz",system-ui,sans-serif', clara: '"LB Clara",system-ui,sans-serif', sistema: 'system-ui,sans-serif', propia: '"LB Propia",Georgia,serif' };
 export const capitulo = (c = L.c) => L.x?.caps[c]; const hojaEl = () => $('#hoja'); const tinta = () => $('#tinta');
 export async function abrirLector(l) { const x = await db.leer('textos', l.id); if (!x) throw new Error('No encuentro el texto de este libro. Vuelve a abrir el archivo.'); await ponerAlDia(l, x); L.l = l; L.x = x; L.c = Math.min(l.pos?.c || 0, x.caps.length - 1); }
 /** Corta un texto donde empieza o termina algo (cursiva, subrayado) y arma sus etiquetas. */

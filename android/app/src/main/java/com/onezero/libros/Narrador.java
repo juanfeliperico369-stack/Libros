@@ -43,7 +43,7 @@ public final class Narrador extends Service {
 
     private final Handler mano = new Handler(Looper.getMainLooper());
     private final List<JSONObject> cola = new ArrayList<>();
-    private int va, puesto, turno; private boolean suena, enPrimer; private String titulo = "", autor = "";
+    private int va, puesto, turno; private boolean suena, enPrimer, compania; private String titulo = "", autor = "";
     private MediaSession sesion; private AudioManager audio; private AudioFocusRequest foco; private PowerManager.WakeLock despierto; private boolean vuelve;
     private final BroadcastReceiver audifonos = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) { if (suena) pausar(true); } };
 
@@ -95,13 +95,16 @@ public final class Narrador extends Service {
     @Override public int onStartCommand(Intent x, int f, int id) {
         String a = x == null ? null : x.getAction(); primerPlano();
         if (a != null) switch (a) { case "pausar": pausar(true); break; case "seguir": seguir(); break; case "antes": contar("salta", obj("n", -1)); break; case "otra": contar("salta", obj("n", 1)); break; case "cerrar": cerrar(); contar("pausa", null); break; default: }
-        else if (pendiente != null) { JSONObject o = pendiente; pendiente = null; recibir(o); } else if (cola.isEmpty()) cerrar();
+        else if (pendiente != null) { JSONObject o = pendiente; pendiente = null; recibir(o); } else if (cola.isEmpty() && !compania) cerrar();
         return START_NOT_STICKY;
     }
     @Override public void onTaskRemoved(Intent x) { cerrar(); }
     @Override public void onDestroy() { suena = false; turno++; if (tts != null && lista) tts.stop(); unregisterReceiver(audifonos); soltarFoco(); if (despierto.isHeld()) despierto.release(); sesion.release(); if (vivo == this) vivo = null; super.onDestroy(); }
 
+    /** Con una voz de la casa habla la página: el servicio pone el aviso, el turno del sonido y el permiso de seguir con la pantalla apagada. */
+    private void acompanar(JSONObject o) { compania = true; cola.clear(); turno++; if (tts != null && lista) tts.stop(); titulo = o.optString("titulo"); autor = o.optString("autor"); seguir(); }
     private void recibir(JSONObject o) {
+        if ("acompanar".equals(o.optString("o"))) { acompanar(o); return; } if (o.optBoolean("nueva")) compania = false;
         JSONArray p = o.optJSONArray("p"); if (p == null) return; titulo = o.optString("titulo"); autor = o.optString("autor");
         if (o.optBoolean("nueva")) { cola.clear(); va = 0; for (int i = 0; i < p.length(); i++) cola.add(p.optJSONObject(i)); seguir(); }
         else { for (int i = 0; i < p.length(); i++) cola.add(p.optJSONObject(i)); if (suena) llenar(); }
@@ -136,10 +139,10 @@ public final class Narrador extends Service {
     private void acaba(String id) { int i = cual(id); if (i < 0) return; if (i >= cola.size() - 1) mano.postDelayed(() -> { if (suena && va >= cola.size() - 1 && cual(id) >= 0) { contar("fin", null); cerrar(); } }, 700); }
     private void fallo(String id) { if (cual(id) < 0) return; if (suena) { contar("fallo", null); suena = false; pintar(); } }
 
-    private void seguir() { if (cola.isEmpty()) { cerrar(); return; } if (!pedirFoco()) return; boolean antes = suena; suena = true; vuelve = false; despierto.acquire(4 * 3600 * 1000L); primerPlano(); if (!antes) contar("suena", null); if (tts == null || !lista) motor(this); else if (!oye) alEstarLista(); else hablar(); }
+    private void seguir() { if (cola.isEmpty() && !compania) { cerrar(); return; } if (!pedirFoco()) { if (compania) contar("pausa", null); return; } boolean antes = suena; suena = true; vuelve = false; despierto.acquire(4 * 3600 * 1000L); primerPlano(); if (!antes) contar("suena", null); if (compania) return; if (tts == null || !lista) motor(this); else if (!oye) alEstarLista(); else hablar(); }
     private boolean oye;
     private void pausar(boolean avisa) { if (!suena && !avisa) { pintar(); return; } suena = false; turno++; if (tts != null && lista) tts.stop(); if (despierto.isHeld()) despierto.release(); if (!vuelve) soltarFoco(); if (avisa) contar("pausa", null); pintar(); if (enPrimer) { if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_DETACH); enPrimer = false; } }
-    private void cerrar() { suena = false; turno++; if (tts != null && lista) tts.stop(); cola.clear(); if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE); enPrimer = false; ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(AVISO); stopSelf(); }
+    private void cerrar() { compania = false; suena = false; turno++; if (tts != null && lista) tts.stop(); cola.clear(); if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE); enPrimer = false; ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(AVISO); stopSelf(); }
 
     // ---- El turno del sonido ----
     private final AudioManager.OnAudioFocusChangeListener alCambiar = c -> { if (c == AudioManager.AUDIOFOCUS_GAIN) { if (vuelve) seguir(); } else if (suena) { vuelve = c != AudioManager.AUDIOFOCUS_LOSS; pausar(true); } };
@@ -164,7 +167,7 @@ public final class Narrador extends Service {
         sesion.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, titulo).putString(MediaMetadata.METADATA_KEY_ARTIST, autor).build());
         sesion.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS).setState(suena ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1).build());
     }
-    private void pintar() { estado(); if (!cola.isEmpty()) ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(AVISO, aviso()); }
+    private void pintar() { estado(); if (!cola.isEmpty() || compania) ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(AVISO, aviso()); }
     private void primerPlano() {
         estado();
         try { if (Build.VERSION.SDK_INT >= 29) startForeground(AVISO, aviso(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); else startForeground(AVISO, aviso()); enPrimer = true; }
