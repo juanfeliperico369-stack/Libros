@@ -29,4 +29,5 @@
   - Si el equipo va lento y no hay otra voz instalada, el narrador sigue con la de la casa. Antes se quedaba callado.
 - **27-dic-2026 · 1.10.0.** Fase 7, funciones y mecánicas. Deshacer, series, índice por niveles, cinco colores, escoger varios libros y guardar una lista entera. Corregido: los colores de la ficha de una cita no eran los de la hoja. 46 pruebas.
 - **27-dic-2026 · 1.11.0.** Fase 8, todo con todo y menos, con Like Music 3.15.0. `hermana.js` nuevo, igual en las dos. 47 pruebas y las dos apps hablándose en Chromium.
+- **27-dic-2026 · 1.12.0.** Fase 9, diseño e interfaces, con Like Music 3.16.0. Buscar pasa de blanco a mapa. Corregido: en la tele, Ajustes abría abajo, en el narrador. 48 pruebas y Chromium.
   - Android no dice qué app suena, solo si suena algo. Por eso el narrador pide «bajar» y no «callar» únicamente si la persona puso la música desde el libro o llegó desde Like Music; con otra app sigue haciendo lo de antes.

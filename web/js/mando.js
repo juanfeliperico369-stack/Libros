@@ -14,7 +14,7 @@ const seVe = (n) => { const r = n.getBoundingClientRect(); if (r.width < 2 || r.
 export const alcanzables = () => $$(TOCABLE, ambito()).filter(seVe);
 export function enfocar(n) { if (!n) return false; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: sinMover() ? 'auto' : 'smooth' }); return true; }
 /** Al entrar a una pantalla, el foco cae en lo primero que la persona querría tocar. */
-export const enfocarPrimero = () => enfocar($('.fuerte-b', $('#vista')) || $$(TOCABLE, $('#vista')).find(seVe) || $('#nav [aria-current]'));
+export const enfocarPrimero = () => enfocar($('.fuerte-b:not(#aj-voz *)', $('#vista')) || $$(TOCABLE, $('#vista')).find(seVe) || $('#nav [aria-current]'));
 let ultimo = null;
 /** Mueve el foco. Devuelve si atendió la tecla. */
 export function mover(tecla) {
