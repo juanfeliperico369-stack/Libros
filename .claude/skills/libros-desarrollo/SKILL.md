@@ -53,3 +53,5 @@ Están en `docs/RELEVO.md`. La primera: mientras se lee no se mueve nada.
 
 ## Al terminar
 `npm run -s construir && npm run -s prueba`, estados en `docs/PLAN-VIVO.md`, una línea en `docs/BITACORA.md`, `docs/RELEVO.md` al día y copia de esta skill en `.agents/skills/`.
+
+- **El reparto (1.8.0):** `papelDe()` y `esPapelDeMujer()` en `preparar.js` dan la voz; `turnoDe()` dice a quién le toca; `recetaDePedazo()` en `voz.js` decide entre la voz puesta a mano, la del reparto y la del narrador.
