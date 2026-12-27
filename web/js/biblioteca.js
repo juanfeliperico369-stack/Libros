@@ -1,6 +1,8 @@
-// La biblioteca: cien clásicos sin derechos de autor, ordenados en listas. Un toque baja el libro y lo abre; después queda en el equipo.
+// La biblioteca: clásicos sin derechos de autor, en listas, por país y por lengua. Un toque baja el libro y lo abre; después queda en el equipo.
 import { $, $$, ES_ANDROID, WEB, duracion, esc, huella, llano } from './base.js';
 import { CATALOGO } from './catalogo.js';
+import { EN_LENGUA, LENGUAS, PAISES, REGIONES } from './paises.js';
+import { casar, planos } from './parejas.js'; import { frases } from './preparar.js';
 import { S, avanceDe, libroDe, ponerLibro } from './estado.js';
 import { ICO } from './iconos.js';
 import { librosDeS } from './hermana.js';
@@ -26,16 +28,22 @@ export const SALAS = [
   { k: 'espana', t: 'España', d: 'Del pícaro a la niebla', f: deEstante('España') },
   { k: 'ideas', t: 'Para pensar', d: 'Con lápiz a la mano', f: (x) => x.e === 'Ideas' || ['ariel', 'larra', 'facundo', 'nolime'].includes(x.id) },
 ];
-/** Los libros de una lista, de lo más corto a lo más largo menos en las escogidas a mano. Pura. */
-export const deSala = (k) => { const s = SALAS.find((x) => x.k === k); return s ? CATALOGO.filter(s.f) : []; };
+const SALAS_M = { dos: { t: 'En dos lenguas', d: 'El original y, debajo de cada párrafo, la traducción que hizo una persona', f: (x) => !!x.con } };
+/** Una lista escogida, un país («pais-JP») o una lengua («en-fr»). Las escogidas traen lo que está en español. Pura. */
+export function salaDe(k = '') {
+  const s = SALAS.find((x) => x.k === k); if (s) return { ...s, f: (x) => !x.l && s.f(x) }; if (SALAS_M[k]) return { k, ...SALAS_M[k] }; const [q, v] = k.split('-'); if (q === 'pais' && PAISES[v]) return { k, t: PAISES[v][0], d: '', dato: PAISES[v][2], f: (x) => x.p === v }; if (q === 'en' && EN_LENGUA[v]) return { k, t: `En ${EN_LENGUA[v]}`, d: v === 'es' ? '' : 'Como lo escribieron, o como lo leyó medio mundo', f: (x) => (x.l || 'es') === v }; return null;
+}
+export const deSala = (k) => { const s = salaDe(k); return s ? CATALOGO.filter(s.f) : []; };
+/** El mismo libro en la otra lengua, si está. Pura. */
+export const parejaDe = (id) => { const x = clasico(id); return x?.con ? clasico(x.con) : CATALOGO.find((y) => y.con === id) || null; };
 /** Lo que sigue según lo que la persona ya abrió: misma repisa, mismo autor, largo parecido. Cambia cada día. Pura. */
 export function paraTi(libros, dia, cuantos = 10) {
-  const suyo = libros.map((l) => ({ l, x: l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null })); const tiene = new Set(suyo.map((y) => y.x?.id)); const gusto = {}; const autor = {}; const lugar = {}; let peso = 0; let largo = 0;
+  const lee = new Set(['es', ...libros.map((l) => l.l)]); const suyo = libros.map((l) => ({ l, x: l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null })); const tiene = new Set(suyo.map((y) => y.x?.id)); const gusto = {}; const autor = {}; const lugar = {}; let peso = 0; let largo = 0;
   for (const { l, x } of suyo) { const p = l.fin ? 3 : 0.4 + 2 * avanceDe(l); peso += p; largo += p * Math.log(l.n + 1); if (l.lugar) lugar[l.lugar] = (lugar[l.lugar] || 0) + p; if (x) { gusto[x.e] = (gusto[x.e] || 0) + p; autor[x.au] = (autor[x.au] || 0) + p; } }
-  return CATALOGO.filter((x) => !tiene.has(x.id)).map((x) => ({ x, v: (peso ? (3 * (gusto[x.e] || 0) + 2 * (autor[x.au] || 0) + (lugar[x.lu] || 0)) / peso - Math.abs(Math.log(x.n + 1) - largo / peso) * 0.35 : x.n < 60000 ? 1 : 0) + (huella(`${x.id}|${dia}`) % 1000) / 700 })).sort((a, b) => b.v - a.v).slice(0, cuantos).map((y) => y.x);
+  return CATALOGO.filter((x) => !tiene.has(x.id) && lee.has(x.l || 'es') && !tiene.has(parejaDe(x.id)?.id)).map((x) => ({ x, v: (peso ? (3 * (gusto[x.e] || 0) + 2 * (autor[x.au] || 0) + (lugar[x.lu] || 0)) / peso - Math.abs(Math.log(x.n + 1) - largo / peso) * 0.35 : x.n < 60000 ? 1 : 0) + (huella(`${x.id}|${dia}`) % 1000) / 700 })).sort((a, b) => b.v - a.v).slice(0, cuantos).map((y) => y.x);
 }
-/** Título, autor o tema, sin tildes. Pura. */
-export function hallarClasicos(q) { const p = llano(q).split(/\s+/).filter((w) => w.length > 1); if (!p.length) return []; const en = (x) => llano(`${x.ti} ${x.au} ${x.e} ${x.d} ${SALAS.filter((s) => s.f(x)).map((s) => s.t).join(' ')}`); return CATALOGO.map((x) => ({ x, t: en(x), a: llano(`${x.ti} ${x.au}`) })).filter((y) => p.every((w) => y.t.includes(w))).sort((a, b) => p.every((w) => b.a.includes(w)) - p.every((w) => a.a.includes(w))).map((y) => y.x); }
+/** Título, autor, tema, país o lengua, sin tildes. Pura. */
+export function hallarClasicos(q) { const p = llano(q).split(/\s+/).filter((w) => w.length > 1); if (!p.length) return []; const en = (x) => llano(`${x.ti} ${x.au} ${x.e} ${x.d} ${PAISES[x.p]?.[0] || ''} en ${EN_LENGUA[x.l || 'es']} ${parejaDe(x.id)?.ti || ''} ${SALAS.filter((s) => !x.l && s.f(x)).map((s) => s.t).join(' ')}`); return CATALOGO.map((x) => ({ x, t: en(x), a: llano(`${x.ti} ${x.au}`) })).filter((y) => p.every((w) => y.t.includes(w))).sort((a, b) => p.every((w) => b.a.includes(w)) - p.every((w) => a.a.includes(w))).map((y) => y.x); }
 /** Qué leer al terminar un libro. */
 export const siguienteDe = (l) => { const x = l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null; const pares = { fierro: 'fierro2' }; const y = pares[x?.id]; return y && !libroDe(ID_CLASICO + y) ? clasico(y) : paraTi([l, ...S.libros], l.fin || 1, 1)[0]; };
 
@@ -51,13 +59,13 @@ export async function guardarSala(k, al) {
 export async function soltarSala(k) { const c = await caches.open(BODEGA_L); for (const x of deSala(k)) { await c.delete(donde(x.id)); GUARDA.hay.delete(x.id); } }
 export function vGuardar(k) {
   if (window.LB_LIBROS || typeof caches === 'undefined') return ''; const l = deSala(k); const faltan = l.filter((x) => !enCasa(x)); if (GUARDA.va === k) return `<p class="acciones" id="guardar"><button type="button" data-a="sala-guardar" data-v="${k}"><span role="status">Guardando ${Math.min(GUARDA.n + 1, GUARDA.de)} de ${GUARDA.de}. Parar</span></button></p>`;
-  const mb = faltan.reduce((a, x) => a + x.n * PESO_P, 0) / 1e6; return faltan.length ? `<p class="acciones" id="guardar"><button type="button" data-a="sala-guardar" data-v="${k}">${ICO.libro}<span>Guardar los ${faltan.length} para leer sin internet</span></button><small class="nota">Unos ${mb < 1 ? '1 MB' : `${Math.round(mb)} MB`}</small></p>` : `<p class="acciones" id="guardar"><span class="nota">Todos están en este equipo.</span>${l.some((x) => GUARDA.hay.has(x.id)) ? `<button type="button" data-a="sala-soltar" data-v="${k}"><span>Liberar espacio</span></button>` : ''}</p>`;
+  const mb = faltan.reduce((a, x) => a + x.n * PESO_P, 0) / 1e6; return faltan.length ? `<p class="acciones" id="guardar"><button type="button" data-a="sala-guardar" data-v="${k}">${ICO.libro}<span>${faltan.length > 1 ? `Guardar los ${faltan.length}` : 'Guardarlo'} para leer sin internet</span></button><small class="nota">${mb < 1 ? 'Menos de 1 MB' : `Unos ${Math.round(mb) || 1} MB`}</small></p>` : `<p class="acciones" id="guardar"><span class="nota">${l.length > 1 ? 'Todos están' : 'Ya está'} en este equipo.</span>${l.some((x) => GUARDA.hay.has(x.id)) ? `<button type="button" data-a="sala-soltar" data-v="${k}"><span>Liberar espacio</span></button>` : ''}</p>`;
 }
 
 // ---- Pantallas ----
 const corto = (au) => au.split('. Traducción')[0].replace(', en versos de Miguel Antonio Caro', ''); const cuanto = (x) => duracion((x.n / ritmoDe(S.dias)) * 60000); const hoyB = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
 /** Una carátula que se talla solo cuando está por verse: cien de una vez trabarían un celular modesto. */
-export const ficha = (x) => { const l = libroDe(ID_CLASICO + x.id); const v = l ? Math.round(avanceDe(l) * 100) : 0; return `<button type="button" class="ficha-b" data-a="clasico" data-id="${x.id}" title="${esc(x.d)}"><span class="cu" data-cu="${x.id}"></span><b>${esc(x.ti)}</b><small>${esc(corto(x.au))}</small><small class="tiempo">${l?.fin ? 'Terminado' : v ? `Vas en ${v} %` : cuanto(x)}</small></button>`; };
+export const ficha = (x) => { const l = libroDe(ID_CLASICO + x.id); const v = l ? Math.round(avanceDe(l) * 100) : 0; return `<button type="button" class="ficha-b" data-a="clasico" data-id="${x.id}" title="${esc(x.d)}"><span class="cu" data-cu="${x.id}"></span><b>${esc(x.ti)}</b><small>${esc(corto(x.au))}</small>${x.l ? `<small>En ${LENGUAS[x.l]}${x.con ? ' y español' : ''}</small>` : ''}<small class="tiempo">${l?.fin ? 'Terminado' : v ? `Vas en ${v} %` : cuanto(x)}</small></button>`; };
 export function tallar(n) { const x = clasico(n.dataset.cu); if (x && !n.firstChild) n.innerHTML = caratula({ id: ID_CLASICO + x.id, ti: x.ti, au: corto(x.au), lugar: x.lu, noche: !!x.o }); }
 let ojo = null; export function mirarFichas() { ojo?.disconnect(); ojo = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { ojo.unobserve(e.target); tallar(e.target); } }, { rootMargin: '260px 260px' }); $$('.cu:empty').forEach((n) => ojo.observe(n)); }
 const filaSala = (t, d, l, k = '') => (l.length ? `<section class="sala"><header><div><h2>${t}</h2>${d ? `<p>${d}</p>` : ''}</div>${k ? `<a href="#/biblioteca/${k}" aria-label="Ver los ${l.length}: ${t}">Ver los ${l.length}</a>` : ''}</header><div class="riel">${l.map(ficha).join('')}</div></section>` : '');
@@ -69,20 +77,36 @@ const NOMBRE_S = { alegria: 'alegría', euforia: 'euforia', ternura: 'ternura', 
 export function vAsi(s, id) { const l = librosDeS(s).map(([k]) => clasico(k)).filter(Boolean).sort((a, b) => (b.id === id) - (a.id === id)); return l.length ? `<h1>Libros que se sienten así</h1><p>Tienen ${NOMBRE_S[s]}, como la canción que venías oyendo. Toca uno y se abre.</p><div class="fichas">${l.map(ficha).join('')}</div><p><a href="#/biblioteca">Ver toda la biblioteca</a></p>` : ''; }
 export const vSalas = (n) => SALAS.slice(0, n).map((s) => filaSala(s.t, s.d, deSala(s.k), s.k)).join('');
 export const vParaTi = () => (S.libros.length ? filaSala('Para ti', 'Según lo que has abierto', paraTi(S.libros, hoyB())) : '');
+/** El mundo: por lengua y por país. */
+export function vMundo() {
+  const cuenta = (f) => CATALOGO.filter(f).length; const en = (l) => cuenta((x) => x.l === l); const paises = Object.keys(PAISES).filter((p) => CATALOGO.some((x) => x.p === p));
+  return `<section class="mundo" id="mundo"><header><p>Libros de ${paises.length} países, como se escribieron. ${cuenta((x) => x.con)} traen debajo su traducción, hecha hace un siglo o más por una persona.</p></header><h3>Por lengua</h3><p class="chapas"><a href="#/biblioteca/dos"><b>En dos lenguas</b><small>${cuenta((x) => x.con)}</small></a>${Object.entries(LENGUAS).filter(([l]) => en(l)).sort((a, b) => en(b[0]) - en(a[0])).map(([l, t]) => `<a href="#/biblioteca/en-${l}"><b>${t[0].toUpperCase()}${t.slice(1)}</b><small>${en(l)}</small></a>`).join('')}</p>${REGIONES.map((r) => `<h3>${r}</h3><p class="chapas">${paises.filter((p) => PAISES[p][1] === r).map((p) => `<a href="#/biblioteca/pais-${p}"><b>${PAISES[p][0]}</b><small>${cuenta((x) => x.p === p)}</small></a>`).join('')}</p>`).join('')}</section>`;
+}
 const vCreditos = `<section class="creditos"><h2>De dónde salen</h2><p>Los autores murieron hace más de ochenta años, y las traducciones también son antiguas: estos textos ya son de todos. Vienen de colecciones libres hechas por voluntarios. Los de <a href="https://es.wikisource.org" target="_blank" rel="noopener">Wikisource</a> se comparten con licencia CC BY-SA 4.0. Aquí se les quitó el papeleo de la imprenta y se ordenaron los capítulos; la ortografía es la de cada época.</p></section>`;
 export function vBiblioteca(k, q = '', fuentes = '') {
-  const s = SALAS.find((x) => x.k === k); if (s) { const l = [...deSala(k)].sort((a, b) => (k === 'nombrados' || k === 'joyas' ? 0 : a.n - b.n)); return `<p class="miga"><a href="#/biblioteca">${ICO.atras}<span>Biblioteca</span></a></p><h1>${s.t}</h1><p class="autor">${s.d}</p>${vGuardar(k)}<div class="fichas">${l.map(ficha).join('')}</div>`; }
-  return `<h1>Biblioteca</h1><p class="autor">Cien clásicos completos. Toca uno y empieza.</p><label class="busca">${ICO.buscar}<input type="search" id="q-bib" placeholder="Título, autor o tema" value="${esc(q)}" aria-label="Buscar en la biblioteca"></label><div id="bib">${vBibCuerpo(q)}</div>${fuentes}${vCreditos}`;
+  if (k === 'mundo') return `<p class="miga"><a href="#/biblioteca">${ICO.atras}<span>Biblioteca</span></a></p><h1>El mundo en su idioma</h1>${vMundo()}`; const s = salaDe(k); if (s) { const l = [...deSala(k)].sort((a, b) => (k === 'nombrados' || k === 'joyas' ? 0 : a.n - b.n)); return `<p class="miga"><a href="#/biblioteca">${ICO.atras}<span>Biblioteca</span></a></p><h1>${s.t}</h1>${s.d ? `<p class="autor">${s.d}</p>` : ''}${s.dato ? `<p class="dato"><b>Poco conocido</b> ${s.dato}</p>` : ''}${vGuardar(k)}<div class="fichas">${l.map(ficha).join('')}</div>`; }
+  return `<h1>Biblioteca</h1><p class="autor">${CATALOGO.length} clásicos completos, en ${Object.keys(LENGUAS).length + 1} lenguas. Toca uno y empieza.</p><label class="busca">${ICO.buscar}<input type="search" id="q-bib" placeholder="Título, autor, tema o país" value="${esc(q)}" aria-label="Buscar en la biblioteca"></label><div id="bib">${vBibCuerpo(q)}</div>${fuentes}${vCreditos}`;
 }
-export const vBibCuerpo = (q) => { if (q.trim().length > 1) { const l = hallarClasicos(q); return l.length ? `<div class="fichas">${l.map(ficha).join('')}</div>` : '<p>No está aquí. Si tienes el archivo, ábrelo con «Agregar».</p>'; } return `<nav class="saltos" aria-label="Listas">${SALAS.map((s) => `<a href="#/biblioteca/${s.k}">${s.t}</a>`).join('')}</nav>${vHoy()}${vParaTi()}${vSalas()}`; };
+export const vBibCuerpo = (q) => { if (q.trim().length > 1) { const l = hallarClasicos(q); return l.length ? `<div class="fichas">${l.map(ficha).join('')}</div>` : '<p>No está aquí. Si tienes el archivo, ábrelo con «Agregar».</p>'; } return `<nav class="saltos" aria-label="Listas"><a href="#/biblioteca/mundo">Por país y lengua</a>${SALAS.map((s) => `<a href="#/biblioteca/${s.k}">${s.t}</a>`).join('')}</nav>${vHoy()}${vParaTi()}${filaSala(SALAS_M.dos.t, SALAS_M.dos.d, deSala('dos'), 'dos')}${vSalas()}`; };
 
 // ---- Traer un libro ----
 const abrirGz = async (b) => { const u = new Uint8Array(b); if (u[0] !== 0x1f || u[1] !== 0x8b) return new TextDecoder().decode(u); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
+/** El texto de un clásico: { caps, notas, n, par }. guardar: que quede en el equipo aunque no esté en el estante. */
+async function bajarTexto(id, guardar, fresco) {
+  let b; const dentro = window.LB_LIBROS; if (dentro) { if (!dentro[id]) throw new Error(`Este es de los largos: ábrelo en ${WEB.replace('https://', '')}`); b = Uint8Array.from(atob(dentro[id]), (c) => c.charCodeAt(0)); return JSON.parse(await abrirGz(b)); }
+  try { const c = GUARDA.hay.has(id) || guardar ? await caches.open(BODEGA_L).catch(() => null) : null; const ya = fresco ? null : await c?.match(donde(id)); const r = ya || await fetch(donde(id), fresco ? { cache: 'reload' } : undefined); if (!r.ok) throw new Error(r.status); if (c && !ya) { await c.put(donde(id), r.clone()).then(() => GUARDA.hay.add(id), () => {}); } b = await r.arrayBuffer(); } catch { throw new Error('No pude traerlo. La primera vez se necesita internet; después el libro queda aquí.'); }
+  return JSON.parse(await abrirGz(b));
+}
 /** Baja un clásico y lo pone en el estante. Si ya estaba, lo devuelve como iba. */
 export async function traerClasico(id) {
-  const ya = libroDe(ID_CLASICO + id); const x = clasico(id); if (ya || !x) return { l: ya, x }; let b; const dentro = window.LB_LIBROS;
-  if (dentro) { if (!dentro[id]) throw new Error(`Este es de los largos: ábrelo en ${WEB.replace('https://', '')}`); b = Uint8Array.from(atob(dentro[id]), (c) => c.charCodeAt(0)); } else try { const ya1 = GUARDA.hay.has(id) ? await (await caches.open(BODEGA_L)).match(donde(id)) : null; const r = ya1 || await fetch(donde(id)); if (!r.ok) throw new Error(r.status); b = await r.arrayBuffer(); } catch { throw new Error('No pude traerlo. La primera vez se necesita internet; después el libro queda aquí.'); }
-  const d = JSON.parse(await abrirGz(b)); const { l } = await ponerLibro({ id: ID_CLASICO + id, ti: x.ti, au: x.au, l: 'es', tipo: 'Clásico', lugar: x.lu, caps: d.caps, notas: d.notas, imagenes: {}, portada: null, n: d.n }); return { l, x, nuevo: 1 };
+  const ya = libroDe(ID_CLASICO + id); const x = clasico(id); if (ya || !x) return { l: ya, x }; const d = await bajarTexto(id);
+  const { l } = await ponerLibro({ id: ID_CLASICO + id, ti: x.ti, au: x.au, l: x.l || 'es', tipo: 'Clásico', lugar: x.lu, caps: d.caps, notas: d.notas, imagenes: {}, portada: null, n: d.n }); return { l, x, nuevo: 1 };
+}
+/** El mismo libro en la otra lengua, ya casado párrafo con párrafo: { fin, de, l: lengua, quien }. Si el libro del estante es de una versión anterior, lo pone al día sin perder el lugar ni las citas (caps trae el texto nuevo). */
+export async function traerPareja(l, caps) {
+  const id = l.id.startsWith(ID_CLASICO) ? l.id.slice(ID_CLASICO.length) : ''; const y = id && parejaDe(id); if (!y) return null; const x = clasico(id); const original = !!x.con; const traer = (f) => Promise.all([bajarTexto(y.id, 1, f), bajarTexto(id, 1, f)]); const une = (o, s, c) => { const { par } = original ? s : o; return par && casar(planos(c, original ? null : par.o, !original && par.f && frases), planos(o.caps, original ? par.o : null, original && par.f && frases), par.p, !original); };
+  let [otro, suyo] = await traer(); let r = une(otro, suyo, caps); let nuevas = null; if (!r) { [otro, suyo] = await traer(1); r = une(otro, suyo, suyo.caps); if (!r) throw new Error('No pude juntar las dos versiones de este libro.'); await ponerLibro({ id: l.id, ti: l.ti, au: l.au, l: l.l, tipo: l.tipo, lugar: x.lu, caps: suyo.caps, notas: suyo.notas, imagenes: {}, portada: null, n: suyo.n }); nuevas = suyo.caps; }
+  return { ...r, nuevas, l: y.l || 'es', quien: y.au.match(/Traducci[óo]n (?:al ingl[ée]s )?de (.+)$/)?.[1] || '', ti: y.ti };
 }
 /** Dónde empieza de verdad un libro: después de créditos, dedicatorias y prólogos. Para los clásicos ya viene mirado. Pura. */
 export function dondeEmpieza(l) {

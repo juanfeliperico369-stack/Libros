@@ -47,6 +47,18 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.15 · El mundo en su idioma (fase 12)
+Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por países, fidelidad y calidad, significados y jerga, un espacio para investigar y otro para publicar sin servidores. El resto del pedido está en las fases 13 a 19 de `docs/FASES.md`.
+- ✅ 1.15.0 · **67 clásicos más.** La biblioteca queda en 167 libros, ocho lenguas y 32 países; cada país con algo poco conocido (`paises.js`)
+- ✅ 1.15.0 · **Dos lenguas:** el original y debajo la traducción humana antigua, párrafo con párrafo, con el nombre de quien tradujo. Dieciocho libros, y en los dos sentidos: el Quijote también se abre con el inglés de Ormsby
+- ✅ 1.15.0 · **Traducción** de lo seleccionado, con el original al lado
+- ✅ 1.15.0 · **Significado** en la lengua del libro: región, uso, sinónimos, origen y, si es una forma, la palabra de la que viene. Lo vulgar se avisa y se abre con un toque
+- ⏳ Que lean las parejas personas que hablen cada lengua
+- ⏳ Fase 13: traductor en el equipo, glosario de jerga y «Tus palabras»
+- ⏳ Fase 14: los menús en nueve idiomas
+- ⏳ Fases 15 a 17: el taller con sus dos puertas, investigar y escribir (el autor, 27-dic), y publicar sin servidores. Diseño en `docs/TALLER-DE-INVESTIGACION.md` y `docs/TALLER-DEL-ESCRITOR.md`
+- ⏳ Las notas del autor sobre las demás apps (27-dic), cruzadas con lo que hay: `docs/ECOSISTEMA.md`
+
 ## 1.5 · La biblioteca
 - ✅ 1.5.0 · **Cien clásicos libres de derechos** (el autor, 26-dic), completos y pulidos, en quince listas: los que todo el mundo nombra, joyas que casi nadie conoce, para una sentada, Colombia, miedo, para reír…
 - ✅ 1.5.0 · **Más intuitiva:** el inicio ya trae libros, un toque abre, «Para hoy» y «Para ti», búsqueda por tema, cinco botones abajo y los ajustes finos guardados
