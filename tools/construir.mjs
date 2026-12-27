@@ -2,7 +2,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const raiz = new URL('../', import.meta.url); const lee = (r) => readFileSync(new URL(r, raiz), 'utf8'); const { version, nombre } = JSON.parse(lee('package.json')); const bautizar = (t) => t.replaceAll('__NOMBRE__', nombre); // el nombre de la app vive en package.json
 // El orden importa: cada archivo solo usa al cargar lo que ya está arriba.
-const ORDEN = ['base', 'catalogo', 'zip', 'marcado', 'pdf', 'almacen', 'abrir', 'preparar', 'metricas', 'laminas', 'cuadros', 'iconos', 'estado', 'paso', 'acceso', 'ambiente', 'musica', 'marca', 'obertura', 'citas', 'fonemas', 'garganta', 'voz', 'lector', 'mando', 'rato', 'privacidad', 'biblioteca', 'vistas', 'app'];
+const ORDEN = ['base', 'catalogo', 'zip', 'marcado', 'pdf', 'almacen', 'abrir', 'preparar', 'metricas', 'laminas', 'cuadros', 'iconos', 'estado', 'paso', 'acceso', 'ambiente', 'musica', 'marca', 'compania', 'obertura', 'citas', 'fonemas', 'garganta', 'voz', 'lector', 'mando', 'rato', 'privacidad', 'biblioteca', 'vistas', 'app'];
 const vistos = new Map(); let js = '';
 for (const n of ORDEN) {
   let t = lee(`web/js/${n}.js`);
