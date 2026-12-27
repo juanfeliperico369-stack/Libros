@@ -1,14 +1,14 @@
 // El narrador. En Android habla un servicio, y por eso sigue con la pantalla apagada; en la web, la voz del navegador. El libro no se envía a ningún lado… salvo que la voz escogida diga que es «en línea».
 import { ES_ANDROID, espera } from './base.js';
 import { S } from './estado.js';
-import { GA, RECETAS, adelantarG, alcanzaG, callarG, decirG, recetaDe } from './garganta.js';
+import { GA, RECETAS, adelantarG, alcanzaG, callarG, decirG, haciendoDe, recetaDe } from './garganta.js';
 export const V = { suena: false, cola: [], i: 0, al: null, voces: [], pide: null, turno: 0, dormir: 0, finCap: false };
 const orden = (o) => window.LBAndroid.orden(JSON.stringify(o));
 /** Las voces de la casa. Se bajan una vez y hablan sin internet; leen en español. */
-export const PROPIAS = [{ id: 'propia:faro', n: 'Faro', d: 'Hombre, voz grave y pareja. Para oír una hora seguida.', l: 'es', propia: 'faro' }, { id: 'propia:marea', n: 'Marea', d: 'Mujer, voz serena y con aire entre frases.', l: 'es', propia: 'marea' }, { id: 'propia:mia', n: 'A tu medida', d: 'La armas tú con cuatro perillas.', l: 'es', propia: 'mia' }];
+export const PROPIAS = [{ id: 'propia:faro', n: 'Faro', d: 'Hombre, voz grave y pareja. Para oír una hora seguida.', l: 'es', propia: 'faro' }, { id: 'propia:marea', n: 'Marea', d: 'Mujer, voz serena y con aire entre frases.', l: 'es', propia: 'marea' }, { id: 'propia:mia', n: 'A tu medida', d: 'La armas tú con cinco perillas.', l: 'es', propia: 'mia' }];
 const hayPropias = () => GA.estado === 'lista' && !V.sinPropia;
-/** Cómo suena una voz propia en un pedazo: un personaje cambia un poco el tamaño de la garganta y la mezcla, y sigue siendo la misma persona actuando. Pura. */
-export function recetaPara(cual, tono = 1, medida = {}) { const r = cual === 'mia' ? recetaDe(medida) : RECETAS[cual] || RECETAS.faro; const t = Math.max(0.78, Math.min(1.3, tono)); return t === 1 ? r : { ...r, g: r.g * t ** 0.55, m: Math.max(-0.1, Math.min(1.4, r.m - (t - 1) * 1.1)) }; }
+/** Cómo suena una voz propia en un pedazo: un personaje cambia un poco el tamaño de la garganta y las identidades, y sigue siendo la misma persona actuando. Pura. */
+export const recetaPara = (cual, tono = 1, medida = {}) => haciendoDe(cual === 'mia' ? recetaDe(medida) : RECETAS[cual] || RECETAS.faro, tono);
 /** Las voces instaladas: [{ id, n: nombre, l: idioma, red }]. Primero las de la casa. */
 export function vocesDe(idioma) { const l = V.voces.filter((v) => v.l.slice(0, 2).toLowerCase() === idioma); return [...(idioma === 'es' && hayPropias() ? PROPIAS : []), ...ordenarV(l)]; }
 const ordenarV = (l) => l.sort((a, b) => (b.co || 0) - (a.co || 0) || Number(a.red) - Number(b.red) || a.n.localeCompare(b.n));

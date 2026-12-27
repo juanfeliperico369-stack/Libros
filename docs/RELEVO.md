@@ -1,4 +1,4 @@
-# Relevo de Like Book (27-dic-2026, versión 1.6.1)
+# Relevo de Like Book (27-dic-2026, versión 1.7.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -32,6 +32,7 @@
 | Música del libro, marca nueva, llevarse las citas, invitar | ✅ 1.4.0; 28 pruebas; el Quijote abre en 1,7 s y pasa hojas sin trabarse (Chromium). ⏳ nadie ha oído la música |
 | Biblioteca de cien clásicos, inicio por listas, lector que sigue el dedo | ✅ 1.5.0; 33 pruebas; abrir el Quijote desde la biblioteca toma 0,8 s (Chromium). ⏳ sin probar en un celular |
 | Voces propias, apertura, «Leer un rato», orden, repisas, estrellas y letra propia | ✅ 1.6.0; 39 pruebas y una pasada en Chromium (las voces se bajan y leen). ⏳ nadie las ha oído en un celular; un equipo modesto puede quedarse corto y la app vuelve sola a la voz del sistema |
+| Faro y Marea rehechas: motor nuevo, más melodía, palabra exacta y una quinta perilla | ✅ 1.7.0; falta que el autor las oiga (`docs/VOCES.md`) |
 | Faro y Marea con cara: en la tarjeta de voces, en la pausa y en la apertura (Faro de día, Marea de noche) | ✅ 1.6.1; 39 pruebas y una pasada en Chromium |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |

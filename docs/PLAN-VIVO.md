@@ -39,6 +39,7 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Apertura:** rayos de grabado con los colores del último libro y la página que se levanta. No estorba: se salta con un toque y sale máximo cada media hora
 - ✅ 1.6.0 · **Leer un rato:** 10, 20, 40 minutos o sin límite; un minuto de aire antes, si se quiere; al cumplirse, una pausa para mirar lejos y contar lo leído, que queda en las notas. Sin reloj a la vista
 - ✅ 1.6.0 · **Tu estante:** ordenar, filtrar, repisas propias y estrellas con medias
+- ✅ 1.7.0 · **Voces menos robóticas** (el autor, 27-dic): Faro y Marea se rehicieron con otro modelo abierto; el narrador marca la palabra justa. Quien ya las tenía las recibe solo, por wifi. Fases nuevas de sonido, funciones y diseño en `FASES.md`
 - ✅ 1.6.1 · **Los narradores tienen cara** (el autor, 27-dic: «no utilices para todo mi personaje»): Faro y Marea, de la compañía que comparten las dos apps. `compania.js` y `obertura.js` son iguales en Like Music
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ⏳ Más colores para subrayar, series, índices de varios niveles
