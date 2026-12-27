@@ -6,6 +6,8 @@ App de lectura para Android y web, de Infinite Tree. El repositorio se llama `Li
 
 - **Abre** EPUB, PDF con texto, Word (.docx), HTML y texto.
 - **Trae 167 clásicos** completos y libres de derechos: 105 en español y 62 en otras siete lenguas, de 32 países. Un toque y se abre; después queda en el equipo.
+- **Traduce en tu equipo,** sin internet y sin que el libro salga de ahí: ocho lenguas, con los dichos explicados y las dudas marcadas. Un libro entero se puede pasar al español y queda en el estante.
+- **Tus palabras:** las que buscas vuelven con su frase, y se juega con la jerga de cada país.
 - **Lee en dos lenguas:** dieciocho libros traen, debajo de cada párrafo, la traducción que hizo una persona. «Significado» dice qué quiere decir una palabra, dónde se usa así y de dónde viene.
 - **Prepara:** reconoce dónde ocurre cada capítulo (mar, lluvia, bosque, ciudad, fuego, montaña, desierto, camino, casa), si es de noche y quién habla. Con eso talla un grabado para abrirlo, pone una luz y, si quieres, un sonido.
 - **Narra** con dos voces propias, una a tu medida o las del equipo: pausas por signo, un tono para cada personaje y la palabra marcada.

@@ -26,8 +26,28 @@ Una pregunta por pantalla, con ejemplo de un clásico de la biblioteca y salida 
 | Novela y cuento | Quién cuenta, qué quiere, qué lo impide, qué cambia | Los cuentos de Quiroga, línea por línea |
 | Cómic | Página, viñeta y globo, en guion completo o al estilo de trama primero | Páginas propias, dibujadas por la app |
 | Manga | El *name* (ネーム): el boceto de páginas que manda sobre el guion, y se lee de derecha a izquierda | Plantillas de página que se mueven con el dedo |
-| Poesía y letra de canción | Sílabas, sinalefas, rima, acento y verso libre | Bécquer, Silva, Darío; la letra se puede mandar a Like Music |
+| Poesía y letra de canción | Sílabas, sinalefas, rima, acento y verso libre | Bécquer, Silva, Darío; la letra se manda a Like Music y se canta ahí (abajo, «El puente de la canción») |
 | Ensayo y crónica | Idea, prueba, vuelta | Martí y sus crónicas para niños en *La Edad de Oro* |
+
+## Crear un personaje
+El autor, 27-dic: «muy importante», y con el gusto de armar un sim, donde se decide un montón de cosas de alguien. Aquí no se copia nada de ese juego: lo que se arma es alguien para una historia, y cada decisión sirve al escribir.
+
+**Se crea jugando, no llenando un formulario.** El personaje está en la pantalla desde el primer toque y cambia con cada decisión. Se puede tocar «Sorpréndeme» en todo o en una sola parte, y fijar lo que ya gustó.
+
+| Capa | Qué se decide | Para qué sirve al escribir |
+|---|---|---|
+| **Cómo se ve** | Cuerpo, cara, pelo, piel, edad, ropa por época y lugar, marcas y objetos que carga. Retrato propio en SVG, en las estéticas de la app | La descripción sale redactada y la app avisa si en el capítulo 9 cambió el color de los ojos |
+| **De dónde viene** | Pueblo, ciudad, familia, oficio, plata, lengua y jerga (con el glosario de `jerga.js`) | Le da su manera de hablar |
+| **Cómo es** | Perillas entre dos extremos: calla o habla, planea o improvisa, confía o sospecha. Con contradicción: en qué momento hace lo contrario | Un personaje sin contradicción se lee plano |
+| **Qué lo mueve** | Lo que quiere, lo que necesita y no sabe, lo que teme, la mentira que se cree, el secreto | El arco. «Lo siguiente» pregunta por lo que falte |
+| **Cómo habla** | Trato (tú, vos, usted), largo de las frases, muletillas, lo que nunca diría. Una voz de la garganta | Se le hace una pregunta y se oye. El lector de escenas usa esa voz |
+| **Con quién** | Lazos con los demás: qué siente cada uno por el otro, que no siempre es igual de ida y de vuelta | Alimenta el mapa vivo |
+| **Cómo cambia** | La misma ficha en tres momentos: al empezar, en la crisis y al final | Se ve qué cambió y en qué escena |
+
+- **Tres velocidades:** en un minuto (nombre, quiere, teme y retrato), a fondo, o al revés: el personaje que ya aparece en el texto se vuelve ficha con lo que el texto dice de él, con cada dato unido a su frase.
+- **Ponerlo a prueba:** «¿Qué haría si…?», con situaciones cortas. Responde quien escribe, y la respuesta queda en la ficha. La app pregunta, no inventa por la persona.
+- **El reparto junto:** todos en fila, para ver si dos se parecen demasiado en nombre, voz o deseo.
+- **Va y viene:** se exporta como imagen, como ficha en texto y en el paquete de Industry Art, que ya tiene arquetipos e importancia. Sirve igual para novela, guion, cómic, manga y videojuego.
 
 ## Mientras se escribe
 - **Mapa vivo:** personajes, lugares y objetos con sus lazos. El lazo se engruesa cuando aparecen juntos. Se arrastra, se une, se corrige.
@@ -48,6 +68,15 @@ Tres colores: **error** (ortografía, concordancia), **duda** (se entiende mal) 
 - **Al escribir,** «¿A quién le estás hablando?»: dice qué guiño entenderá quien no conoce la obra.
 - **Culturas y fanaticadas:** palabras con quién las usa, dónde y desde cuándo. Lo escribe gente que sabe y cada entrada dice su fuente.
 - **Derechos:** avisa si un nombre o un mundo es de otra persona, y qué cambia si se quiere publicar.
+
+## El puente de la canción
+El autor, 27-dic: escribir la letra aquí y cantarla en Like Music.
+1. En el taller se escoge el formato canción: estrofa, coro, puente, sílabas por verso, rima y acento.
+2. **«Cantarla en Like Music»** pasa la letra con sus partes. En el mismo navegador va por el almacén que las dos comparten; en Android, como texto entre las dos apps; y siempre queda el archivo `.lrc` o `.txt`.
+3. Allá se escoge sobre qué va: un ritmo del Estudio, una mezcla, una pista propia o nada, a capela.
+4. La letra sale como en el karaoke. Si todavía no tiene tiempos, avanza con un pulso o con un toque por verso; ese primer canto deja los tiempos puestos y la letra queda sincronizada para siempre.
+5. Se graba con la grabadora, y la toma, la letra y la pista quedan juntas. Cantar es opcional: también se puede solo oír o leer.
+6. De vuelta: si al cantar se cambia un verso, el cambio vuelve al taller.
 
 ## El puente con Industry Art
 Se leyó el repositorio (V36). El juego ya hace la mitad del camino: «Desarrolla tu idea» baja un documento de Word con planteamiento, nudo, desenlace, escaleta, personajes, datos técnicos y las notas del autor (`src/modulos/14_documento.js`).

@@ -101,7 +101,7 @@ export const CATALOGO = [
 {"id":"odisea","ti":"La Odisea","au":"Homero. Traducción de Luis Segalá","a":1910,"e":"Aventura","d":"Veinte años para volver a la casa","p":"GR","n":121100,"c":24,"lu":"mar"},
 {"id":"comedia","ti":"La Divina Comedia","au":"Dante. Traducción de Manuel Aranda y Sanjuán","a":1868,"e":"Aventura","d":"Infierno, Purgatorio y Paraíso, con guía","p":"IT","n":112080,"c":100,"lu":"fuego"},
 {"id":"salambo","ti":"Salambó","au":"Gustave Flaubert. Traducción de Ciro Bayo","a":1911,"e":"Aventura","d":"Cartago, un velo robado y una guerra","p":"FR","n":95138,"c":15,"lu":"desierto"},
-{"id":"treasure","ti":"Treasure Island","au":"Robert Louis Stevenson","a":1883,"e":"Aventura","d":"Un mapa, un muchacho y un cocinero con pata de palo","l":"en","p":"GB","con":"tesoro","n":70197,"c":34,"lu":"mar"},
+{"id":"treasure","ti":"Treasure Island","au":"Robert Louis Stevenson","a":1883,"e":"Aventura","d":"Un mapa, un muchacho y un cocinero con pata de palo","l":"en","p":"GB","con":"tesoro","n":70124,"c":34,"lu":"mar"},
 {"id":"jekyll","ti":"The Strange Case of Dr Jekyll and Mr Hyde","au":"Robert Louis Stevenson","a":1886,"e":"Miedo y misterio","d":"Un médico respetable y la puerta de atrás","l":"en","p":"GB","con":"jekylles","n":25911,"c":10,"lu":"lluvia"},
 {"id":"jekylles","ti":"El caso extraño del doctor Jekyll","au":"Robert Louis Stevenson. Traducción de Emilio Soulère","a":1886,"e":"Miedo y misterio","d":"Un médico respetable y la puerta de atrás","p":"GB","n":26055,"c":10,"lu":"lluvia"},
 {"id":"scarlet","ti":"The Scarlet Letter","au":"Nathaniel Hawthorne","a":1850,"e":"Amor","d":"Un pueblo puritano y una letra cosida al pecho","l":"en","p":"US","con":"escarlata","n":84811,"c":25,"lu":"bosque","o":1,"i":1},

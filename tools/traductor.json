@@ -1,0 +1,131 @@
+{
+ "sitio": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data",
+ "pares": {
+  "en-es": {
+   "de": [
+    "models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/model.enes.intgemm.alphas.bin.gz",
+    "models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/lex.50.50.enes.s2t.bin.gz",
+    "models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/vocab.enes.spm.gz"
+   ],
+   "sha": "ff8f00216973ec8add967a490d4fbfba29b5cd7cd80ed2404e00f6a45b2bb015",
+   "mb": 25.4
+  },
+  "es-en": {
+   "de": [
+    "models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/model.esen.intgemm.alphas.bin.gz",
+    "models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/lex.50.50.esen.s2t.bin.gz",
+    "models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/vocab.esen.spm.gz"
+   ],
+   "sha": "b2f09dda41704fc25c4073865cd6650efa0fcd61d67a672b6077452cde4307d1",
+   "mb": 26.2
+  },
+  "fr-en": {
+   "de": [
+    "models/fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/exported/model.fren.intgemm.alphas.bin.gz",
+    "models/fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/exported/lex.50.50.fren.s2t.bin.gz",
+    "models/fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/exported/vocab.fren.spm.gz"
+   ],
+   "sha": "7d8791bf5afa1cb31d350a4e30b597b037960168fc139300bbc546f8e6a50a68",
+   "mb": 26.2
+  },
+  "en-fr": {
+   "de": [
+    "models/en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/exported/model.enfr.intgemm.alphas.bin.gz",
+    "models/en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/exported/lex.50.50.enfr.s2t.bin.gz",
+    "models/en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/exported/vocab.enfr.spm.gz"
+   ],
+   "sha": "69159f274b1985ccd118efd21040fbc78deb3bf579b68f85f35cd624e96cc730",
+   "mb": 25.8
+  },
+  "pt-en": {
+   "de": [
+    "models/pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/exported/model.pten.intgemm.alphas.bin.gz",
+    "models/pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/exported/lex.50.50.pten.s2t.bin.gz",
+    "models/pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/exported/vocab.pten.spm.gz"
+   ],
+   "sha": "0fcaced9204219e5c640880a128c83dc2153442012b1259ab243730b9c5b81a3",
+   "mb": 25.6
+  },
+  "en-pt": {
+   "de": [
+    "models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/model.enpt.intgemm.alphas.bin.gz",
+    "models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/lex.50.50.enpt.s2t.bin.gz",
+    "models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/vocab.enpt.spm.gz"
+   ],
+   "sha": "14e84a6feffd3175485e3dcce1cb217e312b41ad230f5d2667ed30ca10aec0d1",
+   "mb": 25.9
+  },
+  "it-en": {
+   "de": [
+    "models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/model.iten.intgemm.alphas.bin.gz",
+    "models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/lex.50.50.iten.s2t.bin.gz",
+    "models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/vocab.iten.spm.gz"
+   ],
+   "sha": "e10c694b98acddb923dc53a2fc5046347df50811a0149cc545264244e13ec550",
+   "mb": 26.2
+  },
+  "en-it": {
+   "de": [
+    "models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/model.enit.intgemm.alphas.bin.gz",
+    "models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/lex.50.50.enit.s2t.bin.gz",
+    "models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/vocab.enit.spm.gz"
+   ],
+   "sha": "689e177d6c3734c28f583e6f1882d00258ebcda46acf641aedb7af8f9912846c",
+   "mb": 26.5
+  },
+  "de-en": {
+   "de": [
+    "models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/model.deen.intgemm.alphas.bin.gz",
+    "models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/lex.50.50.deen.s2t.bin.gz",
+    "models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/vocab.deen.spm.gz"
+   ],
+   "sha": "03526996b4c3f200790337e733afe4b0c6d086f1b797a94710f8f4d08c6e7efb",
+   "mb": 25.4
+  },
+  "en-de": {
+   "de": [
+    "models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/model.ende.intgemm.alphas.bin.gz",
+    "models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/lex.50.50.ende.s2t.bin.gz",
+    "models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/vocab.ende.spm.gz"
+   ],
+   "sha": "563372eec8273e308950409ca5987349128710a1dda6d333a29768281851e7ba",
+   "mb": 25.7
+  },
+  "ca-en": {
+   "de": [
+    "models/ca-en/target-side-dedup_xxxxxxxxRxSxxxxxxxxxxA/exported/model.caen.intgemm.alphas.bin.gz",
+    "models/ca-en/target-side-dedup_xxxxxxxxRxSxxxxxxxxxxA/exported/lex.50.50.caen.s2t.bin.gz",
+    "models/ca-en/target-side-dedup_xxxxxxxxRxSxxxxxxxxxxA/exported/vocab.caen.spm.gz"
+   ],
+   "sha": "6899302c3ecee49d90d64374a6f337fd2065252d1e5a5d433ef3ad8596945440",
+   "mb": 25.5
+  },
+  "en-ca": {
+   "de": [
+    "models/en-ca/short-sentences_dqpjVFEaT2WLVB2nV0_H2g/exported/model.enca.intgemm.alphas.bin.gz",
+    "models/en-ca/short-sentences_dqpjVFEaT2WLVB2nV0_H2g/exported/lex.50.50.enca.s2t.bin.gz",
+    "models/en-ca/short-sentences_dqpjVFEaT2WLVB2nV0_H2g/exported/vocab.enca.spm.gz"
+   ],
+   "sha": "908be6be7179c50058a4e9e9a4076efe281629f02008b0f0c44de10314e14667",
+   "mb": 25.7
+  },
+  "nl-en": {
+   "de": [
+    "models/nl-en/retrain_hr_JbTCb42HREGvK8d6aOCjFQ/exported/model.nlen.intgemm.alphas.bin.gz",
+    "models/nl-en/retrain_hr_JbTCb42HREGvK8d6aOCjFQ/exported/lex.50.50.nlen.s2t.bin.gz",
+    "models/nl-en/retrain_hr_JbTCb42HREGvK8d6aOCjFQ/exported/vocab.nlen.spm.gz"
+   ],
+   "sha": "4c7c8c0b129dc0085fa9077ea30ce0fccffc9f0d1937f8e4c26689baf0399762",
+   "mb": 25.7
+  },
+  "en-nl": {
+   "de": [
+    "models/en-nl/retrain_hr_fix_names_fR8XhBiBQniIbi4I_ebJ2Q/exported/model.ennl.intgemm.alphas.bin.gz",
+    "models/en-nl/retrain_hr_fix_names_fR8XhBiBQniIbi4I_ebJ2Q/exported/lex.50.50.ennl.s2t.bin.gz",
+    "models/en-nl/retrain_hr_fix_names_fR8XhBiBQniIbi4I_ebJ2Q/exported/vocab.ennl.spm.gz"
+   ],
+   "sha": "bc75c1c9eb626cd762260d79b475f0c06818a668bb692f7b47a06541bd732d3a",
+   "mb": 26
+  }
+ }
+}

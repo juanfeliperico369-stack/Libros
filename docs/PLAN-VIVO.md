@@ -47,6 +47,17 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.16 · El traductor en el equipo (fase 13)
+Pedido del autor (27-dic): «que la misma app traduzca con mucha fidelidad», con jerga y explicaciones; y dos traducciones a la vista: la nuestra y la pública hecha por una persona, si existe.
+- ✅ 1.16.0 · **Las dos traducciones:** se escoge cuál va debajo de cada párrafo, y al seleccionar un trozo salen juntas para comparar
+- ✅ 1.16.0 · **La máquina** (`traductor.js`): ocho lenguas, sin internet después de bajar cada una (unos 27 MB por dirección). Empieza por lo que está al frente y no mueve la hoja
+- ✅ 1.16.0 · **La jerga primero** (`jerga.js`): los dichos y la ortografía antigua pasan a llano antes de traducir, y quedan explicados. Lo dudoso va con puntos debajo
+- ✅ 1.16.0 · **El libro entero al español,** en el estante y unido a su original. Se puede parar y seguir
+- ✅ 1.16.0 · **Tus palabras** (`palabras.js`): lo que se busca vuelve con su frase al día siguiente, a los 3, a los 7… Más «¿Dónde se dice así?» y palabras que no caben en una sola
+- ⏳ Medir velocidad y memoria en un celular real
+- ⏳ Que revisen el glosario personas que hablen cada lengua: lo escribió una IA y solo lo ha revisado ella
+- ⏳ Diseñado para la fase 16: el creador de personajes y el puente de la canción (el autor, 27-dic), en `docs/TALLER-DEL-ESCRITOR.md`
+
 ## 1.15 · El mundo en su idioma (fase 12)
 Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por países, fidelidad y calidad, significados y jerga, un espacio para investigar y otro para publicar sin servidores. El resto del pedido está en las fases 13 a 19 de `docs/FASES.md`.
 - ✅ 1.15.0 · **67 clásicos más.** La biblioteca queda en 167 libros, ocho lenguas y 32 países; cada país con algo poco conocido (`paises.js`)
@@ -54,7 +65,7 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ✅ 1.15.0 · **Traducción** de lo seleccionado, con el original al lado
 - ✅ 1.15.0 · **Significado** en la lengua del libro: región, uso, sinónimos, origen y, si es una forma, la palabra de la que viene. Lo vulgar se avisa y se abre con un toque
 - ⏳ Que lean las parejas personas que hablen cada lengua
-- ⏳ Fase 13: traductor en el equipo, glosario de jerga y «Tus palabras»
+- ✅ Fase 13: traductor en el equipo, glosario de jerga y «Tus palabras» (1.16.0)
 - ⏳ Fase 14: los menús en nueve idiomas
 - ⏳ Fases 15 a 17: el taller con sus dos puertas, investigar y escribir (el autor, 27-dic), y publicar sin servidores. Diseño en `docs/TALLER-DE-INVESTIGACION.md` y `docs/TALLER-DEL-ESCRITOR.md`
 - ⏳ Las notas del autor sobre las demás apps (27-dic), cruzadas con lo que hay: `docs/ECOSISTEMA.md`

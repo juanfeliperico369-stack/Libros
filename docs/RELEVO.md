@@ -1,4 +1,4 @@
-# Relevo de Like Book (27-dic-2026, versión 1.15.0)
+# Relevo de Like Book (27-dic-2026, versión 1.16.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -42,7 +42,8 @@
 | Diseño e interfaces: Buscar como mapa (`vMapaL`, `FUNCIONES_L`), vacíos con salida (`aLeer`) y cada pantalla ordenada | ✅ 1.12.0; 48 pruebas y Chromium de 360 px a la tele. ⏳ aparatos reales. |
 | Para todas las personas: «Que pase sola» (`sola.js`), una mano (`tocaHoja`), toques firmes, modo fácil (`facil.js`), rayas de subrayado (`TRAZOS`) y lector de pantalla | ✅ 1.13.0; 49 pruebas, axe-core y Chromium. ⏳ TalkBack y personas. Sigue la fase 11 |
 | Livianas: copia en ZIP, descarga de voces que retoma, R8 | ✅ 1.14.0; 50 pruebas y Chromium. ⏳ aparatos reales. Las once fases están hechas |
-| El mundo en su idioma: 167 clásicos en ocho lenguas, por país (`paises.js`), dos lenguas a la vez (`parejas.js`, `tools/parejas.mjs`) y significados con región y origen (`diccionario.js`) | ✅ 1.15.0; 52 pruebas y Chromium. ⏳ que personas que hablen cada lengua revisen las parejas. Sigue la fase 13 |
+| El mundo en su idioma: 167 clásicos en ocho lenguas, por país (`paises.js`), dos lenguas a la vez (`parejas.js`, `tools/parejas.mjs`) y significados con región y origen (`diccionario.js`) | ✅ 1.15.0; 52 pruebas y Chromium. ⏳ que personas que hablen cada lengua revisen las parejas. |
+| Traductor en el equipo (`traductor.js`, `jerga.js`, `maquina.js`, `enlenguas.js`) y «Tus palabras» (`palabras.js`) | ✅ 1.16.0; 57 pruebas y Chromium con los modelos de verdad. ⏳ celular real y personas que hablen cada lengua. Sigue la fase 14 |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -67,6 +68,9 @@
 - **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.
 - **Los lomos se leen de abajo hacia arriba,** como se acostumbra en los libros en español.
 - **Las parejas (1.15.0)** se calcularon con un traductor de máquina abierto (los modelos de Firefox) que solo sirve de guía para saber qué párrafo va con cuál: ese texto no llega a la app. Lo que se lee es siempre de quien tradujo. Si dos trozos no casan con seguridad, sale el párrafo entero. «South American Jungle Tales» es una versión libre: por eso deja más párrafos sueltos.
+- **El traductor (1.16.0):** el motor es Bergamot (MPL 2.0) y va en `web/traductor/motor-1.bin`. Los modelos son de Mozilla (MPL 2.0), pesan 346 MB entre las catorce direcciones y **no van en el repositorio**: `tools/traductor.mjs` los trae, comprueba su huella contra `tools/traductor.json` y los deja en `dist/traductor/`. La publicación de la web lo corre sola y los guarda en caché. Entre dos lenguas que no son inglés se pasa por el inglés.
+  - No se tradujo de vuelta para medir la fidelidad, como decía el plan: costaba el doble y aprobaba frases malas. En su lugar, `dudosa()` busca señales claras (cifras que no están, repeticiones, largos raros).
+  - La copia privada en claude.ai no puede bajar modelos; ahí lo dice y ya.
 - **La biblioteca (1.5.0):** clásicos en `web/biblioteca/*.gz` (26 MB), que `tools/biblioteca.mjs` baja y pule. No van dentro del APK: la app los trae de la web la primera vez. Reglas para agregar uno:
   - quien lo escribió **y quien lo tradujo** murieron antes de 1946 (en Colombia son 80 años);
   - se publicó antes de 1931, porque la web se sirve desde Estados Unidos. Por eso no están *Bodas de sangre*, *Yerma* ni *San Manuel Bueno, mártir*;
