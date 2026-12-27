@@ -27,3 +27,4 @@
   - Bajar las eses restando un filtro no servía: a esa altura el filtro corre la fase y casi no resta. Se parte la voz en dos bandas que suman parejo.
   - El compresor del navegador sube el volumen por su cuenta; `loQueRepone()` descuenta la mitad.
   - Si el equipo va lento y no hay otra voz instalada, el narrador sigue con la de la casa. Antes se quedaba callado.
+- **27-dic-2026 · 1.10.0.** Fase 7, funciones y mecánicas. Deshacer, series, índice por niveles, cinco colores, escoger varios libros y guardar una lista entera. Corregido: los colores de la ficha de una cita no eran los de la hoja. 46 pruebas.

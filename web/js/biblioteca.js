@@ -38,6 +38,21 @@ export function hallarClasicos(q) { const p = llano(q).split(/\s+/).filter((w) =
 /** Qué leer al terminar un libro. */
 export const siguienteDe = (l) => { const x = l.id.startsWith(ID_CLASICO) ? clasico(l.id.slice(ID_CLASICO.length)) : null; const pares = { fierro: 'fierro2' }; const y = pares[x?.id]; return y && !libroDe(ID_CLASICO + y) ? clasico(y) : paraTi([l, ...S.libros], l.fin || 1, 1)[0]; };
 
+// ---- Una lista entera para leer sin internet ----
+const BODEGA_L = 'infinite-tree-libros-1'; const donde = (id) => `${ES_ANDROID ? WEB : new URL('./', location.href.split('#')[0]).href}biblioteca/${id}.gz`; const PESO_P = 2.4;
+export const GUARDA = { hay: new Set(), va: '', n: 0, de: 0 };
+export async function mirarGuardados() { if (typeof caches === 'undefined' || window.LB_LIBROS) return; try { const c = await caches.open(BODEGA_L); for (const r of await c.keys()) GUARDA.hay.add(new URL(r.url).pathname.split('/').pop().replace('.gz', '')); } catch { /* este navegador no deja guardar */ } }
+const enCasa = (x) => GUARDA.hay.has(x.id) || !!libroDe(ID_CLASICO + x.id);
+/** Baja los que falten, de a uno. Si se llama otra vez mientras baja, para. */
+export async function guardarSala(k, al) {
+  if (GUARDA.va) { GUARDA.va = ''; return al(); } const l = deSala(k).filter((x) => !enCasa(x)); Object.assign(GUARDA, { va: k, n: 0, de: l.length }); al(); let mal = null; try { const c = await caches.open(BODEGA_L); for (const x of l) { const r = await fetch(donde(x.id)); if (!r.ok) throw new Error(r.status); if (GUARDA.va !== k) return undefined; await c.put(donde(x.id), r); GUARDA.hay.add(x.id); GUARDA.n++; al(); } } catch (e) { mal = e; } GUARDA.va = ''; al(); if (mal) throw new Error(mal.name === 'QuotaExceededError' ? 'No queda espacio en este equipo.' : 'Se cortó la conexión. Los que alcanzaron a bajar quedaron guardados.'); return undefined;
+}
+export async function soltarSala(k) { const c = await caches.open(BODEGA_L); for (const x of deSala(k)) { await c.delete(donde(x.id)); GUARDA.hay.delete(x.id); } }
+export function vGuardar(k) {
+  if (window.LB_LIBROS || typeof caches === 'undefined') return ''; const l = deSala(k); const faltan = l.filter((x) => !enCasa(x)); if (GUARDA.va === k) return `<p class="acciones" id="guardar"><button type="button" data-a="sala-guardar" data-v="${k}"><span role="status">Guardando ${Math.min(GUARDA.n + 1, GUARDA.de)} de ${GUARDA.de}. Parar</span></button></p>`;
+  const mb = faltan.reduce((a, x) => a + x.n * PESO_P, 0) / 1e6; return faltan.length ? `<p class="acciones" id="guardar"><button type="button" data-a="sala-guardar" data-v="${k}">${ICO.libro}<span>Guardar los ${faltan.length} para leer sin internet</span></button><small class="nota">Unos ${mb < 1 ? '1 MB' : `${Math.round(mb)} MB`}</small></p>` : `<p class="acciones" id="guardar"><span class="nota">Todos están en este equipo.</span>${l.some((x) => GUARDA.hay.has(x.id)) ? `<button type="button" data-a="sala-soltar" data-v="${k}"><span>Liberar espacio</span></button>` : ''}</p>`;
+}
+
 // ---- Pantallas ----
 const corto = (au) => au.split('. Traducción')[0].replace(', en versos de Miguel Antonio Caro', ''); const cuanto = (x) => duracion((x.n / ritmoDe(S.dias)) * 60000); const hoyB = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
 /** Una carátula que se talla solo cuando está por verse: cien de una vez trabarían un celular modesto. */
@@ -52,7 +67,7 @@ export const vSalas = (n) => SALAS.slice(0, n).map((s) => filaSala(s.t, s.d, deS
 export const vParaTi = () => (S.libros.length ? filaSala('Para ti', 'Según lo que has abierto', paraTi(S.libros, hoyB())) : '');
 const vCreditos = `<section class="creditos"><h2>De dónde salen</h2><p>Los autores murieron hace más de ochenta años, y las traducciones también son antiguas: estos textos ya son de todos. Vienen de colecciones libres hechas por voluntarios. Los de <a href="https://es.wikisource.org" target="_blank" rel="noopener">Wikisource</a> se comparten con licencia CC BY-SA 4.0. Aquí se les quitó el papeleo de la imprenta y se ordenaron los capítulos; la ortografía es la de cada época.</p></section>`;
 export function vBiblioteca(k, q = '', fuentes = '') {
-  const s = SALAS.find((x) => x.k === k); if (s) { const l = [...deSala(k)].sort((a, b) => (k === 'nombrados' || k === 'joyas' ? 0 : a.n - b.n)); return `<p class="miga"><a href="#/biblioteca">${ICO.atras}<span>Biblioteca</span></a></p><h1>${s.t}</h1><p class="autor">${s.d}</p><div class="fichas">${l.map(ficha).join('')}</div>`; }
+  const s = SALAS.find((x) => x.k === k); if (s) { const l = [...deSala(k)].sort((a, b) => (k === 'nombrados' || k === 'joyas' ? 0 : a.n - b.n)); return `<p class="miga"><a href="#/biblioteca">${ICO.atras}<span>Biblioteca</span></a></p><h1>${s.t}</h1><p class="autor">${s.d}</p>${vGuardar(k)}<div class="fichas">${l.map(ficha).join('')}</div>`; }
   return `<h1>Biblioteca</h1><p class="autor">Cien clásicos completos. Toca uno y empieza.</p><label class="busca">${ICO.buscar}<input type="search" id="q-bib" placeholder="Título, autor o tema" value="${esc(q)}" aria-label="Buscar en la biblioteca"></label><div id="bib">${vBibCuerpo(q)}</div>${fuentes}${vCreditos}`;
 }
 export const vBibCuerpo = (q) => { if (q.trim().length > 1) { const l = hallarClasicos(q); return l.length ? `<div class="fichas">${l.map(ficha).join('')}</div>` : '<p>No está aquí. Si tienes el archivo, ábrelo con «Agregar».</p>'; } return `<nav class="saltos" aria-label="Listas">${SALAS.map((s) => `<a href="#/biblioteca/${s.k}">${s.t}</a>`).join('')}</nav>${vHoy()}${vParaTi()}${vSalas()}`; };
@@ -62,7 +77,7 @@ const abrirGz = async (b) => { const u = new Uint8Array(b); if (u[0] !== 0x1f ||
 /** Baja un clásico y lo pone en el estante. Si ya estaba, lo devuelve como iba. */
 export async function traerClasico(id) {
   const ya = libroDe(ID_CLASICO + id); const x = clasico(id); if (ya || !x) return { l: ya, x }; let b; const dentro = window.LB_LIBROS;
-  if (dentro) { if (!dentro[id]) throw new Error(`Este es de los largos: ábrelo en ${WEB.replace('https://', '')}`); b = Uint8Array.from(atob(dentro[id]), (c) => c.charCodeAt(0)); } else try { const r = await fetch(`${ES_ANDROID ? WEB : ''}biblioteca/${id}.gz`); if (!r.ok) throw new Error(r.status); b = await r.arrayBuffer(); } catch { throw new Error('No pude traerlo. La primera vez se necesita internet; después el libro queda aquí.'); }
+  if (dentro) { if (!dentro[id]) throw new Error(`Este es de los largos: ábrelo en ${WEB.replace('https://', '')}`); b = Uint8Array.from(atob(dentro[id]), (c) => c.charCodeAt(0)); } else try { const ya1 = GUARDA.hay.has(id) ? await (await caches.open(BODEGA_L)).match(donde(id)) : null; const r = ya1 || await fetch(donde(id)); if (!r.ok) throw new Error(r.status); b = await r.arrayBuffer(); } catch { throw new Error('No pude traerlo. La primera vez se necesita internet; después el libro queda aquí.'); }
   const d = JSON.parse(await abrirGz(b)); const { l } = await ponerLibro({ id: ID_CLASICO + id, ti: x.ti, au: x.au, l: 'es', tipo: 'Clásico', lugar: x.lu, caps: d.caps, notas: d.notas, imagenes: {}, portada: null, n: d.n }); return { l, x, nuevo: 1 };
 }
 /** Dónde empieza de verdad un libro: después de créditos, dedicatorias y prólogos. Para los clásicos ya viene mirado. Pura. */

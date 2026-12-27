@@ -1,3 +1,5 @@
 // Lo que la persona subrayó, listo para llevárselo.
+/** Los colores para subrayar. El número es lo que se guarda en la cita: no se cambia de puesto. */
+export const TRAZOS = [['Naranja', '#F07A3C'], ['Verde', '#39A9A0'], ['Amarillo', '#E8C032'], ['Rosado', '#E06A98'], ['Azul', '#5A8CE8']];
 /** Las citas en un texto que abre en cualquier parte: por libro, en el orden del libro, con el capítulo y la nota. Pura. */
 export function citasEnTexto(notas, de) { const m = new Map(); for (const n of notas) { if (!m.has(n.l)) m.set(n.l, []); m.get(n.l).push(n); } return [...m].map(([id, l]) => { const b = de(id) || { ti: 'Un libro que ya no está', caps: [] }; let c0 = -1; return `${b.ti.toUpperCase()}${b.au ? `\n${b.au}` : ''}\n${l.sort((x, y) => x.c - y.c || (x.b || 0) - (y.b || 0) || (x.a || 0) - (y.a || 0)).map((n) => { const h = n.c !== c0 && b.caps[n.c]?.t ? `\n${b.caps[n.c].t}\n` : ''; c0 = n.c; return `${h}\n«${n.x.trim()}»${n.n ? `\n   Nota: ${n.n.trim()}` : ''}`; }).join('\n')}`; }).join('\n\n\n').concat('\n').replaceAll('\n', '\r\n'); }
