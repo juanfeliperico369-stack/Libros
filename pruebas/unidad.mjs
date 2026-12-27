@@ -116,3 +116,7 @@ test('para todas las personas: la mano, la hoja que pasa sola, las rayas de colo
   assert.deepEqual(Object.keys(MANOS), ['', 'izq', 'der']); for (const [k, l] of Object.entries(LISTAS)) if (k !== 'base') for (const q of Object.keys(l.a)) if (!['tema', 'sonido'].includes(q)) assert.ok(q in LISTAS.base.a, `«Como venía» no devuelve ${q}, que cambia ${k}`);
   const { vFacilL } = await import('../web/js/facil.js'); const f = vFacilL(); assert.ok(f.includes('<h1') && f.includes('data-aj="facil"') && f.includes('#/biblioteca'));
 });
+test('livianas: la copia va en ZIP, vuelve entera y otro programa la entiende', async () => {
+  const { abrirZip, enZip } = await import('../web/js/zip.js'); const j = JSON.stringify({ app: 'Like Libros', libros: Array.from({ length: 60 }, (_, i) => `Había una vez un río, capítulo ${i}. `.repeat(40)) }); const z = await enZip('like-book-ñ.json', j); assert.ok(z.size < j.length / 5);
+  const l = [...await abrirZip(new File([z], 'x.zip'))]; assert.equal(l.length, 1); assert.equal(l[0][0], 'like-book-ñ.json'); assert.equal(await l[0][1].texto(), j);
+});

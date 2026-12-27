@@ -16,3 +16,11 @@ export function leerTexto(b) {
   if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b);
   try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('windows-1252').decode(b); }
 }
+/** Guarda un texto comprimido en un ZIP que abre cualquier equipo: una copia queda como en la sexta parte. Devuelve null si el navegador no sabe comprimir. */
+export async function enZip(nombre, texto) {
+  if (typeof CompressionStream === 'undefined') return null; const b = new TextEncoder().encode(texto); let d; try { d = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); } catch { return null; }
+  const T = new Int32Array(256).map((_, i) => { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; return c; }); let c = -1; for (let i = 0; i < b.length; i++) c = (c >>> 8) ^ T[(c ^ b[i]) & 255];
+  const n = new TextEncoder().encode(nombre); const h = new Date(); const pieza = (l) => { const v = new DataView(new ArrayBuffer(l.reduce((s, [k]) => s + k, 0))); let i = 0; for (const [k, x] of l) { if (k === 2) v.setUint16(i, x, true); else v.setUint32(i, x >>> 0, true); i += k; } return v; };
+  const suyo = [[2, 20], [2, 0x800], [2, 8], [2, (h.getHours() << 11) | (h.getMinutes() << 5) | (h.getSeconds() >> 1)], [2, ((h.getFullYear() - 1980) << 9) | ((h.getMonth() + 1) << 5) | h.getDate()], [4, ~c], [4, d.length], [4, b.length], [2, n.length], [2, 0]];
+  return new Blob([pieza([[4, 0x04034b50], ...suyo]), n, d, pieza([[4, 0x02014b50], [2, 20], ...suyo, [2, 0], [2, 0], [2, 0], [4, 0], [4, 0]]), n, pieza([[4, 0x06054b50], [2, 0], [2, 0], [2, 1], [2, 1], [4, 46 + n.length], [4, 30 + n.length + d.length], [2, 0]])], { type: 'application/zip' });
+}

@@ -3,13 +3,15 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 const raiz = new URL('../', import.meta.url); const lee = (r) => readFileSync(new URL(r, raiz), 'utf8'); const { version, nombre } = JSON.parse(lee('package.json')); const bautizar = (t) => t.replaceAll('__NOMBRE__', nombre); // el nombre de la app vive en package.json
 // El orden importa: cada archivo solo usa al cargar lo que ya está arriba.
 const ORDEN = ['base', 'catalogo', 'zip', 'marcado', 'pdf', 'almacen', 'abrir', 'preparar', 'metricas', 'laminas', 'cuadros', 'iconos', 'hermana', 'estado', 'paso', 'acceso', 'salida', 'ambiente', 'musica', 'marca', 'compania', 'obertura', 'citas', 'fonemas', 'garganta', 'voz', 'lector', 'sola', 'mando', 'rato', 'privacidad', 'biblioteca', 'vistas', 'facil', 'app'];
+// Los comentarios de línea entera se quedan en el repositorio: a la app no le sirven.
+const SOLO_NOTA = /^[ \t]*(?:\/\/.*|\/\*\*(?:(?!\*\/).)*\*\/[ \t]*)\n/gm;
 const vistos = new Map(); let js = '';
 for (const n of ORDEN) {
   let t = lee(`web/js/${n}.js`);
   for (const m of t.matchAll(/^import \{([^}]+)\} from '\.\/(\w+)\.js';$/gm)) for (const x of m[1].split(',').map((s) => s.trim())) { if (vistos.get(x) !== m[2]) throw new Error(`${n}.js importa «${x}» de ${m[2]}.js, pero ahí no existe o va después`); if (t.split(new RegExp(`(?<![\\w$]|[^.]\\.)${x.replaceAll("$", "\\$")}(?![\\w$])`)).length < 3) console.warn(`Aviso: ${n}.js importa «${x}» y no lo usa`); }
   for (const m of t.matchAll(/^(export )?(?:async )?(?:const|let|function|class) ([\w$]+)/gm)) { if (vistos.has(m[2])) throw new Error(`«${m[2]}» está repetido en ${n}.js y ${vistos.get(m[2])}`); vistos.set(m[2], m[1] ? n : `${n} (privado)`); }
   for (const m of t.matchAll(/; export (?:const|let|(?:async )?function) ([\w$]+)/g)) vistos.set(m[1], n);
-  t = t.replace(/^import .*$/gm, '').replace(/(^|; )export /gm, '$1'); js += `\n// ---- ${n}.js ----\n${t}`;
+  t = t.replace(/^import .*$/gm, '').replace(/(^|; )export /gm, '$1').replace(SOLO_NOTA, ''); js += `\n// ---- ${n}.js ----\n${t}`;
 }
 new Function(js); const { ICO } = await import('../web/js/iconos.js'); const { marcaChica } = await import('../web/js/marca.js');
 const nav = [['estante', 'Inicio', 'estante'], ['biblioteca', 'Biblioteca', 'libro'], ['buscar', 'Buscar', 'buscar'], ['citas', 'Citas', 'citas'], ['lectura', 'Tú', 'lectura']].map(([r, t, i]) => `<a href="#/${r}" data-r="${r}">${ICO[i]}<span>${t}</span></a>`).join('');

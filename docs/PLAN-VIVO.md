@@ -89,6 +89,11 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
   - ✅ Lector de pantalla: dice capítulos y frases; en Android la app nota si está prendido
   - ✅ Letra al 200 % en 320 px sin cortes
   - ⏳ TalkBack en un celular y una persona con discapacidad: guion en `docs/PARA-TODAS-LAS-PERSONAS.md`
+- ✅ 1.14.0 · **Fase 11, livianas** (el autor, 27-dic):
+  - ✅ La copia va en ZIP; las de antes siguen abriendo (`enZip` en `zip.js`)
+  - ✅ Las voces siguen bajando donde se cortaron
+  - ✅ APK recortado con R8 (`android/app/reglas.pro`) y página sin comentarios
+  - ⏳ Medir la batería y abrir el APK en un celular
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
 - ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro

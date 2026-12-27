@@ -31,4 +31,5 @@
 - **27-dic-2026 · 1.11.0.** Fase 8, todo con todo y menos, con Like Music 3.15.0. `hermana.js` nuevo, igual en las dos. 47 pruebas y las dos apps hablándose en Chromium.
 - **27-dic-2026 · 1.12.0.** Fase 9, diseño e interfaces, con Like Music 3.16.0. Buscar pasa de blanco a mapa. Corregido: en la tele, Ajustes abría abajo, en el narrador. 48 pruebas y Chromium.
 - **27-dic-2026 · 1.13.0.** Fase 10, para todas las personas, con Like Music 3.17.0. La hoja pasa sola, se lee con una mano, los colores llevan raya y hay modo fácil. Corregido: los avisos aparecían junto con su región y un lector de pantalla podía callarlos; ahora hay una región fija. 49 pruebas, axe-core y Chromium.
+- **27-dic-2026 · 1.14.0.** Fase 11, livianas, con Like Music 3.18.0. Copias en ZIP, voces que retoman la descarga y APK recortado. 50 pruebas y Chromium.
   - Android no dice qué app suena, solo si suena algo. Por eso el narrador pide «bajar» y no «callar» únicamente si la persona puso la música desde el libro o llegó desde Like Music; con otra app sigue haciendo lo de antes.
