@@ -199,10 +199,12 @@ public final class MainActivity extends Activity {
             if (p.startsWith("/entrada/")) return entrada(p.substring(9));
             if (!p.equals("/index.html") && !p.equals("/")) return nada();
             try (InputStream in = getAssets().open("index.html")) {
-                String puente = "<script>(()=>{const n=window.LBNativo,k='" + clave + "';window.LB_TV=" + tele + ";window.LB_ESCALA=" + String.format(Locale.US, "%.2f", getResources().getConfiguration().fontScale) + ";window.LBAndroid={orden:(j)=>n.orden(k,j),pedazo:(b)=>n.pedazo(k,b)}})()</script>";
+                String puente = "<script>(()=>{const n=window.LBNativo,k='" + clave + "';window.LB_TV=" + tele + ";window.LB_LECTOR=" + conLector() + ";window.LB_ESCALA=" + String.format(Locale.US, "%.2f", getResources().getConfiguration().fontScale) + ";window.LBAndroid={orden:(j)=>n.orden(k,j),pedazo:(b)=>n.pedazo(k,b)}})()</script>";
                 String h = new String(todo(in), StandardCharsets.UTF_8).replaceFirst("<head>", "<head>" + java.util.regex.Matcher.quoteReplacement(puente)); return new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(h.getBytes(StandardCharsets.UTF_8)));
             } catch (IOException e) { throw new IllegalStateException(e); }
         }
+        /** ¿Hay un lector de pantalla prendido, como TalkBack? Solo se usa para acomodar la app. */
+        private boolean conLector() { android.view.accessibility.AccessibilityManager m = (android.view.accessibility.AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE); return m != null && m.isEnabled() && m.isTouchExplorationEnabled(); }
         private WebResourceResponse nada() { return new WebResourceResponse("text/plain", "utf-8", 404, "No existe", Collections.emptyMap(), new ByteArrayInputStream(new byte[0])); }
         private WebResourceResponse entrada(String id) {
             Object o; try { synchronized (entradas) { o = entradas.get(Integer.parseInt(id)); } } catch (NumberFormatException | IndexOutOfBoundsException e) { return nada(); }

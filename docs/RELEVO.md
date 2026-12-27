@@ -1,4 +1,4 @@
-# Relevo de Like Book (27-dic-2026, versión 1.12.0)
+# Relevo de Like Book (27-dic-2026, versión 1.13.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -38,7 +38,8 @@
 | Sonido: voz pulida, mezcla por aparato y por hora, cuarto de los personajes, papel y música que deja hablar (`salida.js`) | ✅ 1.9.0; 44 pruebas, medido con las voces de verdad en Chromium. ⏳ falta oírlo en un celular y con audífonos Bluetooth |
 | Deshacer, series, índice por niveles, cinco colores, escoger varios y guardar una lista para leer sin internet | ✅ 1.10.0; 46 pruebas y una pasada en Chromium en celular y computador. ⏳ sin probar en un celular |
 | Puente con Like Music (`hermana.js`): música para leer y libros que se sienten como la canción | ✅ 1.11.0; 47 pruebas y las dos apps juntas en Chromium. ⏳ sin probar en un celular que la música baje cuando el narrador habla |
-| Diseño e interfaces: Buscar como mapa (`vMapaL`, `FUNCIONES_L`), vacíos con salida (`aLeer`) y cada pantalla ordenada | ✅ 1.12.0; 48 pruebas y Chromium de 360 px a la tele. ⏳ aparatos reales. Sigue la fase 10 |
+| Diseño e interfaces: Buscar como mapa (`vMapaL`, `FUNCIONES_L`), vacíos con salida (`aLeer`) y cada pantalla ordenada | ✅ 1.12.0; 48 pruebas y Chromium de 360 px a la tele. ⏳ aparatos reales. |
+| Para todas las personas: «Que pase sola» (`sola.js`), una mano (`tocaHoja`), toques firmes, modo fácil (`facil.js`), rayas de subrayado (`TRAZOS`) y lector de pantalla | ✅ 1.13.0; 49 pruebas, axe-core y Chromium. ⏳ TalkBack y personas. Sigue la fase 11 |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 

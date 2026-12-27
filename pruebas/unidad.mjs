@@ -1,7 +1,7 @@
 // Pruebas cortas de lo que no necesita pantalla. npm run -s prueba
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs'; import { deflateRawSync } from 'node:zlib';
 import { abrirLibro, deTexto, enCapitulos } from '../web/js/abrir.js'; import { aBloques } from '../web/js/marcado.js'; import { arreglarGente, dichos, esQuien, frases, guion, esPapelDeMujer, mapaDe, papelDe, personajes, quienHabla, sentir, tonoDe, tramoEn, turnoDe, voces, LUGARES } from '../web/js/preparar.js';
-import { anotar, contarHoja, franja, resumen, ritmoDe, semanas } from '../web/js/metricas.js'; import { TINTAS, caratula, contraste, lamina, rotular } from '../web/js/laminas.js'; import { AJUSTES_BASE, avanceDe, limpiarAjustes } from '../web/js/estado.js'; import { LISTAS, PAPELES, hojaDe } from '../web/js/acceso.js'; import { llano } from '../web/js/base.js';
+import { anotar, contarHoja, franja, resumen, ritmoDe, semanas } from '../web/js/metricas.js'; import { TINTAS, caratula, contraste, lamina, rotular } from '../web/js/laminas.js'; import { AJUSTES_BASE, avanceDe, limpiarAjustes } from '../web/js/estado.js'; import { LISTAS, MANOS, PAPELES, hojaDe } from '../web/js/acceso.js'; import { llano } from '../web/js/base.js';
 const corta = (x) => frases(x).map(([a, z]) => x.slice(a, z)); const igual = assert.deepEqual;
 const cuento = enCapitulos(deTexto(readFileSync(new URL('../web/cuento.md', import.meta.url), 'utf8')).bloques);
 /** Un ZIP de verdad, armado aquí, para no guardar libros en el repositorio. */
@@ -107,4 +107,12 @@ test('Buscar vacío es un mapa: todas las listas y todo lo que se puede hacer; u
   const v = await import('../web/js/vistas.js'); const m = v.vMapaL(); for (const s of B.SALAS) assert.ok(m.includes(`#/biblioteca/${s.k}`), s.k); assert.ok(!m.includes('data-a="rato"'), 'sin libro empezado no se ofrece leer un rato'); assert.ok(v.haceQue('dislexia').includes('#/ajustes')); assert.equal(v.haceQue('zzqqxx'), '');
   const llaves = readFileSync('web/js/app.js', 'utf8'); for (const f of v.FUNCIONES_L.filter((x) => x[3][0] === '@')) assert.ok(new RegExp(`['{, \\n]${f[3].slice(1)}'?: `).test(llaves), `nadie atiende ${f[3]}`);
   assert.ok(v.vCitas().includes('Escoger un libro')); assert.ok(v.vLectura().includes('Escoger un libro')); assert.ok(v.vPrivacidad().includes('#/ajustes'));
+});
+test('para todas las personas: la mano, la hoja que pasa sola, las rayas de color y volver a como venía', async () => {
+  const { tocaHoja } = await import('../web/js/lector.js'); igual([tocaHoja(0.1, 0.5, ''), tocaHoja(0.45, 0.5, ''), tocaHoja(0.9, 0.5, '')], [-1, 0, 1]);
+  igual([tocaHoja(0.9, 0.6, 'der'), tocaHoja(0.9, 0.1, 'der'), tocaHoja(0.2, 0.6, 'der')], [1, -1, 0]); igual([tocaHoja(0.1, 0.6, 'izq'), tocaHoja(0.1, 0.1, 'izq'), tocaHoja(0.8, 0.6, 'izq')], [1, -1, 0]);
+  const { quedaHoja } = await import('../web/js/sola.js'); assert.ok(quedaHoja(200, 200) > 60000 && quedaHoja(200, 200) < 63000); assert.ok(quedaHoja(200, 200, 2) < quedaHoja(200, 200)); assert.equal(quedaHoja(1, 200), 3500); assert.ok(Number.isFinite(quedaHoja(100, 0)));
+  const { TRAZOS } = await import('../web/js/citas.js'); assert.equal(new Set(TRAZOS.map((x) => x[2])).size, TRAZOS.length, 'dos colores con la misma raya');
+  assert.deepEqual(Object.keys(MANOS), ['', 'izq', 'der']); for (const [k, l] of Object.entries(LISTAS)) if (k !== 'base') for (const q of Object.keys(l.a)) if (!['tema', 'sonido'].includes(q)) assert.ok(q in LISTAS.base.a, `«Como venía» no devuelve ${q}, que cambia ${k}`);
+  const { vFacilL } = await import('../web/js/facil.js'); const f = vFacilL(); assert.ok(f.includes('<h1') && f.includes('data-aj="facil"') && f.includes('#/biblioteca'));
 });
