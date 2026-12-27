@@ -53,7 +53,7 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.5.0 · **Mejor lector:** la hoja sigue el dedo, pellizcar cambia la letra, el libro empieza donde empieza la historia, la barra dice a qué capítulo vas y se puede volver a donde ibas
 - ✅ 1.5.0 · Se abren EPUB que antes quedaban vacíos o partidos por página
 - ⏳ Más clásicos: agregar en `tools/biblioteca.mjs`
-- ⏳ Bajar una lista entera para leer sin internet
+- ✅ 1.10.0 · Bajar una lista entera para leer sin internet, sin llenar el estante
 
 ## 1.2 · Hermana de Like Music
 - ✅ 1.4.0 · **Música del libro:** cada libro tiene un tema propio, calculado, que cambia con el lugar, el ánimo y la noche. Un solo interruptor con el sonido del lugar. ⏳ Falta que alguien la oiga
@@ -64,6 +64,13 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
   - ✅ El lugar se aparta de la voz sin desaparecer, y oyendo cambia con cada párrafo
   - ✅ La música suelta la melodía cuando alguien habla y abre cada capítulo con el tema
   - ✅ El papel al pasar la hoja, distinto cada vez
+- ✅ 1.10.0 · **Fase 7, funciones y mecánicas** (el autor, 27-dic):
+  - ✅ Deshacer: quitar un libro pide un solo toque y vuelve entero, con sus citas y sus imágenes
+  - ✅ Series: se leen del EPUB o se ponen a mano; al terminar uno, la app ofrece el que sigue
+  - ✅ Índice por niveles: partes que se abren y se cierran
+  - ✅ Cinco colores para subrayar, recuerda el último y se pueden ver las citas por color
+  - ✅ Escoger varios libros: repisa, serie, terminados o quitar
+  - ✅ Un botón que falla de inmediato ahora lo dice
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
 - ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro

@@ -34,7 +34,10 @@ Conteo propio de 10.501 reseñas públicas de la App Store (Colombia, México, E
 | Temporizador para dormir, unir canciones, volumen parejo | ✅ |
 | Oír juntos | ✅ Jam |
 | Estadísticas que digan algo | ✅ |
-| Bloquear un género entero | ⏳ fase 8 |
+| Bloquear un género entero | ✅ 3.14.0: «No poner este género» |
+| Llevar las listas de una app a otra | ✅ 3.14.0: entran y salen en archivo (CSV, M3U o texto) |
+| Deshacer lo que se quitó por error | ✅ 3.14.0 y Like Book 1.10.0 |
+| Escoger varias canciones a la vez | ✅ 3.14.0 |
 
 ## Libros
 | De qué se quejan | % | En Like Book |
@@ -54,7 +57,7 @@ Conteo propio de 10.501 reseñas públicas de la App Store (Colombia, México, E
 
 **Lo que les gusta:** ordenar su biblioteca (10,6), las recomendaciones (9,4), sus estadísticas (8,9), que les lean (8,0), el diseño (6,3) y poder traer sus archivos (5,1).
 
-**Lo que piden:** letra propia o para dislexia, medias estrellas, series, más colores para subrayar, índices de varios niveles, estadísticas, teclas de volumen para pasar la página y no perder las notas.
+**Lo que piden:** letra propia o para dislexia, medias estrellas, series, más colores para subrayar, índices de varios niveles, estadísticas, teclas de volumen para pasar la página y no perder las notas. ✅ Todo está desde la 1.10.0.
 
 ## Lo que esto dice
 **Lo que casi todos saben:** molestan los anuncios y el precio.

@@ -89,3 +89,13 @@ test('si el narrador habla, la música deja el fondo y suelta la melodía', asyn
   const { compasDe, temaDe } = await import('../web/js/musica.js'); const t = temaDe('labc12'); const con = (h) => [0, 1, 2, 3, 4, 5, 6, 7].map((n) => compasDe(t, n, '', false, 'mar', h).length); assert.ok(con(true).filter((x) => x > 2).length === 1 && con(false).filter((x) => x > 2).length > 1); assert.ok(con(true)[0] > 2, 'el capítulo abre con el tema');
 });
 
+test('la serie de un EPUB se lee como la escriben Calibre y el EPUB 3', async () => {
+  const { serieDe } = await import('../web/js/abrir.js'); igual(serieDe('<meta name="calibre:series" content="Las mareas"/><meta name="calibre:series_index" content="2.5"/>'), { serie: 'Las mareas', num: 2.5 });
+  igual(serieDe('<meta property="belongs-to-collection" id="c1">Las mareas</meta><meta refines="#c1" property="collection-type">series</meta><meta refines="#c1" property="group-position">3</meta>'), { serie: 'Las mareas', num: 3 }); igual(serieDe('<meta name="cover" content="x"/>'), { serie: '', num: 0 });
+});
+test('el índice conserva los niveles del EPUB, y sin ellos los saca de los títulos', async () => {
+  const { gradosDe, deSerie } = await import('../web/js/estado.js'); const hoja = (h, t) => `<html><body><h1>${t}</h1><p>${parrafo}</p></body></html>`; const nombres = ['La orilla', 'Uno', 'Dos', 'El fondo', 'Tres']; const items = nombres.map((_, i) => `<item id="x${i}" href="x${i}.xhtml" media-type="application/xhtml+xml"/>`).join('');
+  const l = await abrirLibro(new File([epub({ 'O/a.opf': `<package><metadata><dc:title>Mar</dc:title><dc:language>es</dc:language></metadata><manifest>${items}<item id="nav" properties="nav" href="nav.xhtml" media-type="application/xhtml+xml"/></manifest><spine>${nombres.map((_, i) => `<itemref idref="x${i}"/>`).join('')}</spine></package>`, 'O/nav.xhtml': '<nav epub:type="toc"><ol><li><a href="x0.xhtml">La orilla</a><ol><li><a href="x1.xhtml">Uno</a></li><li><a href="x2.xhtml">Dos</a></li></ol></li><li><a href="x3.xhtml">El fondo</a><ol><li><a href="x4.xhtml">Tres</a></li></ol></li></ol></nav>', ...Object.fromEntries(nombres.map((t, i) => [`O/x${i}.xhtml`, hoja(i, t)])) })], 'mar.epub')); igual(gradosDe(l.caps), [0, 1, 1, 0, 1]);
+  const g = (...t) => gradosDe(t.map((x) => ({ t: x }))); igual(g('Prólogo', 'Libro primero', 'II', 'III', 'Libro segundo', 'II', 'Epílogo'), [0, 0, 1, 1, 0, 1, 0]); igual(g('Uno', 'Dos', 'Tres'), [0, 0, 0]); igual(g('Libro I: a', 'Libro I: b', 'Libro II: a'), [0, 0, 0]);
+  igual(deSerie('M', [{ ti: 'C', serie: 'M', num: 3 }, { ti: 'Z', serie: 'N', num: 1 }, { ti: 'A', serie: 'M', num: 1 }, { ti: 'Sin', serie: 'M' }]).map((x) => x.ti), ['A', 'C', 'Sin']);
+});
