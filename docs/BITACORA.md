@@ -47,3 +47,7 @@
 - **27-dic-2026 · 1.17.0.** Fase 14: Like Book en nueve idiomas, con la biblioteca, el traductor y los significados según la lengua de la persona. 61 pruebas; en Chromium se miraron las pantallas en cinco lenguas y no hay textos cortados.
   - «Biblioteca» no se puede copiar sin más de Like Music: allá «Mediathek» es de música y aquí debe ser «Bibliothek».
   - En alemán los nombres llevan mayúscula y cambian según la frase: «ins Deutsche», pero «auf Deutsch».
+- **27-dic-2026 · 1.18.0.** Fase 15: el taller de investigar. Mesa, fuentes abiertas, texto con sus citas y salida en cinco formatos, en nueve idiomas. 67 pruebas.
+  - Una prueba encontró que un nombre tapado seguía saliendo en la bibliografía y en la cita entre paréntesis («Díaz, 2020»). `fuTapada` lo tapa al derecho y al revés, en todas las salidas y en el nombre del archivo.
+  - Los hilos entre dos fichas de la misma columna quedaban escondidos detrás: ahora se curvan hacia un lado.
+  - Poco citado no quiere decir malo ni bueno. OpenAlex sí dice cuáles trabajos retiró la revista, y la app lo avisa.

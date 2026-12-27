@@ -170,3 +170,40 @@ test('Android y la página de recibir hablan los mismos idiomas', async () => {
 test('el diccionario en inglés sale limpio y con su lengua', async () => {
   const { fichaI } = await import('../web/js/diccionario.js'); const f = JSON.stringify(fichaI({ es: [{ partOfSpeech: 'Noun', definitions: [{ definition: '<a href="/x">house</a>, <b>home</b>' }, { definition: '' }] }] }, 'es')); assert.ok(f.includes('house, home') && !f.includes('<a')); assert.ok(!fichaI({ fr: [] }, 'es'));
 });
+test('las referencias se leen, se escriben en cuatro estilos y no se inventan nada', async () => {
+  const { ESTILOS, aBib, comoRef, enTextoR, faltaR, leerRef, refLisa, voltear } = await import('../web/js/referencias.js');
+  const f = { k: 'articulo', a: 'Múnera Cavadías, Liris; Lago, Diana', y: '2020', t: 'Etnoeducación', r: 'Acta', v: '2', n: '1', pp: '885-896', u: '10.14232/x.885' };
+  for (const [e] of ESTILOS) { const x = refLisa(f, e, 'es'); assert.ok(x.includes('Etnoeducación') && x.includes('2020') && !/undefined|null|,\s*,|\(\)/.test(x), x); assert.ok(comoRef({ k: 'libro', t: 'Solo título' }, e).length); }
+  assert.match(enTextoR([{ f, p: '886', n: 1 }], 'apa', 'es'), /Múnera Cavadías y Lago, 2020/); assert.match(enTextoR([{ f, n: 3 }], 'vancouver', 'es'), /3/); igual(faltaR({ t: 'x' }), ['a', 'y']); assert.equal(voltear('Edgar Allan Poe'), 'Poe, Edgar Allan');
+  const s = leerRef('Smith, J., & Roe, B. (2011). A title here. Journal of X, 4(2), 11-20.'); assert.equal(s.y, '2011'); assert.match(s.a, /Smith/); assert.match(s.t, /A title here/); const b = aBib([f, f]); assert.equal(new Set([...b.matchAll(/@\w+\{([^,]+),/g)].map((m) => m[1])).size, 2);
+});
+test('el taller dice un solo paso a la vez y ve lo que falta', async () => {
+  const O = await import('../web/js/obra.js'); const q = O.nuevaObra('¿Por qué canta el gallo?'); const v = []; const ver = () => v.push(O.siguienteO(q).k); ver();
+  const s = O.ponerFuente(q, { k: 'libro', t: 'Aves', a: 'Gil, J', y: '1900' }); ver(); const c = [1, 2, 3].map((i) => O.ponerFicha(q, 'cita', `El gallo canta por costumbre antigua número ${i} del corral`, { de: s.id })); ver();
+  const i = O.ponerFicha(q, 'idea', 'Canta por la luz'); ver(); O.unirT(q, i.id, c[0].id); O.unirT(q, i.id, c[1].id, 0); ver(); q.no.push('otra|'); ver(); O.montar(q); ver(); igual(v, ['fuente', 'cita', 'idea', 'unir', 'otra', 'montar', 'parte']);
+  const p = O.parrafosO(q).find((x) => x.x.includes('costumbre antigua')); const n = O.parrafosO(q).length; O.montar(q); assert.equal(O.parrafosO(q).length, n, 'pasar dos veces no repite'); p.x = p.x.replace('costumbre antigua', 'manía antigua'); assert.ok(O.revisarO(q).some((x) => x.r === 'cambiada'));
+  O.sacarFicha(q, s.id); assert.ok(q.f.every((x) => x.de !== s.id && x.id !== s.id)); O.acomodar(q); const l = q.f.filter((x) => x.m); assert.equal(new Set(l.map((x) => String(x.m))).size, l.length);
+});
+test('un trabajo empezado entra con sus partes y su bibliografía', async () => {
+  const O = await import('../web/js/obra.js'); const p = (x) => ({ k: 'p', x });
+  const o = O.desarmar({ l: 'es', ti: 'Mi tesis', au: 'X', caps: [{ t: 'Introducción', b: [p('El 45 % de las personas no duerme bien. Nadie lo discute.'), p('Según Pérez, eso cambió (Pérez, 1998).')] }, { t: 'Bibliografía', b: [p('PÉREZ, Ana. La casa del viento. Bogotá: Norma, 1998. 210 p.')] }] });
+  igual(o.p.map((a) => a.t), ['Introducción']); assert.equal(O.deTipo(o, 'fuente').length, 1); assert.ok(O.revisarO(o).some((x) => x.r === 'sinprueba'));
+});
+test('la cita queda igual a la fuente, los nombres se tapan y la frase fácil no inventa cifras', async () => {
+  const O = await import('../web/js/obra.js'); const t = 'El río crece en abril y nadie duerme.'; igual(['El río crece en abril', 'El río crece […] nadie duerme.', 'El río crece en abril pero nadie duerme', 'Una cosa que no tiene nada que ver'].map((x) => O.fielA(x, t)), [1, 1, 0, -1]);
+  const x = O.tapar('Rosa Díaz (rosa@x.co, 300 123 4567) nació en 1950. Rosario no.', [['Rosa Díaz', 'Persona 1'], ['Rosa', 'P']], true); assert.ok(x.startsWith('Persona 1') && x.includes('1950') && x.includes('Rosario') && !/rosa@|4567/.test(x), x);
+  const c = O.seCayo('Puede afectar al 14,5 % de 1.241 casos', 'Afecta al 20 % de los casos'); igual(c.nuevas.length, 1);
+});
+test('lo que sale del taller se abre: Word, EPUB, página y texto, con los nombres tapados', async () => {
+  const O = await import('../web/js/obra.js'); const X = await import('../web/js/exportar.js'); const q = O.nuevaObra('¿Quién contó?', 'ensayo', 'es', 'Ana'); const s = O.ponerFuente(q, { k: 'charla', t: 'Charla', a: 'Díaz, Rosa', y: '2020' });
+  const c = O.ponerFicha(q, 'cita', 'Mi abuela <b>contaba</b> & cantaba', { de: s.id }); const i = O.ponerFicha(q, 'idea', 'Cantar guarda la memoria'); O.unirT(q, i.id, c.id); O.montar(q); const d = X.documentoO(q);
+  for (const [n, f] of [['a.docx', X.aWord(d)], ['a.epub', X.aEpub(d, q.id)]]) { const l = await abrirLibro(new File([f], n)); const todo = JSON.stringify(l.caps); assert.equal(l.ti, '¿Quién contó?', n); assert.ok(todo.includes('Cantar guarda la memoria') && todo.includes('<b>contaba</b> & cantaba'), n); }
+  assert.ok(!X.aPagina(d).includes('<b>contaba') && X.aMarkdown(d).includes('Referencias')); assert.ok(X.aMarkdown(d).includes('(Díaz, 2020'));
+  q.nom = [['Rosa Díaz', 'Persona 1']]; const m = X.aMarkdown(X.documentoO(q)); assert.ok(m.includes('(Persona 1, 2020') && !/Rosa|Díaz/i.test(m), m); igual([X.fuTapada(q, { a: 'Díaz, Rosa; Gil, Eva', o: 'DÍAZ, Rosa. Charla.', k: 'charla' }), X.fuTapada({ nom: [['Eva Gil', '']] }, { a: 'Gil, Eva', t: 'Con Eva Gil' })], [{ a: 'Persona 1; Gil, Eva', o: 'Persona 1. Charla.', k: 'charla' }, { a: '█████', t: 'Con █████' }]);
+});
+test('las respuestas de afuera entran limpias, y una copia ajena no daña el taller', async () => {
+  const F = await import('../web/js/fuentes.js'); const { obraLimpia, nuevaObra, ponerFicha } = await import('../web/js/obra.js'); assert.equal(F.doiDe('https://doi.org/10.5007/1518.'), '10.5007/1518'); assert.equal(F.enFila({ el: [0], canta: [2], gallo: [1] }), 'el gallo canta');
+  for (const [k] of F.SERVICIOS) { assert.match(String(F.pedidoDe(k, 'quipus & nudos', { poco: true, lg: 'es' })), /^https:\/\/[\w.]+\/.*quipus/); igual(F.LEER[k]({ results: [], response: { docs: [] } }), []); }
+  const csp = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8').match(/connect-src[^;]*/)[0]; for (const [k] of F.SERVICIOS) assert.ok(csp.includes(new URL(F.pedidoDe(k, 'a')).origin), k); assert.ok(csp.includes('https://api.crossref.org'));
+  const q = nuevaObra('¿Y?'); ponerFicha(q, 'idea', 'Una'); assert.equal(obraLimpia(JSON.parse(JSON.stringify(q))).f.length, 1); for (const mal of [null, 5, {}, { id: '<b>', q: 'x' }]) { const r = obraLimpia(mal); assert.ok(!r || !/[<>]/.test(r.id)); }
+});

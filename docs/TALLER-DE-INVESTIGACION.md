@@ -1,5 +1,5 @@
 # El taller de investigación · diseño
-Pedido del autor (27-dic-2026): recopilar libros, investigaciones e información poco conocida; que quienes investigan traigan sus trabajos y la app les ayude a terminarlos; que sea «como un editor gráfico para artistas, pero investigativo»; volverlo digerible sin perder fidelidad; y publicar sin servidores. Es el diseño de las fases 15 y 17 de `docs/FASES.md`. Estado: ⏳ diseñado, sin empezar.
+Pedido del autor (27-dic-2026): recopilar libros, investigaciones e información poco conocida; que quienes investigan traigan sus trabajos y la app les ayude a terminarlos; que sea «como un editor gráfico para artistas, pero investigativo»; volverlo digerible sin perder fidelidad; y publicar sin servidores. Es el diseño de las fases 15 y 17 de `docs/FASES.md`. Estado: ✅ fase 15 hecha en Like Book 1.18.0 · ⏳ capas, fichas con imagen y sonido (fase 16) y publicar (fase 17).
 
 ## Dónde se atasca quien investiga
 | Lo que pasa | Qué se sabe | Qué hace el taller |
