@@ -27,7 +27,10 @@ android {
     buildTypes {
         debug { applicationIdSuffix '.prueba'; versionNameSuffix '-prueba' }
         release {
-            minifyEnabled false
+            // Junta y recorta el código que se instala.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro'
             if (llave) signingConfig signingConfigs.oficial
         }
     }
