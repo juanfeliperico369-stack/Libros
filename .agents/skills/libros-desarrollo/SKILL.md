@@ -54,4 +54,5 @@ Están en `docs/RELEVO.md`. La primera: mientras se lee no se mueve nada.
 ## Al terminar
 `npm run -s construir && npm run -s prueba`, estados en `docs/PLAN-VIVO.md`, una línea en `docs/BITACORA.md`, `docs/RELEVO.md` al día y copia de esta skill en `.agents/skills/`.
 
+- **La salida (1.9.0):** `salida.js` decide la mezcla con `mezclaPara({ por, hora, timbre })` y arma la cadena de la voz (`cadenaVoz`, `ponerCuarto`). El lugar y la música pasan por `entradaMesa()` de `ambiente.js`, nunca directo a la salida. `L.oye` dice si el sonido sigue al narrador (`sonarEn`) o a la hoja (`ambientar`). Al cambiar algo que afecte el sonido, llamar `repartirSonido()`.
 - **El reparto (1.8.0):** `papelDe()` y `esPapelDeMujer()` en `preparar.js` dan la voz; `turnoDe()` dice a quién le toca; `recetaDePedazo()` en `voz.js` decide entre la voz puesta a mano, la del reparto y la del narrador.

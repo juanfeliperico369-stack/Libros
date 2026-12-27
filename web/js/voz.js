@@ -2,6 +2,7 @@
 import { ES_ANDROID, espera } from './base.js';
 import { S } from './estado.js';
 import { GA, RECETAS, adelantarG, alcanzaG, callarG, decirG, haciendoDe, recetaDe } from './garganta.js';
+import { cadenaVoz } from './salida.js';
 export const V = { suena: false, cola: [], i: 0, al: null, voces: [], pide: null, turno: 0, dormir: 0, finCap: false };
 const orden = (o) => window.LBAndroid.orden(JSON.stringify(o));
 /** Las voces de la casa. Se bajan una vez y hablan sin internet; leen en español. */
@@ -37,8 +38,8 @@ function mandar(nueva) { const l = V.cola.slice(nueva ? V.i : V.mandado); V.mand
 async function decirWeb(turno) {
   const s = window.speechSynthesis; while (V.suena && turno === V.turno) { if (V.i >= V.cola.length - 6 && V.pide) { const mas = await V.pide(); if (mas?.length) V.cola.push(...mas); else V.pide = null; } const p = V.cola[V.i]; if (!p) { V.suena = false; if (ES_ANDROID) orden({ o: 'callar' }); V.al('fin'); return; } V.al('pedazo', p); const a = ajuste(p); const pr = recetaDePedazo(p);
     if (pr) {
-      const r = recetaDePedazo; const sig = V.cola[V.i + 1]; let siguio = true; try { siguio = await decirG(p.t, pr, { vel: a.ritmo, alEmpezar: () => { const rs = sig && turno === V.turno && r(sig); if (rs) adelantarG(sig.t, rs, ajuste(sig).ritmo); }, alPalabra: (x, z) => { if (turno === V.turno) V.al('palabra', { p, a: x, z }); } }); } catch (e) { console.warn(e); siguio = null; } if (turno !== V.turno) return;
-      if (siguio === null || !alcanzaG()) { V.sinPropia = siguio === null ? 'falla' : 'lenta'; if (siguio) V.i++; V.al('sinpropia'); if (ES_ANDROID) { mandar(true); return; } continue; }
+      const r = recetaDePedazo; const sig = V.cola[V.i + 1]; let siguio = true; try { siguio = await decirG(p.t, pr, { vel: a.ritmo, sale: cadenaVoz, alEmpezar: () => { const rs = sig && turno === V.turno && r(sig); if (rs) adelantarG(sig.t, rs, ajuste(sig).ritmo); }, alPalabra: (x, z) => { if (turno === V.turno) V.al('palabra', { p, a: x, z }); } }); } catch (e) { console.warn(e); siguio = null; } if (turno !== V.turno) return;
+      if (siguio === null || (!alcanzaG() && (ES_ANDROID || s?.getVoices().length))) { V.sinPropia = siguio === null ? 'falla' : 'lenta'; if (siguio) V.i++; V.al('sinpropia'); if (ES_ANDROID) { mandar(true); return; } continue; }
       if (siguio) { await espera((S.ajustes.actuar ? p.pausa : 160) / S.ajustes.ritmo); if (turno !== V.turno) return; V.i++; if (revisarSueno(p)) return; } continue;
     } if (!s) { V.suena = false; V.al('fallo'); return; }
     const bien = await new Promise((ok) => { const u = new SpeechSynthesisUtterance(p.t); u.lang = p.l; const v = vozPara(p); const nativa = v && s.getVoices().find((x) => x.voiceURI === v.id); if (nativa) { u.voice = nativa; u.lang = nativa.lang; } u.rate = a.ritmo; u.pitch = a.tono; u.onboundary = (e) => { if (e.name !== 'sentence' && turno === V.turno) V.al('palabra', { p, a: e.charIndex, z: e.charIndex + (e.charLength || (p.t.slice(e.charIndex).match(/^[\p{L}\p{N}'’-]+/u) || [''])[0].length) }); }; u.onend = () => ok(true); u.onerror = (e) => ok(e.error === 'interrupted' || e.error === 'canceled'); V.u = u; s.speak(u); });

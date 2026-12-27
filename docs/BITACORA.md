@@ -23,3 +23,7 @@
 - **27-dic-2026 · Claude · 1.6.1.** Faro y Marea ya tienen cara: escogerlos es tocar su retrato, acompañan la pausa y abren la app según la hora.
 - **27-dic-2026 · 1.7.0.** Faro y Marea rehechas (`docs/VOCES.md`): Kitten TTS 2 Nano, timbre y melodía por separado, frases cortas dichas de corrido y la palabra que va marcada con su momento exacto. Perilla nueva: serena o muy viva. 39 pruebas.
 - **27-dic-2026 · Claude · 1.8.0.** El reparto: una voz propia para cada personaje, siempre la misma. Voces guardadas y código compartido con Like Music (`garganta.js`, igual en las dos). Corregido: en un diálogo seguido sin nombres, la app le daba todas las frases al mismo; ahora se turnan. 42 pruebas.
+- **27-dic-2026 · 1.9.0.** Fase 6, el sonido. `salida.js` nuevo; `garganta.js` pule la voz (igual en Like Music). 44 pruebas; medido en Chromium con las voces reales: las eses de Faro bajan 2 dB y las de Roble 1, el retumbe por debajo de 60 Hz entre 4 y 12, y ningún pico pasa de 0,7.
+  - Bajar las eses restando un filtro no servía: a esa altura el filtro corre la fase y casi no resta. Se parte la voz en dos bandas que suman parejo.
+  - El compresor del navegador sube el volumen por su cuenta; `loQueRepone()` descuenta la mitad.
+  - Si el equipo va lento y no hay otra voz instalada, el narrador sigue con la de la casa. Antes se quedaba callado.

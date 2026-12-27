@@ -57,6 +57,13 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 
 ## 1.2 · Hermana de Like Music
 - ✅ 1.4.0 · **Música del libro:** cada libro tiene un tema propio, calculado, que cambia con el lugar, el ánimo y la noche. Un solo interruptor con el sonido del lugar. ⏳ Falta que alguien la oiga
+- ✅ 1.9.0 · **Fase 6, el sonido** (el autor, 27-dic):
+  - ✅ La voz sale más limpia: sin retumbe, con las eses contenidas y cada palabra a la misma distancia
+  - ✅ Se ajusta sola al parlante, a los audífonos, al carro y a la noche (en Android lo nota; en la web se escoge). Tres gustos: natural, más clara, más cálida
+  - ✅ Los personajes hablan dentro del lugar (una celda, un hospital, una montaña); el narrador, siempre cerca
+  - ✅ El lugar se aparta de la voz sin desaparecer, y oyendo cambia con cada párrafo
+  - ✅ La música suelta la melodía cuando alguien habla y abre cada capítulo con el tema
+  - ✅ El papel al pasar la hoja, distinto cada vez
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
 - ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro

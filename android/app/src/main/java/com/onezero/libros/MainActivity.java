@@ -12,6 +12,9 @@ import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -91,6 +94,22 @@ public final class MainActivity extends Activity {
         if (b == null) recibir(getIntent());
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::atras);
     }
+    // ---- Por dónde suena ----
+    private AudioDeviceCallback aparatos;
+    private void escucharAparatos() {
+        if (aparatos == null) { aparatos = new AudioDeviceCallback() { @Override public void onAudioDevicesAdded(AudioDeviceInfo[] a) { decirAparato(); } @Override public void onAudioDevicesRemoved(AudioDeviceInfo[] a) { decirAparato(); } }; ((AudioManager) getSystemService(AUDIO_SERVICE)).registerAudioDeviceCallback(aparatos, mano); } decirAparato();
+    }
+    private void decirAparato() { try { emitir("aparato", new JSONObject().put("t", porDonde())); } catch (JSONException e) { throw new IllegalStateException(e); } }
+    /** Lo que está conectado manda sobre el parlante. El nombre solo se mira aquí, para distinguir un carro o un parlante de unos audífonos; no se guarda. */
+    private String porDonde() {
+        if (((UiModeManager) getSystemService(UI_MODE_SERVICE)).getCurrentModeType() == Configuration.UI_MODE_TYPE_CAR) return "carro"; if (tele) return "grande"; String r = "parlante";
+        for (AudioDeviceInfo d : ((AudioManager) getSystemService(AUDIO_SERVICE)).getDevices(AudioManager.GET_DEVICES_OUTPUTS)) switch (d.getType()) {
+            case AudioDeviceInfo.TYPE_WIRED_HEADPHONES: case AudioDeviceInfo.TYPE_WIRED_HEADSET: case 22: case 23: case 26: return "audifonos"; // 22, USB; 23, para la audición; 26, Bluetooth de bajo consumo
+            case AudioDeviceInfo.TYPE_BLUETOOTH_A2DP: String n = String.valueOf(d.getProductName()).toLowerCase(Locale.ROOT); return n.matches(".*(\\bcar\\b|carro|auto|hands.?free|uconnect|toyota|mazda|renault|chevrolet|nissan|kia|hyundai|honda|ford|suzuki|volkswagen|bmw|audi\\b).*") ? "carro" : n.matches(".*(speaker|parlante|altavoz|boom|flip|charge|soundbar|barra|\\btv\\b|echo|xtreme|soundlink|soundcore [23]).*") ? "grande" : "audifonos";
+            case AudioDeviceInfo.TYPE_HDMI: case AudioDeviceInfo.TYPE_LINE_ANALOG: case AudioDeviceInfo.TYPE_USB_DEVICE: case 27: r = "grande"; break;
+            default: }
+        return r;
+    }
     @Override protected void onNewIntent(Intent x) { super.onNewIntent(x); setIntent(x); recibir(x); }
     @SuppressWarnings("deprecation")
     private void recibir(Intent x) {
@@ -110,7 +129,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() { super.onResume(); visible = new WeakReference<>(this); web.onResume(); if (lista) Narrador.voces(this); encender(); }
     @Override protected void onStop() { super.onStop(); cerrarPuerta(); vecinos.parar(); }
-    @Override protected void onDestroy() { cerrarPuerta(); if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
+    @Override protected void onDestroy() { cerrarPuerta(); if (aparatos != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).unregisterAudioDeviceCallback(aparatos); if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
     /** Desde Android 16 el botón atrás ya no pasa por onBackPressed: llega por el despachador (API 33 en adelante). */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { atras(); }
     private void atras() { if (lista) emitir("atras", null); else moveTaskToBack(true); }
@@ -204,7 +223,7 @@ public final class MainActivity extends Activity {
             revisar(k); JSONObject o = new JSONObject(j); String q = o.optString("o"); if (q.equals("archivo-ini")) { empezar(o.optString("n"), o.optString("t")); return; } if (q.equals("archivo-fin")) { terminar(); return; }
             runOnUiThread(() -> {
                 switch (q) {
-                    case "listo": lista = true; Narrador.voces(MainActivity.this); entregar(); return;
+                    case "listo": lista = true; Narrador.voces(MainActivity.this); escucharAparatos(); entregar(); return;
                     case "tema": tema(o); return;
                     case "leyendo": leyendo = o.optBoolean("si"); teclas = o.optBoolean("teclas"); encender(); return;
                     case "voces": Narrador.voces(MainActivity.this); return;

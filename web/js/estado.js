@@ -4,7 +4,7 @@ import { db } from './almacen.js';
 import { LUGARES, mapaDe } from './preparar.js';
 import { anotar } from './metricas.js';
 
-export const AJUSTES_BASE = { tema: 'auto', papel: 'libro', letra: 'libro', cuerpo: 20, renglon: 1.5, margen: 1, aire: 0, modo: 'hoja', parejo: false, guia: false, laminas: true, luz: true, sonido: false, volumen: 0.4, suena: 'todo', tacto: true, voz: {}, medida: {}, mias: [], reparto: false, ritmo: 1, tono: 1, actuar: true, teclas: true, estante: 'lomos', orden: 'reciente', solo: '', quieto: false, fuerte: false, grande: 1, repaso: true, aire1: false };
+export const AJUSTES_BASE = { tema: 'auto', papel: 'libro', letra: 'libro', cuerpo: 20, renglon: 1.5, margen: 1, aire: 0, modo: 'hoja', parejo: false, guia: false, laminas: true, luz: true, sonido: false, volumen: 0.4, suena: 'todo', roce: true, aparato: 'auto', timbre: 'natural', tacto: true, voz: {}, medida: {}, mias: [], reparto: false, ritmo: 1, tono: 1, actuar: true, teclas: true, estante: 'lomos', orden: 'reciente', solo: '', quieto: false, fuerte: false, grande: 1, repaso: true, aire1: false };
 export const S = { libros: [], notas: [], dias: [], ajustes: { ...AJUSTES_BASE }, avisos: null };
 /** Un ajuste guardado o importado solo entra si existe y es del mismo tipo. Pura. */
 export const limpiarAjustes = (a) => Object.fromEntries(Object.entries(a || {}).filter(([k, v]) => k in AJUSTES_BASE && typeof v === typeof AJUSTES_BASE[k] && v !== null));
