@@ -2,6 +2,7 @@
 import { azarDe } from './base.js';
 import { S } from './estado.js';
 import { alNivel, entradaMesa, mesaDe } from './ambiente.js';
+import { HERMANA, bajarH } from './hermana.js';
 import { mezclaYa, porDonde } from './salida.js';
 /** Las escalas, en semitonos. Con cinco notas ninguna combinación suena mal; la del miedo tiene un medio tono pegado a la raíz. */
 const ESCALAS = { tierno: [0, 2, 4, 7, 9], '': [0, 2, 3, 7, 9], tenso: [0, 1, 5, 7, 8] };
@@ -33,11 +34,11 @@ function tocarNota(C, sale, { t, hz, dura, vol, voz }, ya) {
 /** Un cuarto con eco, hecho con dos retardos: pesa mucho menos que una reverberación de verdad. */
 function cuarto(C) { const e = C.createGain(); const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; const s = C.createGain(); s.gain.value = 0; e.connect(f).connect(s); for (const [t, k] of [[0.31, 0.34], [0.47, 0.28]]) { const d = C.createDelay(1); d.delayTime.value = t; const v = C.createGain(); v.gain.value = k; f.connect(d).connect(v).connect(s); v.connect(d); } s.connect(entradaMesa()); return { e, s }; }
 const nivelM = (agachado = 1) => { if (M) M.s.gain.setTargetAtTime(S.ajustes.volumen * 1.2 * agachado * agachado * mezclaYa().lugar.vol, M.C.currentTime, 0.5); };
-alNivel((a) => { if (M) { M.agachado = a; nivelM(a); } });
+alNivel((a) => { bajarH(a < 1); if (M) { M.agachado = a; nivelM(a); } });
 export const volumenMusica = () => nivelM(M?.agachado ?? 1);
 /** Pone la música del libro, o le cuenta en qué ánimo y lugar va. Cada capítulo abre con el tema. El cambio llega con el compás siguiente. */
 export function musicar(id, animo, noche, lugar, cap = 0) {
-  if (!S.ajustes.sonido || S.ajustes.suena === 'lugar') return callarMusica(); const que = { animo: animo || '', noche: !!noche, lugar: lugar || '' }; if (M?.id === id) { if (M.cap !== cap) { M.cap = cap; M.n = 0; } M.que = que; return undefined; } callarMusica(); const C = mesaDe(); const { e, s } = cuarto(C); const mio = M = { C, e, s, id, que, cap, tema: temaDe(id), n: 0, sigue: C.currentTime + 0.6, agachado: 1, reloj: 0 }; nivelM();
+  if (HERMANA.suena?.si || !S.ajustes.sonido || S.ajustes.suena === 'lugar') return callarMusica(); const que = { animo: animo || '', noche: !!noche, lugar: lugar || '' }; if (M?.id === id) { if (M.cap !== cap) { M.cap = cap; M.n = 0; } M.que = que; return undefined; } callarMusica(); const C = mesaDe(); const { e, s } = cuarto(C); const mio = M = { C, e, s, id, que, cap, tema: temaDe(id), n: 0, sigue: C.currentTime + 0.6, agachado: 1, reloj: 0 }; nivelM();
   const andarM = () => { if (M !== mio) return; if (C.state === 'running') while (mio.sigue < C.currentTime + 2.5) { if (mio.sigue < C.currentTime) mio.sigue = C.currentTime + 0.1; const { animo: a, noche: o, lugar: l } = mio.que; const chico = porDonde() === 'parlante'; for (const x of compasDe(mio.tema, mio.n, a, o, l, mio.agachado < 1)) tocarNota(C, e, chico && x.hz < 150 ? { ...x, hz: x.hz * 2 } : x, mio.sigue); mio.sigue += mio.tema.pulso * 4 * (o ? 1.18 : 1) * (a === 'tenso' ? 0.94 : 1); mio.n++; } mio.reloj = setTimeout(andarM, 900); }; andarM(); return undefined;
 }
 export function callarMusica() { if (!M) return; const m = M; M = null; clearTimeout(m.reloj); m.s.gain.cancelScheduledValues(m.C.currentTime); m.s.gain.setTargetAtTime(0, m.C.currentTime, 0.5); setTimeout(() => m.s.disconnect(), 3500); }

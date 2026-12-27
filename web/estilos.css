@@ -101,3 +101,4 @@ cara-de{display:inline-block;width:84px;height:84px;flex:none;border-radius:50%;
 [data-l]{cursor:pointer}[data-l]:not(.lomo){position:relative}[data-l][aria-pressed=false]{opacity:.62}[data-l][aria-pressed=true]{outline:4px solid var(--rojo);outline-offset:3px;border-radius:4px}
 #varios{position:fixed;z-index:30;inset:auto 0 0;background:var(--carta);border-top:1.5px solid var(--raya);padding:8px 16px calc(12px + var(--abajo));box-shadow:var(--sombra)}#varios p{max-width:none;display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}#varios p button{border:0}#varios>div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#varios>div button{flex:none}#varios button:disabled{opacity:.45}body:has(#varios) #aviso{bottom:calc(140px + var(--abajo))}body:has(#varios) main{padding-bottom:170px}
 .tintas button[aria-pressed=true]{border-color:var(--tinta)}#guardar{align-items:center}
+.de-h{margin:1em 0 0}#suena-h .acciones{margin-top:.6em}

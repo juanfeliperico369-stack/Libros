@@ -102,9 +102,9 @@ public final class Narrador extends Service {
     @Override public void onDestroy() { suena = false; turno++; if (tts != null && lista) tts.stop(); unregisterReceiver(audifonos); soltarFoco(); if (despierto.isHeld()) despierto.release(); sesion.release(); if (vivo == this) vivo = null; super.onDestroy(); }
 
     /** Con una voz de la casa habla la página: el servicio pone el aviso, el turno del sonido y el permiso de seguir con la pantalla apagada. */
-    private void acompanar(JSONObject o) { compania = true; cola.clear(); turno++; if (tts != null && lista) tts.stop(); titulo = o.optString("titulo"); autor = o.optString("autor"); seguir(); }
+    private void acompanar(JSONObject o) { con = o.optBoolean("con"); compania = true; cola.clear(); turno++; if (tts != null && lista) tts.stop(); titulo = o.optString("titulo"); autor = o.optString("autor"); seguir(); }
     private void recibir(JSONObject o) {
-        if ("acompanar".equals(o.optString("o"))) { acompanar(o); return; } if (o.optBoolean("nueva")) compania = false;
+        if ("acompanar".equals(o.optString("o"))) { acompanar(o); return; } if (o.optBoolean("nueva")) { compania = false; con = o.optBoolean("con"); }
         JSONArray p = o.optJSONArray("p"); if (p == null) return; titulo = o.optString("titulo"); autor = o.optString("autor");
         if (o.optBoolean("nueva")) { cola.clear(); va = 0; for (int i = 0; i < p.length(); i++) cola.add(p.optJSONObject(i)); seguir(); }
         else { for (int i = 0; i < p.length(); i++) cola.add(p.optJSONObject(i)); if (suena) llenar(); }
@@ -146,9 +146,12 @@ public final class Narrador extends Service {
 
     // ---- El turno del sonido ----
     private final AudioManager.OnAudioFocusChangeListener alCambiar = c -> { if (c == AudioManager.AUDIOFOCUS_GAIN) { if (vuelve) seguir(); } else if (suena) { vuelve = c != AudioManager.AUDIOFOCUS_LOSS; pausar(true); } };
+    /** con: hay música puesta para leer. Entonces se le pide que baje, no que calle. */
+    private boolean con, conF;
     @SuppressWarnings("deprecation") private boolean pedirFoco() {
-        if (Build.VERSION.SDK_INT >= 26) { if (foco == null) foco = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).setWillPauseWhenDucked(true).setOnAudioFocusChangeListener(alCambiar, mano).build(); return audio.requestAudioFocus(foco) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED; }
-        return audio.requestAudioFocus(alCambiar, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+        int cual = con ? AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK : AudioManager.AUDIOFOCUS_GAIN; if (con != conF) { soltarFoco(); foco = null; conF = con; }
+        if (Build.VERSION.SDK_INT >= 26) { if (foco == null) foco = new AudioFocusRequest.Builder(cual).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).setWillPauseWhenDucked(true).setOnAudioFocusChangeListener(alCambiar, mano).build(); return audio.requestAudioFocus(foco) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED; }
+        return audio.requestAudioFocus(alCambiar, AudioManager.STREAM_MUSIC, cual) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
     }
     @SuppressWarnings("deprecation") private void soltarFoco() { if (Build.VERSION.SDK_INT >= 26) { if (foco != null) audio.abandonAudioFocusRequest(foco); } else audio.abandonAudioFocus(alCambiar); }
 

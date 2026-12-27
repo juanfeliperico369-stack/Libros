@@ -20,6 +20,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.OpenableColumns;
@@ -114,12 +115,15 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void recibir(Intent x) {
         if (x == null || (x.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return; Object o = null;
+        // Desde Like Music: un libro que se siente como la canción, o volver al que se estaba leyendo. No se acepta nada más.
+        if (Intent.ACTION_VIEW.equals(x.getAction()) && x.getData() != null && "likebook".equals(x.getData().getScheme())) { String a = x.getDataString().substring("likebook://".length()); if (a.matches("(leer|libro|asi)(/[\\w-]{1,80}){1,2}")) { destinoH = a; entregar(); } return; }
         if (Intent.ACTION_VIEW.equals(x.getAction())) o = x.getData();
         else if (Intent.ACTION_SEND.equals(x.getAction())) { o = x.getParcelableExtra(Intent.EXTRA_STREAM); if (o == null && x.getCharSequenceExtra(Intent.EXTRA_TEXT) != null) o = x.getCharSequenceExtra(Intent.EXTRA_TEXT).toString(); }
         if (o == null || o instanceof Uri && !"content".equals(((Uri) o).getScheme())) return; synchronized (entradas) { entradas.add(o); } entregar();
     }
+    private String destinoH;
     private void entregar() {
-        if (!lista) return;
+        if (!lista) return; if (destinoH != null) try { emitir("ir", new JSONObject().put("a", destinoH)); destinoH = null; } catch (JSONException e) { throw new IllegalStateException(e); }
         for (; entregadas < entradas.size(); entregadas++) { Object o = entradas.get(entregadas); try { emitir("entrada", new JSONObject().put("id", entregadas).put("n", o instanceof Uri ? nombre((Uri) o) : o instanceof Recibido ? ((Recibido) o).n : "Nota.txt")); } catch (JSONException e) { throw new IllegalStateException(e); } }
     }
     private String nombre(Uri u) {
@@ -127,8 +131,12 @@ public final class MainActivity extends Activity {
         return "Libro";
     }
 
-    @Override protected void onResume() { super.onResume(); visible = new WeakReference<>(this); web.onResume(); if (lista) Narrador.voces(this); encender(); }
-    @Override protected void onStop() { super.onStop(); cerrarPuerta(); vecinos.parar(); }
+    private long seFue; private boolean otraSuena;
+    /** ¿Suena música de otra app? Se mira al llegar, antes de que suene lo propio. Android no dice cuál. */
+    private void mirarFuera() { if (Narrador.suena() || SystemClock.elapsedRealtime() - seFue < 4000) return; otraSuena = ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive(); decirFuera(); }
+    private void decirFuera() { if (lista) try { emitir("fuera", new JSONObject().put("si", otraSuena)); } catch (JSONException e) { throw new IllegalStateException(e); } }
+    @Override protected void onResume() { super.onResume(); visible = new WeakReference<>(this); mirarFuera(); web.onResume(); if (lista) Narrador.voces(this); encender(); }
+    @Override protected void onStop() { super.onStop(); seFue = SystemClock.elapsedRealtime(); cerrarPuerta(); vecinos.parar(); }
     @Override protected void onDestroy() { cerrarPuerta(); if (aparatos != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).unregisterAudioDeviceCallback(aparatos); if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
     /** Desde Android 16 el botón atrás ya no pasa por onBackPressed: llega por el despachador (API 33 en adelante). */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { atras(); }
@@ -223,7 +231,7 @@ public final class MainActivity extends Activity {
             revisar(k); JSONObject o = new JSONObject(j); String q = o.optString("o"); if (q.equals("archivo-ini")) { empezar(o.optString("n"), o.optString("t")); return; } if (q.equals("archivo-fin")) { terminar(); return; }
             runOnUiThread(() -> {
                 switch (q) {
-                    case "listo": lista = true; Narrador.voces(MainActivity.this); escucharAparatos(); entregar(); return;
+                    case "listo": lista = true; Narrador.voces(MainActivity.this); escucharAparatos(); decirFuera(); entregar(); return;
                     case "tema": tema(o); return;
                     case "leyendo": leyendo = o.optBoolean("si"); teclas = o.optBoolean("teclas"); encender(); return;
                     case "voces": Narrador.voces(MainActivity.this); return;
@@ -235,6 +243,7 @@ public final class MainActivity extends Activity {
                     case "teclado": ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(web, 0); return;
                     case "vibra": vibrar(o.optJSONArray("p")); return;
                     case "mandar": abrir(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.optString("x")), null)); return;
+                    case "hermana": { String a = o.optString("a"); if (!a.matches("[\\w/-]{0,200}")) return; if (!abrir(new Intent(Intent.ACTION_VIEW, Uri.parse("likemusic://" + a)).setPackage("com.likemusic.app"))) abrir(new Intent(Intent.ACTION_VIEW, Uri.parse("https://juanfeliperico369-stack.github.io/Like-Music/" + (a.isEmpty() ? "" : "#/" + a)))); return; }
                     case "afuera": moveTaskToBack(true); return;
                     case "ajustes-voz": if (!abrir(new Intent("com.android.settings.TTS_SETTINGS"))) abrir(new Intent(android.provider.Settings.ACTION_SETTINGS)); return;
                     default:
