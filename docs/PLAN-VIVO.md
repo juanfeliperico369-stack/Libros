@@ -76,6 +76,12 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
   - ✅ La música baja cuando el narrador habla y el tema del libro calla si ya suena algo
   - ✅ «Libros que se sienten así», desde una canción
   - ✅ Los mismos gestos: dedo quieto para escoger, U para deshacer, Buscar otra vez para ir a la caja
+- ✅ 1.12.0 · **Fase 9, diseño e interfaces** (el autor, 27-dic):
+  - ✅ «Buscar» ya no abre en blanco: lo último que buscaste, quince maneras de escoger libro y lo que la app sabe hacer
+  - ✅ Buscar «letra», «voz» o «dislexia» lleva al ajuste
+  - ✅ Citas y Tu lectura vacías traen el botón para leer; sin resultados, Faro lo dice
+  - ✅ La ficha del libro, los números y Aspecto, ordenados en celular; volver desde Ajustes y Privacidad
+  - ⏳ Verlo en aparatos reales
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
 - ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro

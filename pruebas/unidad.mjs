@@ -103,3 +103,8 @@ test('la app hermana: cada sentimiento lleva a tres libros que existen, y todo l
   const { LIBROS_S, librosDeS, sentirDeLibro } = await import('../web/js/hermana.js'); const todos = Object.keys(LIBROS_S).flatMap((s) => librosDeS(s)); assert.equal(todos.length, 36); assert.equal(new Set(todos.map(([k]) => k)).size, 36, 'ninguno se repite'); for (const [k] of todos) assert.ok(CATALOGO.some((x) => x.id === k), `falta ${k} en el catálogo`);
   assert.equal(sentirDeLibro('maria'), 'nostalgia'); assert.equal(sentirDeLibro('', 'tierno'), 'ternura'); assert.equal(sentirDeLibro('no-esta'), 'calma'); const h = B.vAsi('nostalgia', 'castilla'); assert.ok(h.indexOf('data-id="castilla"') < h.indexOf('data-id="maria"'), 'el que tocaron va primero'); assert.equal(B.vAsi('nada', 'x'), '');
 });
+test('Buscar vacío es un mapa: todas las listas y todo lo que se puede hacer; una palabra suelta encuentra la función', async () => {
+  const v = await import('../web/js/vistas.js'); const m = v.vMapaL(); for (const s of B.SALAS) assert.ok(m.includes(`#/biblioteca/${s.k}`), s.k); assert.ok(!m.includes('data-a="rato"'), 'sin libro empezado no se ofrece leer un rato'); assert.ok(v.haceQue('dislexia').includes('#/ajustes')); assert.equal(v.haceQue('zzqqxx'), '');
+  const llaves = readFileSync('web/js/app.js', 'utf8'); for (const f of v.FUNCIONES_L.filter((x) => x[3][0] === '@')) assert.ok(new RegExp(`['{, \\n]${f[3].slice(1)}'?: `).test(llaves), `nadie atiende ${f[3]}`);
+  assert.ok(v.vCitas().includes('Escoger un libro')); assert.ok(v.vLectura().includes('Escoger un libro')); assert.ok(v.vPrivacidad().includes('#/ajustes'));
+});
