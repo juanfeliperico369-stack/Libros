@@ -3,6 +3,8 @@ def pkg = new groovy.json.JsonSlurper().parse(file('../../package.json'))
 def partes = pkg.version.tokenize('.')*.toInteger()
 def llave = System.getenv('LB_LLAVE')
 android {
+    // Play manda solo el idioma del equipo; aquí se puede cambiar desde Ajustes, así que van todos
+    bundle { language { enableSplit = false } }
     namespace 'com.onezero.libros'
     compileSdk 36
     defaultConfig {
