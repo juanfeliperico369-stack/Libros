@@ -47,6 +47,14 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.17 · Like Book en nueve idiomas (fase 14)
+Pedido del autor (27-dic): «agregar más idiomas y traducciones… todo en diferentes idiomas correspondientes y traducido para todos».
+- ✅ 1.17.0 · **Los menús en nueve idiomas:** español, inglés, portugués, francés, italiano, alemán, neerlandés, catalán e indonesio. Se pone solo en el del equipo; se cambia en Ajustes → La app → Idioma
+- ✅ 1.17.0 · **La app se comporta según la persona:** la biblioteca empieza por los libros en su lengua, el traductor pasa a su lengua y no siempre al español, y los significados salen en inglés (traducidos por la máquina si ya bajó ese idioma)
+- ✅ 1.17.0 · **También fuera de la página:** los avisos y botones de Android, los nombres de los países de las voces, la privacidad, el ícono instalado y la página para mandar un libro a otra pantalla
+- ⏳ Que revisen los textos personas que hablen cada lengua: los escribió una IA
+- ⏳ El indonesio no tiene modelo de traducción entre los que se usan: ahí el traductor pasa al inglés
+
 ## 1.16 · El traductor en el equipo (fase 13)
 Pedido del autor (27-dic): «que la misma app traduzca con mucha fidelidad», con jerga y explicaciones; y dos traducciones a la vista: la nuestra y la pública hecha por una persona, si existe.
 - ✅ 1.16.0 · **Las dos traducciones:** se escoge cuál va debajo de cada párrafo, y al seleccionar un trozo salen juntas para comparar
@@ -66,7 +74,7 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ✅ 1.15.0 · **Significado** en la lengua del libro: región, uso, sinónimos, origen y, si es una forma, la palabra de la que viene. Lo vulgar se avisa y se abre con un toque
 - ⏳ Que lean las parejas personas que hablen cada lengua
 - ✅ Fase 13: traductor en el equipo, glosario de jerga y «Tus palabras» (1.16.0)
-- ⏳ Fase 14: los menús en nueve idiomas
+- ✅ Fase 14: los menús en nueve idiomas (1.17.0)
 - ⏳ Fases 15 a 17: el taller con sus dos puertas, investigar y escribir (el autor, 27-dic), y publicar sin servidores. Diseño en `docs/TALLER-DE-INVESTIGACION.md` y `docs/TALLER-DEL-ESCRITOR.md`
 - ⏳ Las notas del autor sobre las demás apps (27-dic), cruzadas con lo que hay: `docs/ECOSISTEMA.md`
 

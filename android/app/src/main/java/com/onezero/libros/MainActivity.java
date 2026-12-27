@@ -236,6 +236,7 @@ public final class MainActivity extends Activity {
                     case "listo": lista = true; Narrador.voces(MainActivity.this); escucharAparatos(); decirFuera(); entregar(); return;
                     case "tema": tema(o); return;
                     case "leyendo": leyendo = o.optBoolean("si"); teclas = o.optBoolean("teclas"); encender(); return;
+                    case "idioma": Idioma.poner(MainActivity.this, o.optString("v")); return;
                     case "voces": Narrador.voces(MainActivity.this); return;
                     case "hablar": case "acompanar": case "callar": Narrador.orden(MainActivity.this, o); return;
                     case "avisos": if (Build.VERSION.SDK_INT >= 33 && !preguntoAvisos && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) { preguntoAvisos = true; requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, PIDE_AVISOS); } return;
@@ -256,7 +257,7 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void pedazo(String k, String b) { revisar(k); try { if (escribe != null) escribe.write(Base64.decode(b, Base64.DEFAULT)); } catch (IOException e) { soltar(); } }
         private void empezar(String n, String t) { soltar(); try { File d = Compartidos.carpeta(MainActivity.this); File[] viejos = d.listFiles(); if (viejos != null) for (File f : viejos) f.delete(); escrito = new File(d, n.replaceAll("[^\\w.-]", "_")); escribe = new FileOutputStream(escrito); tipoEscrito = t; } catch (IOException e) { soltar(); } }
         private void terminar() {
-            boolean bien = escribe != null; soltar(); File f = escrito; if (!bien || f == null) { try { emitir("aviso", new JSONObject().put("t", "No alcanzó el espacio para guardar.")); } catch (JSONException e) { throw new IllegalStateException(e); } return; } Uri u = Compartidos.de(MainActivity.this, f);
+            boolean bien = escribe != null; soltar(); File f = escrito; if (!bien || f == null) { try { emitir("aviso", new JSONObject().put("t", Idioma.texto(MainActivity.this, R.string.sin_espacio))); } catch (JSONException e) { throw new IllegalStateException(e); } return; } Uri u = Compartidos.de(MainActivity.this, f);
             Intent x = new Intent(Intent.ACTION_SEND).setType(tipoEscrito).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); x.setClipData(ClipData.newRawUri(null, u)); runOnUiThread(() -> { Vecinos.Vecino v = destino; destino = null; if (v == null) { abrir(Intent.createChooser(x, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); return; } String num = numero; new Thread(() -> { int r = Recibidor.mandar(v.donde, v.puerto, num, f, f.getName()); try { emitir("mandado", new JSONObject().put("r", r).put("n", v.nombre)); } catch (JSONException e) { throw new IllegalStateException(e); } }).start(); });
         }
         private void soltar() { try { if (escribe != null) escribe.close(); } catch (IOException e) { /* ya estaba cerrado */ } escribe = null; }

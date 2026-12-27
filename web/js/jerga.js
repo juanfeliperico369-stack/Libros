@@ -272,7 +272,7 @@ const armados = {}; const dichosDe = (l) => (armados[l] ||= (DICHOS_T[l] || '').
 export const HAY_DICHOS = Object.keys(DICHOS_T);
 /** Los dichos y la jerga de un texto: { x, que, letra, donde } y el texto en llano, que la máquina sí entiende. Pura. */
 export function enLlano(l, x) {
-  const v = []; let t = x; for (const d of dichosDe(l)) { const m = t.match(d.re); if (!m) continue; v.push({ x: m[0], que: d.que, letra: d.letra, donde: d.donde }); if (d.llano) { const y = d.llano(t.slice(0, m.index), ...m); t = t.slice(0, m.index) + (/^\p{Lu}/u.test(m[0]) && /(?:^|[.!?¿¡:«»“”"—-])\s*$/.test(t.slice(0, m.index)) && !/^\p{Lu}/u.test(y) ? y[0].toUpperCase() + y.slice(1) : y) + t.slice(m.index + m[0].length); } }
+  const v = []; let t = x; for (const d of dichosDe(l)) { const m = t.match(d.re); if (!m) continue; const y = d.llano ? d.llano(t.slice(0, m.index), ...m) : ''; v.push({ x: m[0], que: d.que, letra: d.letra, donde: d.donde, ll: y }); if (y) { t = t.slice(0, m.index) + (/^\p{Lu}/u.test(m[0]) && /(?:^|[.!?¿¡:«»“”"—-])\s*$/.test(t.slice(0, m.index)) && !/^\p{Lu}/u.test(y) ? y[0].toUpperCase() + y.slice(1) : y) + t.slice(m.index + m[0].length); } }
   return { t, v };
 }
 

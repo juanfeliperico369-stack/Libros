@@ -1,4 +1,4 @@
-# Relevo de Like Book (27-dic-2026, versión 1.16.0)
+# Relevo de Like Book (27-dic-2026, versión 1.17.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -43,7 +43,8 @@
 | Para todas las personas: «Que pase sola» (`sola.js`), una mano (`tocaHoja`), toques firmes, modo fácil (`facil.js`), rayas de subrayado (`TRAZOS`) y lector de pantalla | ✅ 1.13.0; 49 pruebas, axe-core y Chromium. ⏳ TalkBack y personas. Sigue la fase 11 |
 | Livianas: copia en ZIP, descarga de voces que retoma, R8 | ✅ 1.14.0; 50 pruebas y Chromium. ⏳ aparatos reales. Las once fases están hechas |
 | El mundo en su idioma: 167 clásicos en ocho lenguas, por país (`paises.js`), dos lenguas a la vez (`parejas.js`, `tools/parejas.mjs`) y significados con región y origen (`diccionario.js`) | ✅ 1.15.0; 52 pruebas y Chromium. ⏳ que personas que hablen cada lengua revisen las parejas. |
-| Traductor en el equipo (`traductor.js`, `jerga.js`, `maquina.js`, `enlenguas.js`) y «Tus palabras» (`palabras.js`) | ✅ 1.16.0; 57 pruebas y Chromium con los modelos de verdad. ⏳ celular real y personas que hablen cada lengua. Sigue la fase 14 |
+| Traductor en el equipo (`traductor.js`, `jerga.js`, `maquina.js`, `enlenguas.js`) y «Tus palabras» (`palabras.js`) | ✅ 1.16.0; 57 pruebas y Chromium con los modelos de verdad. ⏳ celular real y personas que hablen cada lengua. |
+| Nueve idiomas (`tools/idiomas.mjs`, `web/idiomas/`, `Idioma.java`) | ✅ 1.17.0; 61 pruebas, Chromium en inglés, francés, alemán, italiano e indonesio. ⏳ personas que hablen cada lengua y Android real. Sigue la fase 15 |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -65,7 +66,10 @@
 - **«Leer un rato»** no muestra reloj ni cuenta rachas (ley 3). Avisa al pasar la hoja o al acabar una frase, nunca a mitad de renglón.
 - **Id de Android `com.onezero.libros`,** sin el nombre comercial a propósito: el nombre puede cambiar sin perder las instalaciones. Después de publicar en Play ya no se cambia.
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
-- **Solo español en la interfaz.** Los libros pueden estar en ocho idiomas (español, inglés, portugués, francés, italiano, alemán, catalán, neerlandés): se reconocen solos.
+- **La interfaz en nueve idiomas (1.17.0).** El código se escribe en español y al construir se cambian los textos por los de cada lengua. Quien tenga el equipo en otra lengua la ve en inglés. Los libros pueden estar en ocho idiomas y se reconocen solos.
+  - Se tutea en todas las lenguas, menos en portugués («você»).
+  - Lo poco conocido de los libros, los países y los dichos va en `web/idiomas/nombres.json`; los juegos de «¿Dónde se dice así?» siguen siendo de español, con la explicación en la lengua de la persona.
+  - Los significados salen de Wikcionario en español, o de Wiktionary en inglés para las demás lenguas: es la que explica más palabras de otros idiomas.
 - **Los lomos se leen de abajo hacia arriba,** como se acostumbra en los libros en español.
 - **Las parejas (1.15.0)** se calcularon con un traductor de máquina abierto (los modelos de Firefox) que solo sirve de guía para saber qué párrafo va con cuál: ese texto no llega a la app. Lo que se lee es siempre de quien tradujo. Si dos trozos no casan con seguridad, sale el párrafo entero. «South American Jungle Tales» es una versión libre: por eso deja más párrafos sueltos.
 - **El traductor (1.16.0):** el motor es Bergamot (MPL 2.0) y va en `web/traductor/motor-1.bin`. Los modelos son de Mozilla (MPL 2.0), pesan 346 MB entre las catorce direcciones y **no van en el repositorio**: `tools/traductor.mjs` los trae, comprueba su huella contra `tools/traductor.json` y los deja en `dist/traductor/`. La publicación de la web lo corre sola y los guarda en caché. Entre dos lenguas que no son inglés se pasa por el inglés.

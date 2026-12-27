@@ -44,3 +44,6 @@
   - La traducción que cae más arriba de donde se lee espera a que se pase la hoja: si no, el texto se corre bajo los ojos.
   - «La isla del tesoro» en inglés traía 74 números de foto sueltos («0046m»). Fuera, y emparejada otra vez.
   - Un botón con `data-a` propio no puede llevar otro dato llamado `a`: lo pisa.
+- **27-dic-2026 · 1.17.0.** Fase 14: Like Book en nueve idiomas, con la biblioteca, el traductor y los significados según la lengua de la persona. 61 pruebas; en Chromium se miraron las pantallas en cinco lenguas y no hay textos cortados.
+  - «Biblioteca» no se puede copiar sin más de Like Music: allá «Mediathek» es de música y aquí debe ser «Bibliothek».
+  - En alemán los nombres llevan mayúscula y cambian según la frase: «ins Deutsche», pero «auf Deutsch».
