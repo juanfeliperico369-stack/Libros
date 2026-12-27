@@ -1,0 +1,8 @@
+<resources>
+    <string name="canal">Narrator</string>
+    <string name="antes">Previous sentence</string>
+    <string name="pausar">Pause</string>
+    <string name="seguir">Continue</string>
+    <string name="otra">Next sentence</string>
+    <string name="sin_espacio">There wasn’t enough space to save.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="canal">Narrador</string>
+    <string name="antes">Frase anterior</string>
+    <string name="pausar">Pausar</string>
+    <string name="seguir">Seguir</string>
+    <string name="otra">Frase siguiente</string>
+    <string name="sin_espacio">No alcanzó el espacio para guardar.</string>
+</resources>

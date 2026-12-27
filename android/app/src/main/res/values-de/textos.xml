@@ -1,0 +1,8 @@
+<resources>
+    <string name="canal">Erzähler</string>
+    <string name="antes">Voriger Satz</string>
+    <string name="pausar">Pause</string>
+    <string name="seguir">Weiter</string>
+    <string name="otra">Nächster Satz</string>
+    <string name="sin_espacio">Zum Speichern reicht der Platz nicht.</string>
+</resources>

@@ -57,10 +57,10 @@ final class Recibidor {
             int q = p[1].indexOf('?'); String ruta = q < 0 ? p[1] : p[1].substring(0, q);
             // La otra app encuentra este equipo sola y la persona escribe el número de la pantalla. Con ocho intentos malos, el número deja de servir.
             if (p[0].equals("POST") && ruta.startsWith("/par/")) { boolean bien; synchronized (this) { bien = fallos < 8 && ruta.equals("/par/" + numero); if (!bien) fallos++; } if (!bien) { responder(out, "403 Forbidden", "text/plain", ""); return; } ruta = "/" + clave; }
-            if (!ruta.equals("/" + clave)) { responder(out, "404 Not Found", "text/plain", "Mira otra vez la dirección en la pantalla."); return; }
+            if (!ruta.equals("/" + clave)) { responder(out, "404 Not Found", "text/plain", ""); return; }
             if (p[0].equals("GET")) { responder(out, "200 OK", "text/html", pagina); return; }
             if (!p[0].equals("POST")) { responder(out, "405 Method Not Allowed", "text/plain", ""); return; }
-            if (largo <= 0) { responder(out, "411 Length Required", "text/plain", "El archivo llegó vacío."); return; } if (largo > TOPE || largo > carpeta.getUsableSpace() - 20L * 1024 * 1024) { responder(out, "413 Content Too Large", "text/plain", "El archivo es muy grande para este equipo."); return; }
+            if (largo <= 0) { responder(out, "411 Length Required", "text/plain", ""); return; } if (largo > TOPE || largo > carpeta.getUsableSpace() - 20L * 1024 * 1024) { responder(out, "413 Content Too Large", "text/plain", ""); return; }
             String nombre = "Libro"; if (q > 0 && p[1].startsWith("n=", q + 1)) try { nombre = URLDecoder.decode(p[1].substring(q + 3), "UTF-8"); } catch (IllegalArgumentException e) { /* queda «Libro» */ }
             nombre = nombre.replaceAll("[\\p{Cntrl}/\\\\]", " ").trim(); if (nombre.length() > 160) nombre = nombre.substring(nombre.length() - 160); File f; synchronized (this) { f = new File(carpeta, "r" + (++cuenta)); } boolean entero = false;
             try (FileOutputStream o = new FileOutputStream(f)) { byte[] b = new byte[65536]; long falta = largo; for (int n; falta > 0 && (n = in.read(b, 0, (int) Math.min(b.length, falta))) > 0; falta -= n) o.write(b, 0, n); entero = falta == 0; } finally { if (!entero) f.delete(); }

@@ -1,0 +1,136 @@
+ capital
+ checked
+ de-h
+ de-v
+ disabled
+ fr-o
+ hidden
+ junto
+ maq
+ open
+ selected
+(?:{0})\s+(?:(?:don|doña|el|la|the|señor|señora|señorita|doctor|doctora|capitán|coronel|padre|tío|tía|Mr\.|Mrs\.|Miss)\s+)*(\p{Lu}[\p{L}’'-]+)
+(?<!\p{L})(?:{0})\s+(?:\p{Lu}\p{Ll}+\s+)?{1}(?!\p{L})
+260px 260px
+Alegreya
+Alegreya Sans
+Arrow
+ArrowDown
+ArrowLeft
+ArrowRight
+ArrowUp
+Atkinson
+Bahasa Indonesia
+Bergamot
+BrowserBack
+Candela
+Català
+Costa Rica
+Cuento de la casa
+Deutsch
+Do
+El Salvador
+El mar no devuelve
+English
+Enter
+Escape
+Faro
+Files
+Fl
+FlateDecode
+Form
+Français
+GoBack
+Infinite Tree
+Marea
+Mr Music
+M{0} {1}h{2}v1h-{3}z
+Nederlands
+ObjStm
+Page
+PageDown
+PageUp
+Português
+Project Gutenberg
+Rebobina
+Roble
+Standard Ebooks
+Surco
+Tab
+Tc
+Td
+Tf
+Tj
+Tm
+Ts
+Tw
+Type0
+Type3
+Tz
+Uso
+VOZ-…
+Wikisource
+Word
+\s{0}\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))
+]*>([\s\S]*?)
+^\s*(?:se\s|le\s|les\s|me\s|nos\s)*(?:{0})(?!\p{L})
+^{0}\d+$
+__NOMBRE__
+__NOMBRE__ {0} · Infinite Tree
+aria-pressed="{0}"
+beso besó abrazo abrazó amor ternura sonrisa sonrió cariño dulce suave corazón querida querido risa kiss kissed love smile smiled gentle dear sweet heart tender laughed
+bosque bosques árbol árboles selva monte hojas ramas rama raíces grillos troncos tronco maleza pinos encinas encina arboleda musgo helechos manigua jungla hierba arroyo pájaros forest woods tree trees leaves branches jungle grove meadow
+camino caminos viaje viajero viajeros tren trenes estación rieles carretera sendero caballo caballos rocín jumento mula carreta venta ventero posada equipaje maleta cabalgar jornada road journey train station railway horse horses carriage travel path luggage inn
+casa cuarto habitación cocina mesa silla puerta ventana ventanas cama escalera patio sala alcoba comedor lámpara armario sofá alfombra biblioteca aposento house room kitchen table chair door window bed stairs parlour drawing-room library lamp dinner
+ciudad calle calles avenida avenidas edificio edificios semáforo semáforos tráfico acera andén bus taxi plaza barrio esquina multitud oficina ascensor vitrina bogotá medellín madrid londres parís city street streets avenue building traffic crowd london subway town metro
+cárcel prisión celda celdas calabozo mazmorra reja rejas barrotes preso presos presa prisionero prisioneros carcelero guardia guardias cadenas grilletes condenado condena galeotes jail prison cell cells dungeon prisoner prisoners bars jailer chains shackles inmate
+de het een en van in dat niet hij zij met was te voor op maar zijn
+der die das und zu in den mit nicht sich war er sie ist ein eine aber auf
+desierto arena dunas duna sed polvo caravana oasis camello sequía llano llanura sabana desert sand dune dunes thirst dust plains
+dijo|decía|dice|preguntó|respondió|contestó|susurró|gritó|exclamó|murmuró|añadió|agregó|replicó|pensó|insistió|repuso|explicó|ordenó|suspiró|saludó|llamó|rio|rió|sonrió|interrumpió|continuó|prosiguió|siguió|observó|advirtió|confesó|propuso|pidió|rogó|suplicó|sugirió|aseguró|afirmó|negó|admitió|comentó|anunció|declaró|concluyó|balbuceó|gruñó|chilló|bramó|sollozó|gimió|musitó|objetó|protestó|reclamó|corrigió|aclaró|indicó|señaló|recordó|repitió|inquirió|intervino|quiso saber|responde|contesta|pregunta|exclama|grita|murmura|replica|añade|respondía|preguntaba|contestaba|said|asked|replied|answered|whispered|cried|shouted|murmured|added|exclaimed|continued|remarked|observed|muttered|begged|demanded|sighed|laughed|inquired|returned
+el els les que de i en una amb per no es seu era com més però va
+el la los las que de y en una con para por no se su había era como más pero
+entonces cuando luego después pero así aunque mientras también ya aquí allí ahí ahora ese esa este esta esto eso nadie alguien todo toda todos cada otro otra otros al del nunca siempre quizás tal vez then when after but so while also here there this that these those nobody someone every another now never perhaps he she it i they we you the el la los las un una dios señor señora god sir madam enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre lunes martes miércoles jueves viernes sábado domingo monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december usted ustedes capítulo chapter parte spanish french english american german italian españa christmas navidad sí no yo tú él ella ellos mi tu su qué quién cómo cuándo dónde por para con sin
+es_CO
+escuela colegio salón pupitre pupitres tablero pizarra tiza recreo alumno alumnos alumna estudiante estudiantes maestra maestro profesor profesora clase clases cuaderno cuadernos universidad aula school classroom blackboard chalk pupil pupils student students teacher desk lesson lessons university college
+fuego fogón hoguera llama llamas brasas chimenea incendio ceniza cenizas humo leña arder ardía antorcha antorchas fogata fire flame flames fireplace smoke ashes burning hearth
+hospital clínica enfermera enfermeras enfermero quirófano camilla suero ambulancia paciente pacientes urgencias cirujano cirugía bisturí médico médicos inyección vendas jeringa sanatorio nurse nurses ward surgeon surgery patient patients ambulance clinic stretcher syringe bandage
+h{0}
+idioma lengua language español english português français italiano deutsch nederlands català bahasa indonesia
+il gli che di e in una con per non si suo era come più ma lo della
+italic 500 60px "LB Libro"
+le les des que de et en une avec pour par ne se son était comme plus mais il
+leer/{0}
+leer/{0}/{1}
+lluvia llovía llueve llover aguacero tormenta trueno truenos relámpago relámpagos paraguas charco charcos gotas empapado empapada tempestad chubasco diluvio llovizna rain raining storm thunder lightning umbrella puddle puddles
+l{0}{1}
+mar mares ola olas playa orilla marea barco barcos canoa muelle puerto isla islas costa faro bahía velero marinero pescador arrecife espuma ancla proa popa cubierta naufragio sea ocean wave waves beach shore ship ships boat harbor harbour island sail sailor océano río lago ribera navío navíos galera
+mercado feria tienda tiendas puesto puestos vendedor vendedora vendedores frutas verduras canasto canastos regatear mercancía mostrador tendero bodega clientes galería pregón market stall stalls vendor vendors merchant shop shopkeeper fruit vegetables basket baskets bargain fair counter
+miedo terror sangre grito gritos gritó muerte muerto muerta mató matar cuchillo pistola disparo guerra batalla huir corrió peligro amenaza temblar temblaba horror espanto golpe furia odio fear blood scream screamed death dead killed knife gun shot war battle danger horror threat
+montaña montañas cordillera cumbre cumbres sierra nieve nevada helado hielo páramo peñas peña abismo precipicio risco frío glaciar mountain mountains snow ice peak cliff frozen
+mt/{0}/
+mt/{0}/{1}/{2}
+mt/{0}/￿
+nave naves cohete astronauta astronautas planeta planetas órbita galaxia galaxias cosmos universo marte cometa asteroide asteroides telescopio satélite cosmonauta ingravidez spaceship spacecraft rocket astronaut planet planets orbit galaxy galaxies mars comet asteroid telescope satellite starship
+no-referrer
+noche noches luna estrellas estrella medianoche madrugada oscuridad oscuro oscuros anochecer anocheció sombras penumbra night moon stars midnight darkness dark dusk
+n{0}{1}
+o os as que de e em uma com para por não se seu era como mais mas ele
+obra|{0}
+propia:mia:{0}
+rio lago clase clases maestro maestra medico medicos guardia guardias tienda tiendas puesto puestos nave naves presa condena clientes bodega cadenas salon counter bars cell cells fair shop desk universo universe hojas arena camino caminos venta plaza casa cuarto mesa puerta cama sala frio noche rama ramas house room door table town path bed chair
+sol mañana mediodía tarde amanecer amaneció alba día luz soleado sun morning noon afternoon daylight dawn sunny
+summary_large_image
+the and of to in was that he she it with his her for had not but you
+website
+{0} · __NOMBRE__
+{0},.json,.zip
+{0}-en
+{0}CC
+{0}biblioteca/{1}.gz
+{0}em
+{0}fin
+{0}lomo
+{0}t
+{0}{1}-1.bin
+Ámbito

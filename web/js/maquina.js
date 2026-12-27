@@ -1,5 +1,5 @@
 // La traducción de la máquina en el lector: capítulo por capítulo desde donde va la persona, guardada en el equipo, y el libro entero cuando se pide.
-import { $, palabras } from './base.js';
+import { $, MIA, palabras } from './base.js';
 import { S, guardarLibro, libroDe, ponerLibro } from './estado.js';
 import { db } from './almacen.js';
 import { frases } from './preparar.js';
@@ -7,7 +7,7 @@ import { L, pintarCapitulo } from './lector.js';
 import { traducirT } from './traductor.js';
 
 /** A qué lengua se traduce un libro: la que escogió la persona o, si no está en español, el español. Pura. */
-export const aCual = (l) => l.a || (l.l === 'es' ? '' : 'es');
+export const aCual = (l) => l.a || (l.l === MIA ? '' : MIA);
 /** Lo que hay por traducir en un párrafo, frase por frase, igual que las parte la hoja. Las tablas y las imágenes se quedan como están. Pura. */
 export const pedazosT = (b) => (!b.x || b.k === 'img' || b.k === 't' || b.k === 'sep' ? [] : b.k === 'h' ? [b.x] : frases(b.x).map(([a, z]) => b.x.slice(a, z)));
 /** En qué orden conviene traducir: desde donde va la persona hasta el final, y después lo de atrás. En tandas cortas, para que lo primero llegue ya. Pura. */

@@ -1,0 +1,8 @@
+<resources>
+    <string name="canal">Verteller</string>
+    <string name="antes">Vorige zin</string>
+    <string name="pausar">Pauzeren</string>
+    <string name="seguir">Doorgaan</string>
+    <string name="otra">Volgende zin</string>
+    <string name="sin_espacio">Er is niet genoeg ruimte om te bewaren.</string>
+</resources>

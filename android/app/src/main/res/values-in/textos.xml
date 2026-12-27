@@ -1,0 +1,8 @@
+<resources>
+    <string name="canal">Narator</string>
+    <string name="antes">Kalimat sebelumnya</string>
+    <string name="pausar">Jeda</string>
+    <string name="seguir">Lanjutkan</string>
+    <string name="otra">Kalimat berikutnya</string>
+    <string name="sin_espacio">Ruang tidak cukup untuk menyimpan.</string>
+</resources>

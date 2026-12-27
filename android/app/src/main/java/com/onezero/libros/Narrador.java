@@ -62,13 +62,13 @@ public final class Narrador extends Service {
     }
     static boolean suena() { return vivo != null && vivo.suena; }
     static void voces(Context c) {
-        pidioVoces = true; motor(c); if (!lista) return; JSONArray l = new JSONArray();
+        pidioVoces = true; motor(c); if (!lista) return; JSONArray l = new JSONArray(); Locale mio = Idioma.local(c);
         try {
             Set<Voice> v = tts.getVoices();
             if (v != null) for (Voice x : v) {
                 if (x == null || x.getLocale() == null || (x.getFeatures() != null && x.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) continue;
-                Locale q = x.getLocale(); String pais = q.getDisplayCountry(new Locale("es")); boolean cerca = "CO".equals(q.getCountry()) || "US".equals(q.getCountry()) && "es".equals(q.getLanguage()) || "419".equals(q.getCountry()) || "MX".equals(q.getCountry());
-                l.put(new JSONObject().put("id", x.getName()).put("n", (pais.isEmpty() ? q.getDisplayLanguage(new Locale("es")) : pais) + " · " + x.getName().replaceFirst("^[a-z]{2,3}[-_][A-Za-z]{2,3}[-_]x[-_]", "").replaceFirst("[-_](local|network)$", "")).put("l", q.getLanguage()).put("red", x.isNetworkConnectionRequired()).put("co", cerca ? 1 : 0));
+                Locale q = x.getLocale(); String pais = q.getDisplayCountry(mio); boolean cerca = "CO".equals(q.getCountry()) || "US".equals(q.getCountry()) && "es".equals(q.getLanguage()) || "419".equals(q.getCountry()) || "MX".equals(q.getCountry());
+                l.put(new JSONObject().put("id", x.getName()).put("n", (pais.isEmpty() ? q.getDisplayLanguage(mio) : pais) + " · " + x.getName().replaceFirst("^[a-z]{2,3}[-_][A-Za-z]{2,3}[-_]x[-_]", "").replaceFirst("[-_](local|network)$", "")).put("l", q.getLanguage()).put("red", x.isNetworkConnectionRequired()).put("co", cerca ? 1 : 0));
             }
         } catch (JSONException | RuntimeException e) { /* algunos motores fallan al listar: queda la voz de fábrica */ }
         contar("voces", obj("l", l));
@@ -85,7 +85,7 @@ public final class Narrador extends Service {
     @Override public void onCreate() {
         super.onCreate(); vivo = this; audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         despierto = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "likelibros:narrador"); despierto.setReferenceCounted(false);
-        if (Build.VERSION.SDK_INT >= 26) { NotificationChannel n = new NotificationChannel(CANAL, getString(R.string.canal), NotificationManager.IMPORTANCE_LOW); n.setShowBadge(false); getSystemService(NotificationManager.class).createNotificationChannel(n); }
+        if (Build.VERSION.SDK_INT >= 26) { NotificationChannel n = new NotificationChannel(CANAL, Idioma.texto(this, R.string.canal), NotificationManager.IMPORTANCE_LOW); n.setShowBadge(false); getSystemService(NotificationManager.class).createNotificationChannel(n); }
         sesion = new MediaSession(this, getString(R.string.app)); sesion.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { seguir(); } @Override public void onPause() { pausar(true); } @Override public void onStop() { pausar(true); }
             @Override public void onSkipToNext() { contar("salta", obj("n", 1)); } @Override public void onSkipToPrevious() { contar("salta", obj("n", -1)); }
@@ -161,9 +161,9 @@ public final class Narrador extends Service {
         Notification.Builder n = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CANAL) : new Notification.Builder(this);
         return n.setSmallIcon(R.drawable.aviso).setContentTitle(titulo.isEmpty() ? getString(R.string.app) : titulo).setContentText(autor).setOngoing(suena).setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Notification.CATEGORY_TRANSPORT)
             .setContentIntent(PendingIntent.getActivity(this, 1, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE)).setDeleteIntent(boton("cerrar"))
-            .addAction(new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_previous), getString(R.string.antes), boton("antes")).build())
-            .addAction(suena ? new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_pause), getString(R.string.pausar), boton("pausar")).build() : new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_play), getString(R.string.seguir), boton("seguir")).build())
-            .addAction(new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_next), getString(R.string.otra), boton("otra")).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_previous), Idioma.texto(this, R.string.antes), boton("antes")).build())
+            .addAction(suena ? new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_pause), Idioma.texto(this, R.string.pausar), boton("pausar")).build() : new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_play), Idioma.texto(this, R.string.seguir), boton("seguir")).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource("android", android.R.drawable.ic_media_next), Idioma.texto(this, R.string.otra), boton("otra")).build())
             .setStyle(new Notification.MediaStyle().setMediaSession(sesion.getSessionToken()).setShowActionsInCompactView(0, 1, 2)).build();
     }
     private void estado() {

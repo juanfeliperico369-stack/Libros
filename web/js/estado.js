@@ -1,5 +1,5 @@
 // El estado de la app. Lo que se guarda se guarda en el equipo, en almacen.js.
-import { ES_TV, claveDia } from './base.js';
+import { ES_TV, LOCAL, claveDia } from './base.js';
 import { db } from './almacen.js';
 import { LUGARES, mapaDe } from './preparar.js';
 import { anotar } from './metricas.js';
@@ -12,16 +12,16 @@ export async function cargar() { const [l, n, d, a, w] = await Promise.all([db.t
 export const guardarAjustes = () => db.guardar('varios', { ...S.ajustes }, 'ajustes');
 /** El estante en el orden que quiera la persona. solo: '', leyendo, nuevos, listos o el nombre de una repisa con «r:». Pura. */
 export function ordenarEstante(l, orden, solo, avance = () => 0) {
-  const va = l.filter((x) => (solo === 'leyendo' ? x.pos && !x.fin : solo === 'nuevos' ? !x.pos && !x.fin : solo === 'listos' ? x.fin : solo?.startsWith('r:') ? x.rep === solo.slice(2) : true)); const abc = (a, b) => a.localeCompare(b, 'es', { sensitivity: 'base', numeric: true }); const ti = (x) => x.ti.replace(/^(el|la|los|las|un|una|the|a) /i, ''); const ape = (x) => (x.au || '\uffff').split(',')[0].trim().split(' ').at(-1); const rec = (a, b) => (b.t || b.entro) - (a.t || a.entro);
+  const va = l.filter((x) => (solo === 'leyendo' ? x.pos && !x.fin : solo === 'nuevos' ? !x.pos && !x.fin : solo === 'listos' ? x.fin : solo?.startsWith('r:') ? x.rep === solo.slice(2) : true)); const abc = (a, b) => a.localeCompare(b, LOCAL, { sensitivity: 'base', numeric: true }); const ti = (x) => x.ti.replace(/^(el|la|los|las|un|una|the|a) /i, ''); const ape = (x) => (x.au || '\uffff').split(',')[0].trim().split(' ').at(-1); const rec = (a, b) => (b.t || b.entro) - (a.t || a.entro);
   return va.sort({ serie: (a, b) => !a.serie - !b.serie || abc(a.serie || '', b.serie || '') || (a.num || 1e6) - (b.num || 1e6) || abc(ti(a), ti(b)), titulo: (a, b) => abc(ti(a), ti(b)), autor: (a, b) => abc(ape(a), ape(b)) || abc(ti(a), ti(b)), nota: (a, b) => (b.nota || 0) - (a.nota || 0) || rec(a, b), avance: (a, b) => avance(b) - avance(a) || rec(a, b) }[orden] || rec);
 }
 /** Los libros de una serie, en su orden. Pura si se le da la lista. */
-export const deSerie = (s, l = S.libros) => (s ? l.filter((x) => x.serie === s).sort((a, b) => (a.num || 1e6) - (b.num || 1e6) || a.ti.localeCompare(b.ti, 'es', { numeric: true })) : []);
-export const series = () => [...new Set(S.libros.map((l) => l.serie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+export const deSerie = (s, l = S.libros) => (s ? l.filter((x) => x.serie === s).sort((a, b) => (a.num || 1e6) - (b.num || 1e6) || a.ti.localeCompare(b.ti, LOCAL, { numeric: true })) : []);
+export const series = () => [...new Set(S.libros.map((l) => l.serie).filter(Boolean))].sort((a, b) => a.localeCompare(b, LOCAL));
 const DE_ARRIBA = /^(libro|parte|tomo|acto|jornada|volumen|book|part|act|volume)\b|^(primera|segunda|tercera|cuarta|quinta|sexta|última) parte\b/i; const SUELTO = /^(ep[íi]logo|ap[ée]ndice|notas?\b|conclusi[óo]n|glosario|pr[óo]logo|colof[óo]n|fin\b|epilogue|appendix|notes)/i;
 /** Qué tan adentro va cada capítulo: 0 es una parte o un capítulo suelto. Usa el índice del archivo y, si no lo dice, los títulos («Libro segundo», «Acto primero»). Pura. */
 export function gradosDe(caps) { if (caps.some((c) => c.g)) return caps.map((c) => c.g || 0); const arriba = caps.map((c) => DE_ARRIBA.test(c.t)); const n = arriba.filter(Boolean).length; if (n < 2 || n > caps.length * 0.55) return caps.map(() => 0); let va = 0; return caps.map((c, i) => { if (arriba[i]) { va = 1; return 0; } if (SUELTO.test(c.t)) return 0; return va; }); }
-export const repisas = () => [...new Set(S.libros.map((l) => l.rep).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+export const repisas = () => [...new Set(S.libros.map((l) => l.rep).filter(Boolean))].sort((a, b) => a.localeCompare(b, LOCAL));
 export const libroDe = (id) => S.libros.find((l) => l.id === id);
 export const notasDe = (id) => S.notas.filter((n) => n.l === id).sort((a, b) => a.c - b.c || a.b - b.b || a.o - b.o);
 /** Sube cuando la app aprende lugares nuevos: los libros viejos se vuelven a mirar al abrirlos. */
