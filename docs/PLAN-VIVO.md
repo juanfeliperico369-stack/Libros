@@ -82,6 +82,13 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
   - ✅ Citas y Tu lectura vacías traen el botón para leer; sin resultados, Faro lo dice
   - ✅ La ficha del libro, los números y Aspecto, ordenados en celular; volver desde Ajustes y Privacidad
   - ⏳ Verlo en aparatos reales
+- ✅ 1.13.0 · **Fase 10, para todas las personas** (el autor, 27-dic):
+  - ✅ «Que pase sola»: la hoja avanza al ritmo de quien lee, y espera si se abre algo
+  - ✅ Leer con una sola mano, derecha o izquierda; toques firmes; modo fácil
+  - ✅ Cada color de subrayado con su raya; la pestaña con su barra
+  - ✅ Lector de pantalla: dice capítulos y frases; en Android la app nota si está prendido
+  - ✅ Letra al 200 % en 320 px sin cortes
+  - ⏳ TalkBack en un celular y una persona con discapacidad: guion en `docs/PARA-TODAS-LAS-PERSONAS.md`
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
 - ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro
