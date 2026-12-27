@@ -33,3 +33,9 @@
 - **27-dic-2026 · 1.13.0.** Fase 10, para todas las personas, con Like Music 3.17.0. La hoja pasa sola, se lee con una mano, los colores llevan raya y hay modo fácil. Corregido: los avisos aparecían junto con su región y un lector de pantalla podía callarlos; ahora hay una región fija. 49 pruebas, axe-core y Chromium.
 - **27-dic-2026 · 1.14.0.** Fase 11, livianas, con Like Music 3.18.0. Copias en ZIP, voces que retoman la descarga y APK recortado. 50 pruebas y Chromium.
   - Android no dice qué app suena, solo si suena algo. Por eso el narrador pide «bajar» y no «callar» únicamente si la persona puso la música desde el libro o llegó desde Like Music; con otra app sigue haciendo lo de antes.
+- **27-dic-2026 · 1.15.0.** Fase 12, el mundo en su idioma: 67 clásicos más (62 en otras siete lenguas), por país; dieciocho parejas de original y traducción humana, párrafo con párrafo; y «Significado» con región y origen. 52 pruebas y Chromium.
+  - «Os Lusíadas» y su traducción tienen las mismas 1.102 octavas: se casan por número. Los demás, con anclas y programación dinámica (`tools/parejas.mjs`).
+  - Corregido: la capital adornada de «La Divina Comedia» y «El anacronópete» quedaba sola en un párrafo.
+  - Diseñadas las fases 13 a 19, con el taller y sus dos puertas (`docs/TALLER-DE-INVESTIGACION.md` y `docs/TALLER-DEL-ESCRITOR.md`).
+  - El teatro se casa por quien habla, y «La Divina Comedia» por frases, porque su traducción es en prosa.
+  - Limpieza de los libros en su lengua: notas al pie de verdad, y fuera pies de grabado, notas al margen y nombres de imágenes.

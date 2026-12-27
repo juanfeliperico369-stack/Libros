@@ -2,7 +2,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const raiz = new URL('../', import.meta.url); const lee = (r) => readFileSync(new URL(r, raiz), 'utf8'); const { version, nombre } = JSON.parse(lee('package.json')); const bautizar = (t) => t.replaceAll('__NOMBRE__', nombre); // el nombre de la app vive en package.json
 // El orden importa: cada archivo solo usa al cargar lo que ya está arriba.
-const ORDEN = ['base', 'catalogo', 'zip', 'marcado', 'pdf', 'almacen', 'abrir', 'preparar', 'metricas', 'laminas', 'cuadros', 'iconos', 'hermana', 'estado', 'paso', 'acceso', 'salida', 'ambiente', 'musica', 'marca', 'compania', 'obertura', 'citas', 'fonemas', 'garganta', 'voz', 'lector', 'sola', 'mando', 'rato', 'privacidad', 'biblioteca', 'vistas', 'facil', 'app'];
+const ORDEN = ['base', 'catalogo', 'paises', 'parejas', 'zip', 'marcado', 'pdf', 'almacen', 'abrir', 'preparar', 'metricas', 'laminas', 'cuadros', 'iconos', 'diccionario', 'hermana', 'estado', 'paso', 'acceso', 'salida', 'ambiente', 'musica', 'marca', 'compania', 'obertura', 'citas', 'fonemas', 'garganta', 'voz', 'lector', 'sola', 'mando', 'rato', 'privacidad', 'biblioteca', 'vistas', 'facil', 'app'];
 // Los comentarios de línea entera se quedan en el repositorio: a la app no le sirven.
 const SOLO_NOTA = /^[ \t]*(?:\/\/.*|\/\*\*(?:(?!\*\/).)*\*\/[ \t]*)\n/gm;
 const vistos = new Map(); let js = '';
