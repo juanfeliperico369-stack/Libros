@@ -194,7 +194,7 @@ const bajar = (t, propio) => { if (/\p{Ll}/u.test(t)) return t.replace(/^[^\p{Ll
 /** Quita un trozo de un bloque y corre sus marcas y sus llamadas. */
 function recortar(b, a, z) { const d = z - a; const en = (o) => (o <= a ? o : o >= z ? o - d : a); b.x = b.x.slice(0, a) + b.x.slice(z); b.m = b.m?.map(([p, q, k]) => [en(p), en(q), k]).filter(([p, q]) => q > p); b.r = b.r?.map(([o, ...y]) => [en(o), ...y]); }
 /** «[1]» en el texto y su párrafo «[1] …»: el párrafo pasa a nota al pie. Si la llamada no tiene nota, se quita. */
-const LIMPIA = /^(Enlarge\s|\[Copyright|\[?Illustration:?\]?$|New original cover art|A Table of Contents has been added|\d{1,3}$|[\w-]+\.jpe?g\b|Full Size$)/;
+const LIMPIA = /^(Enlarge\s|\[Copyright|\[?Illustration:?\]?$|New original cover art|A Table of Contents has been added|\d{1,3}$|\d{4}m$|[\w-]+\.jpe?g\b|Full Size$)/;
 function notasAlPie(id, r, x) {
   const ya = r.some((c) => c.b.some((b) => b.r)); const espera = []; x.notas ||= {}; let k = 0;
   for (const c of r) c.b = c.b.filter((b) => { if (!b.x) return true; if (LIMPIA.test(b.x)) return false; const m = b.k === 'p' && b.x.match(/^\[(\d+)\]\s*(?=\S)/); if (m) { const i = espera.findIndex((y) => y[0] === m[1]); if (i >= 0) { const [, b0, o] = espera.splice(i, 1)[0]; const q = `pie${++k}`; x.notas[q] = b.x.slice(m[0].length); b0.r = [...(b0.r || []), [o, q, m[1]]].sort((p, z) => p[0] - z[0]); } return false; } for (let h = /\s?\[(\d+)\]/.exec(b.x); h; h = /\s?\[(\d+)\]/.exec(b.x)) { recortar(b, h.index, h.index + h[0].length); if (!ya) espera.push([h[1], b, h.index]); } return true; });

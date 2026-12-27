@@ -39,3 +39,8 @@
   - Diseñadas las fases 13 a 19, con el taller y sus dos puertas (`docs/TALLER-DE-INVESTIGACION.md` y `docs/TALLER-DEL-ESCRITOR.md`).
   - El teatro se casa por quien habla, y «La Divina Comedia» por frases, porque su traducción es en prosa.
   - Limpieza de los libros en su lengua: notas al pie de verdad, y fuera pies de grabado, notas al margen y nombres de imágenes.
+- **27-dic-2026 · 1.16.0.** Fase 13: traductor en el equipo, jerga explicada y «Tus palabras». Dos traducciones a la vista: la de una persona, si existe, y la de la máquina. 57 pruebas y Chromium con los modelos de verdad.
+  - Lo que cambió la calidad no fue el modelo sino el paso de antes: escribir en llano los dichos y la ortografía antigua. «Mi ha dato buca» salía sin sentido; ahora sale «No vino a la cita».
+  - La traducción que cae más arriba de donde se lee espera a que se pase la hoja: si no, el texto se corre bajo los ojos.
+  - «La isla del tesoro» en inglés traía 74 números de foto sueltos («0046m»). Fuera, y emparejada otra vez.
+  - Un botón con `data-a` propio no puede llevar otro dato llamado `a`: lo pisa.
