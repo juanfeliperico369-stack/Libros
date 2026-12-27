@@ -45,7 +45,7 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.7.0 · **Voces menos robóticas** (el autor, 27-dic): Faro y Marea se rehicieron con otro modelo abierto; el narrador marca la palabra justa. Quien ya las tenía las recibe solo, por wifi. Fases nuevas de sonido, funciones y diseño en `FASES.md`
 - ✅ 1.6.1 · **Los narradores tienen cara** (el autor, 27-dic: «no utilices para todo mi personaje»): Faro y Marea, de la compañía que comparten las dos apps. `compania.js` y `obertura.js` son iguales en Like Music
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
-- ⏳ Más colores para subrayar, series, índices de varios niveles
+- ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
 ## 1.5 · La biblioteca
 - ✅ 1.5.0 · **Cien clásicos libres de derechos** (el autor, 26-dic), completos y pulidos, en quince listas: los que todo el mundo nombra, joyas que casi nadie conoce, para una sentada, Colombia, miedo, para reír…
@@ -71,6 +71,11 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
   - ✅ Cinco colores para subrayar, recuerda el último y se pueden ver las citas por color
   - ✅ Escoger varios libros: repisa, serie, terminados o quitar
   - ✅ Un botón que falla de inmediato ahora lo dice
+- ✅ 1.11.0 · **Fase 8, todo con todo y menos** (el autor, 27-dic):
+  - ✅ «Música para leer» en Aspecto: Like Music pone algo sin letra, a tono con el libro; desde la hoja se pausa o se cambia
+  - ✅ La música baja cuando el narrador habla y el tema del libro calla si ya suena algo
+  - ✅ «Libros que se sienten así», desde una canción
+  - ✅ Los mismos gestos: dedo quieto para escoger, U para deshacer, Buscar otra vez para ir a la caja
 - ✅ 1.4.0 · **Una sola marca:** el mismo dibujo del Alma de la fiesta, saliendo de un libro
 - ✅ 1.4.0 · **Invitar:** código para la cámara, enlace y tarjeta al compartir
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro

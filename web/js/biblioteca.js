@@ -3,6 +3,7 @@ import { $, $$, ES_ANDROID, WEB, duracion, esc, huella, llano } from './base.js'
 import { CATALOGO } from './catalogo.js';
 import { S, avanceDe, libroDe, ponerLibro } from './estado.js';
 import { ICO } from './iconos.js';
+import { librosDeS } from './hermana.js';
 import { caratula, lamina, tintasDe } from './laminas.js';
 import { ritmoDe } from './metricas.js';
 
@@ -63,6 +64,9 @@ const filaSala = (t, d, l, k = '') => (l.length ? `<section class="sala"><header
 /** El libro del día. Con «Otro» sale uno distinto. */
 let vuelta = 0; export const otroDelDia = () => { vuelta++; }; const delDia = () => { const l = paraTi(S.libros, hoyB(), 24); return l[vuelta % l.length] || CATALOGO[0]; };
 export const vHoy = () => { const x = delDia(); return `<section class="hoy" id="hoy"><div class="hoy-l" aria-hidden="true">${lamina(x.lu, `${ID_CLASICO}${x.id}|0`, { w: 160, h: 74, tintas: tintasDe(ID_CLASICO + x.id, x.lu), noche: !!x.o })}</div><div class="hoy-t"><p class="nota">Para hoy</p><h2>${esc(x.ti)}</h2><p class="autor">${esc(x.au)}, ${x.a}</p><p class="donde">${esc(x.d)}.</p><p class="nota">${cuanto(x)} de lectura</p><p class="acciones"><button type="button" class="fuerte-b" data-a="clasico" data-id="${x.id}">${ICO.libro}<span>Empezar a leer</span></button><button type="button" data-a="otro-dia"><span>Otro</span></button></p></div></section>`; };
+const NOMBRE_S = { alegria: 'alegría', euforia: 'euforia', ternura: 'ternura', deseo: 'deseo', nostalgia: 'nostalgia', tristeza: 'tristeza', rabia: 'rabia', miedo: 'miedo', esperanza: 'esperanza', orgullo: 'orgullo', calma: 'calma', libertad: 'libertad' };
+/** Desde Like Music: los libros que se sienten como la canción. El que tocaron va de primero. */
+export function vAsi(s, id) { const l = librosDeS(s).map(([k]) => clasico(k)).filter(Boolean).sort((a, b) => (b.id === id) - (a.id === id)); return l.length ? `<h1>Libros que se sienten así</h1><p>Tienen ${NOMBRE_S[s]}, como la canción que venías oyendo. Toca uno y se abre.</p><div class="fichas">${l.map(ficha).join('')}</div><p><a href="#/biblioteca">Ver toda la biblioteca</a></p>` : ''; }
 export const vSalas = (n) => SALAS.slice(0, n).map((s) => filaSala(s.t, s.d, deSala(s.k), s.k)).join('');
 export const vParaTi = () => (S.libros.length ? filaSala('Para ti', 'Según lo que has abierto', paraTi(S.libros, hoyB())) : '');
 const vCreditos = `<section class="creditos"><h2>De dónde salen</h2><p>Los autores murieron hace más de ochenta años, y las traducciones también son antiguas: estos textos ya son de todos. Vienen de colecciones libres hechas por voluntarios. Los de <a href="https://es.wikisource.org" target="_blank" rel="noopener">Wikisource</a> se comparten con licencia CC BY-SA 4.0. Aquí se les quitó el papeleo de la imprenta y se ordenaron los capítulos; la ortografía es la de cada época.</p></section>`;

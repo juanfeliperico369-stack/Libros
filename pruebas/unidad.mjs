@@ -99,3 +99,7 @@ test('el índice conserva los niveles del EPUB, y sin ellos los saca de los tít
   const g = (...t) => gradosDe(t.map((x) => ({ t: x }))); igual(g('Prólogo', 'Libro primero', 'II', 'III', 'Libro segundo', 'II', 'Epílogo'), [0, 0, 1, 1, 0, 1, 0]); igual(g('Uno', 'Dos', 'Tres'), [0, 0, 0]); igual(g('Libro I: a', 'Libro I: b', 'Libro II: a'), [0, 0, 0]);
   igual(deSerie('M', [{ ti: 'C', serie: 'M', num: 3 }, { ti: 'Z', serie: 'N', num: 1 }, { ti: 'A', serie: 'M', num: 1 }, { ti: 'Sin', serie: 'M' }]).map((x) => x.ti), ['A', 'C', 'Sin']);
 });
+test('la app hermana: cada sentimiento lleva a tres libros que existen, y todo libro tiene un sentimiento', async () => {
+  const { LIBROS_S, librosDeS, sentirDeLibro } = await import('../web/js/hermana.js'); const todos = Object.keys(LIBROS_S).flatMap((s) => librosDeS(s)); assert.equal(todos.length, 36); assert.equal(new Set(todos.map(([k]) => k)).size, 36, 'ninguno se repite'); for (const [k] of todos) assert.ok(CATALOGO.some((x) => x.id === k), `falta ${k} en el catálogo`);
+  assert.equal(sentirDeLibro('maria'), 'nostalgia'); assert.equal(sentirDeLibro('', 'tierno'), 'ternura'); assert.equal(sentirDeLibro('no-esta'), 'calma'); const h = B.vAsi('nostalgia', 'castilla'); assert.ok(h.indexOf('data-id="castilla"') < h.indexOf('data-id="maria"'), 'el que tocaron va primero'); assert.equal(B.vAsi('nada', 'x'), '');
+});

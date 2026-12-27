@@ -29,12 +29,12 @@ function recetaDePedazo(p) {
 }
 /** ¿Lee una voz de la casa? Entonces habla la página, también en Android; el servicio solo la acompaña para que siga con la pantalla apagada. */
 const conPropia = () => { const p = V.cola[V.i] || V.cola[0]; return !!p && !!vozDe(p.l)?.propia; };
-const porPagina = () => !ES_ANDROID || conPropia(); const acompana = (si) => { if (ES_ANDROID) orden(si ? { o: 'acompanar', titulo: V.titulo || '', autor: V.autor || '' } : { o: 'callar', deja: 1 }); };
+const porPagina = () => !ES_ANDROID || conPropia(); const acompana = (si) => { if (ES_ANDROID) orden(si ? { o: 'acompanar', con: !!V.con, titulo: V.titulo || '', autor: V.autor || '' } : { o: 'callar', deja: 1 }); };
 const arranca = () => { if (porPagina()) { if (conPropia()) acompana(true); decirWeb(++V.turno); } else mandar(true); };
 const calla = () => { callarG(); window.speechSynthesis?.cancel(); };
 /** Empieza a decir una cola de pedazos { t: texto, l: idioma, tono, ritmo, pausa, ...lugar }. `al(que, dato)` avisa cada paso; `pide()` trae lo que sigue. */
 export function hablar(cola, al, pide) { callarVoz(true); V.cola = cola; V.i = 0; V.al = al; V.pide = pide; V.suena = true; al('estado'); arranca(); }
-function mandar(nueva) { const l = V.cola.slice(nueva ? V.i : V.mandado); V.mandado = V.cola.length; const base = nueva ? V.i : V.cola.length - l.length; if (nueva || l.length) orden({ o: 'hablar', nueva, titulo: V.titulo || '', autor: V.autor || '', p: l.map((p, j) => ({ i: base + j, t: p.t, l: p.l, v: vozPara(p)?.id || '', pausa: S.ajustes.actuar ? p.pausa : 160, ...ajuste(p) })) }); }
+function mandar(nueva) { const l = V.cola.slice(nueva ? V.i : V.mandado); V.mandado = V.cola.length; const base = nueva ? V.i : V.cola.length - l.length; if (nueva || l.length) orden({ o: 'hablar', nueva, con: !!V.con, titulo: V.titulo || '', autor: V.autor || '', p: l.map((p, j) => ({ i: base + j, t: p.t, l: p.l, v: vozPara(p)?.id || '', pausa: S.ajustes.actuar ? p.pausa : 160, ...ajuste(p) })) }); }
 async function decirWeb(turno) {
   const s = window.speechSynthesis; while (V.suena && turno === V.turno) { if (V.i >= V.cola.length - 6 && V.pide) { const mas = await V.pide(); if (mas?.length) V.cola.push(...mas); else V.pide = null; } const p = V.cola[V.i]; if (!p) { V.suena = false; if (ES_ANDROID) orden({ o: 'callar' }); V.al('fin'); return; } V.al('pedazo', p); const a = ajuste(p); const pr = recetaDePedazo(p);
     if (pr) {
