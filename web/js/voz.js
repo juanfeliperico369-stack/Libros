@@ -6,11 +6,14 @@ export const V = { suena: false, cola: [], i: 0, al: null, voces: [], pide: null
 const orden = (o) => window.LBAndroid.orden(JSON.stringify(o));
 /** Las voces de la casa. Se bajan una vez y hablan sin internet; leen en español. */
 export const PROPIAS = [{ id: 'propia:faro', n: 'Faro', d: 'Hombre, voz grave y pareja. Para oír una hora seguida.', l: 'es', propia: 'faro' }, { id: 'propia:marea', n: 'Marea', d: 'Mujer, voz serena y con aire entre frases.', l: 'es', propia: 'marea' }, { id: 'propia:mia', n: 'A tu medida', d: 'La armas tú con cinco perillas.', l: 'es', propia: 'mia' }];
+const guardadasV = () => (S.ajustes.mias || []).map((x) => ({ id: `propia:mia:${x.id}`, n: x.n, d: 'Voz tuya.', l: 'es', propia: `mia:${x.id}` }));
+/** Las cinco perillas de una voz armada por la persona. */
+export const medidaDe = (cual) => (cual === 'mia' ? S.ajustes.medida : (S.ajustes.mias || []).find((x) => `mia:${x.id}` === cual)?.medida);
 const hayPropias = () => GA.estado === 'lista' && !V.sinPropia;
 /** Cómo suena una voz propia en un pedazo: un personaje cambia un poco el tamaño de la garganta y las identidades, y sigue siendo la misma persona actuando. Pura. */
-export const recetaPara = (cual, tono = 1, medida = {}) => haciendoDe(cual === 'mia' ? recetaDe(medida) : RECETAS[cual] || RECETAS.faro, tono);
+export const recetaPara = (cual, tono = 1, medida = {}) => haciendoDe(cual.startsWith('mia') ? recetaDe(medida) : RECETAS[cual] || RECETAS.faro, tono);
 /** Las voces instaladas: [{ id, n: nombre, l: idioma, red }]. Primero las de la casa. */
-export function vocesDe(idioma) { const l = V.voces.filter((v) => v.l.slice(0, 2).toLowerCase() === idioma); return [...(idioma === 'es' && hayPropias() ? PROPIAS : []), ...ordenarV(l)]; }
+export function vocesDe(idioma) { const l = V.voces.filter((v) => v.l.slice(0, 2).toLowerCase() === idioma); return [...(idioma === 'es' && hayPropias() ? [...PROPIAS, ...guardadasV()] : []), ...ordenarV(l)]; }
 const ordenarV = (l) => l.sort((a, b) => (b.co || 0) - (a.co || 0) || Number(a.red) - Number(b.red) || a.n.localeCompare(b.n));
 export function cargarVoces() { if (ES_ANDROID) return orden({ o: 'voces' }); const s = window.speechSynthesis; if (!s) return undefined; const lee = () => { V.voces = s.getVoices().map((v) => ({ id: v.voiceURI, n: v.name.replace(/^(Microsoft|Google) /, ''), l: v.lang.replace('_', '-'), red: !v.localService, co: /es[-_](CO|MX|US|419)/i.test(v.lang) ? 1 : 0 })); V.al?.('voces'); }; lee(); s.addEventListener?.('voiceschanged', lee); return undefined; }
 export const hayVoz = () => ES_ANDROID || typeof window.speechSynthesis === 'object' || GA.estado !== 'no';
@@ -18,6 +21,11 @@ const ajuste = (p) => ({ ritmo: Math.max(0.4, Math.min(3, S.ajustes.ritmo * (S.a
 const vozDe = (l) => { const id = S.ajustes.voz[l]; const v = vocesDe(l); return v.find((x) => x.id === id) || v[0]; };
 /** La voz de un pedazo: la del personaje, si la persona le escogió una y está instalada, o la del narrador. */
 const vozPara = (p) => (S.ajustes.actuar && p.v && V.voces.find((x) => x.id === p.v)) || vozDe(p.l);
+/** Con qué voz de la casa se dice un pedazo, o null si le toca a una del equipo. Orden: la que la persona le puso al personaje, la del reparto y la del narrador. */
+function recetaDePedazo(p) {
+  const narra = vozDe(p.l)?.propia || (ES_ANDROID ? 'faro' : ''); const con = (cual, t) => recetaPara(cual, t, medidaDe(cual)); const t = ajuste(p).tono; if (!S.ajustes.actuar || !p.q) return narra ? con(narra, t) : null; const suya = p.v && vocesDe(p.l).find((x) => x.id === p.v); const solo = Math.max(0.5, Math.min(1.8, S.ajustes.tono * (p.tonoR || 1)));
+  if (suya?.propia) return con(suya.propia, solo); if (suya && !ES_ANDROID) return null; if (narra && !suya && S.ajustes.reparto && p.papel) return haciendoDe(recetaDe(p.papel), solo); return narra ? con(narra, t) : null;
+}
 /** ¿Lee una voz de la casa? Entonces habla la página, también en Android; el servicio solo la acompaña para que siga con la pantalla apagada. */
 const conPropia = () => { const p = V.cola[V.i] || V.cola[0]; return !!p && !!vozDe(p.l)?.propia; };
 const porPagina = () => !ES_ANDROID || conPropia(); const acompana = (si) => { if (ES_ANDROID) orden(si ? { o: 'acompanar', titulo: V.titulo || '', autor: V.autor || '' } : { o: 'callar', deja: 1 }); };
@@ -27,9 +35,9 @@ const calla = () => { callarG(); window.speechSynthesis?.cancel(); };
 export function hablar(cola, al, pide) { callarVoz(true); V.cola = cola; V.i = 0; V.al = al; V.pide = pide; V.suena = true; al('estado'); arranca(); }
 function mandar(nueva) { const l = V.cola.slice(nueva ? V.i : V.mandado); V.mandado = V.cola.length; const base = nueva ? V.i : V.cola.length - l.length; if (nueva || l.length) orden({ o: 'hablar', nueva, titulo: V.titulo || '', autor: V.autor || '', p: l.map((p, j) => ({ i: base + j, t: p.t, l: p.l, v: vozPara(p)?.id || '', pausa: S.ajustes.actuar ? p.pausa : 160, ...ajuste(p) })) }); }
 async function decirWeb(turno) {
-  const s = window.speechSynthesis; while (V.suena && turno === V.turno) { if (V.i >= V.cola.length - 6 && V.pide) { const mas = await V.pide(); if (mas?.length) V.cola.push(...mas); else V.pide = null; } const p = V.cola[V.i]; if (!p) { V.suena = false; if (ES_ANDROID) orden({ o: 'callar' }); V.al('fin'); return; } V.al('pedazo', p); const a = ajuste(p); const pr = (S.ajustes.actuar && p.v && !ES_ANDROID && V.voces.find((x) => x.id === p.v) ? null : vozDe(p.l)?.propia) || (ES_ANDROID ? 'faro' : '');
+  const s = window.speechSynthesis; while (V.suena && turno === V.turno) { if (V.i >= V.cola.length - 6 && V.pide) { const mas = await V.pide(); if (mas?.length) V.cola.push(...mas); else V.pide = null; } const p = V.cola[V.i]; if (!p) { V.suena = false; if (ES_ANDROID) orden({ o: 'callar' }); V.al('fin'); return; } V.al('pedazo', p); const a = ajuste(p); const pr = recetaDePedazo(p);
     if (pr) {
-      const r = (q) => recetaPara(pr, ajuste(q).tono, S.ajustes.medida); const sig = V.cola[V.i + 1]; let siguio = true; try { siguio = await decirG(p.t, r(p), { vel: a.ritmo, alEmpezar: () => { if (sig && turno === V.turno) adelantarG(sig.t, r(sig), ajuste(sig).ritmo); }, alPalabra: (x, z) => { if (turno === V.turno) V.al('palabra', { p, a: x, z }); } }); } catch (e) { console.warn(e); siguio = null; } if (turno !== V.turno) return;
+      const r = recetaDePedazo; const sig = V.cola[V.i + 1]; let siguio = true; try { siguio = await decirG(p.t, pr, { vel: a.ritmo, alEmpezar: () => { const rs = sig && turno === V.turno && r(sig); if (rs) adelantarG(sig.t, rs, ajuste(sig).ritmo); }, alPalabra: (x, z) => { if (turno === V.turno) V.al('palabra', { p, a: x, z }); } }); } catch (e) { console.warn(e); siguio = null; } if (turno !== V.turno) return;
       if (siguio === null || !alcanzaG()) { V.sinPropia = siguio === null ? 'falla' : 'lenta'; if (siguio) V.i++; V.al('sinpropia'); if (ES_ANDROID) { mandar(true); return; } continue; }
       if (siguio) { await espera((S.ajustes.actuar ? p.pausa : 160) / S.ajustes.ritmo); if (turno !== V.turno) return; V.i++; if (revisarSueno(p)) return; } continue;
     } if (!s) { V.suena = false; V.al('fallo'); return; }
