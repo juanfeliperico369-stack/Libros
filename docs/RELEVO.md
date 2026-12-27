@@ -1,4 +1,4 @@
-# Relevo de Like Book (27-dic-2026, versión 1.17.0)
+# Relevo de Like Book (27-dic-2026, versión 1.18.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -44,7 +44,8 @@
 | Livianas: copia en ZIP, descarga de voces que retoma, R8 | ✅ 1.14.0; 50 pruebas y Chromium. ⏳ aparatos reales. Las once fases están hechas |
 | El mundo en su idioma: 167 clásicos en ocho lenguas, por país (`paises.js`), dos lenguas a la vez (`parejas.js`, `tools/parejas.mjs`) y significados con región y origen (`diccionario.js`) | ✅ 1.15.0; 52 pruebas y Chromium. ⏳ que personas que hablen cada lengua revisen las parejas. |
 | Traductor en el equipo (`traductor.js`, `jerga.js`, `maquina.js`, `enlenguas.js`) y «Tus palabras» (`palabras.js`) | ✅ 1.16.0; 57 pruebas y Chromium con los modelos de verdad. ⏳ celular real y personas que hablen cada lengua. |
-| Nueve idiomas (`tools/idiomas.mjs`, `web/idiomas/`, `Idioma.java`) | ✅ 1.17.0; 61 pruebas, Chromium en inglés, francés, alemán, italiano e indonesio. ⏳ personas que hablen cada lengua y Android real. Sigue la fase 15 |
+| Nueve idiomas (`tools/idiomas.mjs`, `web/idiomas/`, `Idioma.java`) | ✅ 1.17.0; 61 pruebas, Chromium en inglés, francés, alemán, italiano e indonesio. ⏳ personas que hablen cada lengua y Android real |
+| El taller de investigar (`taller.js`, `mesa.js`, `obra.js`, `referencias.js`, `exportar.js`, `fuentes.js`) | ✅ 1.18.0; 67 pruebas, Chromium en español y alemán, claro y oscuro, con gestos de dos dedos; Word abierto con LibreOffice. ⏳ aparatos reales y las búsquedas desde la app publicada. Sigue la fase 16 (escribir, personajes y canciones) |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -66,6 +67,7 @@
 - **«Leer un rato»** no muestra reloj ni cuenta rachas (ley 3). Avisa al pasar la hoja o al acabar una frase, nunca a mitad de renglón.
 - **Id de Android `com.onezero.libros`,** sin el nombre comercial a propósito: el nombre puede cambiar sin perder las instalaciones. Después de publicar en Play ya no se cambia.
 - **Firma:** la misma llave de Like Music. Se puede usar otra antes de publicar.
+- **El taller (1.18.0)** señala y no escribe: no redacta hechos ni inventa fuentes. Los trabajos quedan en el equipo; afuera solo viajan las palabras que se buscan. Si se tapa un nombre, se tapa en todo lo que sale, también al revés («Díaz, Rosa»).
 - **La interfaz en nueve idiomas (1.17.0).** El código se escribe en español y al construir se cambian los textos por los de cada lengua. Quien tenga el equipo en otra lengua la ve en inglés. Los libros pueden estar en ocho idiomas y se reconocen solos.
   - Se tutea en todas las lenguas, menos en portugués («você»).
   - Lo poco conocido de los libros, los países y los dichos va en `web/idiomas/nombres.json`; los juegos de «¿Dónde se dice así?» siguen siendo de español, con la explicación en la lengua de la persona.

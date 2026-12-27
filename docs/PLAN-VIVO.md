@@ -47,6 +47,19 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.18 · El taller, puerta de investigar (fase 15)
+Pedido del autor (27-dic): «una forma para que investigadores coloquen sus trabajos… este puede ser un editor investigativo», y una sección con lo poco conocido.
+- ✅ 1.18.0 · **La mesa:** fichas de idea, cita, duda y hecho que se mueven con el dedo y se unen con un hilo (apoya o contradice). Existe también como lista, para teclado, TV y lector de pantalla
+- ✅ 1.18.0 · **Lo siguiente:** un solo paso a la vez, calculado con lo que hay en la mesa y en el texto
+- ✅ 1.18.0 · **Citas pegadas a su fuente:** «Al taller» desde el lector, el libro entra solo a la bibliografía, y si la cita cambia en el texto la app lo muestra
+- ✅ 1.18.0 · **Un hecho con versiones:** cada una con su fuente y su estado: comprobado, en discusión o lo que se cree
+- ✅ 1.18.0 · **Lo poco conocido:** OpenAlex, DOAJ y el Archivo de Internet, sin cuenta; lo que nadie ha citado primero, y aviso si la revista retiró el trabajo
+- ✅ 1.18.0 · **El texto:** seis armazones, párrafos con sus versiones, lo que conviene mirar y una frase por parte que no puede cambiar cifras sin aviso
+- ✅ 1.18.0 · **Traer y sacar:** entra Word, PDF o texto con su bibliografía; sale en Word, EPUB, página web, Markdown y BibTeX, con APA, ICONTEC, Chicago o Vancouver y los nombres tapados también en la bibliografía
+- ⏳ Capas que se prenden y se apagan: por ahora ese lugar lo hace la barra de colores de cada párrafo
+- ⏳ Fichas con imagen y sonido: entran con los personajes, en la fase 16
+- ⏳ Que lo use alguien que esté haciendo una tesis de verdad
+
 ## 1.17 · Like Book en nueve idiomas (fase 14)
 Pedido del autor (27-dic): «agregar más idiomas y traducciones… todo en diferentes idiomas correspondientes y traducido para todos».
 - ✅ 1.17.0 · **Los menús en nueve idiomas:** español, inglés, portugués, francés, italiano, alemán, neerlandés, catalán e indonesio. Se pone solo en el del equipo; se cambia en Ajustes → La app → Idioma
@@ -75,6 +88,7 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ⏳ Que lean las parejas personas que hablen cada lengua
 - ✅ Fase 13: traductor en el equipo, glosario de jerga y «Tus palabras» (1.16.0)
 - ✅ Fase 14: los menús en nueve idiomas (1.17.0)
+- ✅ Fase 15: el taller, puerta de investigar (1.18.0)
 - ⏳ Fases 15 a 17: el taller con sus dos puertas, investigar y escribir (el autor, 27-dic), y publicar sin servidores. Diseño en `docs/TALLER-DE-INVESTIGACION.md` y `docs/TALLER-DEL-ESCRITOR.md`
 - ⏳ Las notas del autor sobre las demás apps (27-dic), cruzadas con lo que hay: `docs/ECOSISTEMA.md`
 
