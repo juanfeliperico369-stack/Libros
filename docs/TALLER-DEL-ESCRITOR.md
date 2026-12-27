@@ -1,5 +1,5 @@
 # El taller del escritor · diseño
-Pedido del autor (27-dic-2026): herramientas para quienes escriben, hermanas de las de investigación; un modo guiado para quien empieza; guías por formato (guion, novela, cómic, manga, poesía…) con guiones libres para aprender; corrección que entienda jergas y culturas; un modo que siga lo que se escribe, arme mapas, mida relaciones y señale huecos; todo editable por la persona; subrayado; seguir referencias y explicar de dónde vienen; puente con Industry Art; y publicar. Es la fase 16 de `docs/FASES.md`. Estado: ⏳ diseñado, sin empezar.
+Pedido del autor (27-dic-2026): herramientas para quienes escriben, hermanas de las de investigación; un modo guiado para quien empieza; guías por formato (guion, novela, cómic, manga, poesía…) con guiones libres para aprender; corrección que entienda jergas y culturas; un modo que siga lo que se escribe, arme mapas, mida relaciones y señale huecos; todo editable por la persona; subrayado; seguir referencias y explicar de dónde vienen; puente con Industry Art, que es la base del taller; y publicar. Es la fase 16 de `docs/FASES.md`. Estado: ⏳ diseñado, sin empezar.
 
 ## Una regla antes que todas
 **La app no escribe por la persona.** Pregunta, señala, explica y ordena. Quienes escriben cuidan su voz y sienten suya la obra cuando mandan en el proceso ([18 escritores, 2024](https://arxiv.org/html/2411.03137v1); [19 profesionales, 2024](https://arxiv.org/html/2411.13032v1)). Todo lo deducido se puede corregir, y lo corregido manda.
@@ -78,11 +78,49 @@ El autor, 27-dic: escribir la letra aquí y cantarla en Like Music.
 5. Se graba con la grabadora, y la toma, la letra y la pista quedan juntas. Cantar es opcional: también se puede solo oír o leer.
 6. De vuelta: si al cantar se cambia un verso, el cambio vuelve al taller.
 
-## El puente con Industry Art
-Se leyó el repositorio (V36). El juego ya hace la mitad del camino: «Desarrolla tu idea» baja un documento de Word con planteamiento, nudo, desenlace, escaleta, personajes, datos técnicos y las notas del autor (`src/modulos/14_documento.js`).
-- **De allá para acá:** ese Word se abre con «Traer lo que ya escribí» y cada parte cae en su lugar: la escaleta en la mesa, los personajes en el mapa. No hay que tocar el juego.
-- **De aquí para allá:** el juego importa paquetes (`paquete_industry_art.json`). Una historia del taller saldría como paquete para producirla en el estudio. ⏳ Falta el visto bueno del autor para cambiar algo en ese repositorio.
-- **Se inspiran entre sí:** los arcos con su curva de fortuna y las familias de géneros son del autor y sirven de guía en el modo guiado.
+## Industry Art, la base del taller
+El autor, 27-dic: «Ten mucho en cuenta Industry Art, el juego ya contiene muchas cosas para un taller de escritura… podrían conectarse con Like Book de una forma mejor pulida, más intuitiva y en general mejor hecha». Se leyó la V36: la fábrica de ideas (`02_taxonomia.js`, `06_ideas.js`, `16_creacion.js`), el documento (`14_documento.js`), las franquicias y los paquetes (`12_metas.js`). Todo es del autor, así que se puede traer.
+
+**La diferencia de fondo:** en el juego se decide una obra para producirla y ver cómo le va; en el taller se decide para escribirla. Las listas sirven igual. Cambia la manera de llegar a ellas y lo que pasa después de escoger.
+
+| Lo que ya tiene el juego | Cómo llega al taller |
+|---|---|
+| **7 arcos** con su curva de fortuna: De la pobreza a la riqueza, De la riqueza a la ruina, Hombre en el pozo, Doble pozo, Ícaro, Edipo y Cenicienta. Más 10 subarcos | La curva se dibuja con el dedo y la app dice a cuál se parece. Cada escena es un punto que se sube o se baja; después se compara lo planeado con lo escrito |
+| **53 problemáticas** en 7 familias, cada una con su frase («pelea contra sus propios demonios») | Una pregunta: «¿Qué se le atraviesa?». Se ven seis que encajan, no 53; las demás, buscando |
+| **56 premisas** en 8 familias, con aviso de «muy usada» | «Esto ya lo has visto»: la premisa, su vuelta de siempre y tres preguntas para torcerla |
+| **227 temas, 48 subgéneros y las familias de ficción**, con lo que encaja entre sí | Etiquetas que la app propone al leer lo escrito y la persona confirma. El encaje se explica con palabras: «terror y comedia se pelean; así lo resolvió otro» |
+| **23 arquetipos** en femenino y masculino, y **5 rangos**: protagonista, secundario, extra, invitado y cameo | Punto de partida del creador de personajes, no su final: después vienen el deseo, la contradicción y el habla. El rango se deduce de cuánto aparece |
+| **14 épocas** (de la prehistoria a un mundo inventado) y lugares | Se escogen en una línea del tiempo. Avisa si algo no existía todavía en esa época |
+| **Contenido y clasificación** calculados por partes, con cuidado de los menores | «¿Para quién es?»: sale sola de lo escrito y dice qué escena la sube |
+| **33 públicos, 5 ritmos, 16 estilos y 30 corrientes de cine** | Ritmo medido en el texto, y corrientes explicadas con una escena de ejemplo |
+| **82 obras de dominio público** para adaptar, con el año en que quedan libres | Se toca una y, si está en la biblioteca (*La Odisea*, *Hamlet*, el *Quijote*, *Fausto*, *Frankenstein*, *Jekyll*…), se lee ahí mismo y se empieza a adaptar con el original al lado |
+| **Franquicias:** canon, continuidades, precuelas y cruces | «El mundo de tus obras»: varias historias comparten personajes, lugares y línea del tiempo |
+| **«Desarrolla tu idea»:** Word con trama, escaleta, personajes y curva | El primer borrador de la escaleta. En el juego las frases salen al azar de una lista; aquí se vuelven **preguntas**: «En el punto medio cae. ¿Qué pierde?» |
+| **Póster, retratos y logos** hechos por código | La tapa de la obra, con las estéticas de Like Book |
+
+**Qué se hace mejor aquí:**
+- **Primero la chispa, después las listas.** El juego muestra muchas decisiones juntas porque así se juega. El taller empieza con una frase («Una celadora encuentra una carta dirigida a ella») y de ahí propone género, problema y arco. Una decisión por pantalla, tres a seis opciones, y la escena escrita antes de cinco minutos.
+- **Nada se queda en ficha.** Cada elección aparece en la mesa, en el mapa o en una pregunta mientras se escribe. Lo que no sirva para escribir, no se pide.
+- **Todo se puede dejar en blanco o cambiar.** En el juego el arco es obligatorio; aquí se descubre también al final, mirando lo escrito.
+- **Sin nota ni taquilla.** No se puntúa la obra. Para saber cómo le iría en el mercado está el juego.
+- **Vale para todos los formatos.** Las listas de libros, televisión, teatro, música y videojuegos ya están separadas en el juego y se usan según lo que se escriba.
+- **En nueve idiomas,** igual que la app.
+
+### El viaje de una obra
+1. **Nace** en cualquiera de las dos: la idea del juego, con su Word, o la chispa del taller.
+2. **Se escribe** en Like Book.
+3. **Se produce** en Industry Art: quién la dirige, cuánto cuesta, cómo le va.
+4. **Se canta** en Like Music, si es canción o si la obra tiene una.
+5. **Vuelve:** las notas del juego quedan como apuntes en el taller, por si se quiere otra versión.
+
+### Las conexiones, sin tocar el juego
+- **De allá para acá:** el Word de «Desarrolla tu idea» se abre con «Traer lo que ya escribí» y cada parte cae en su lugar: la escaleta en la mesa, los personajes en el mapa, la curva en su dibujo.
+- **De aquí para allá:** el juego ya recibe paquetes de otras personas (`importarPaquete` en `12_metas.js`). Un archivo `{ "tipo": "paquete-industry-art", "v": 1, "materiales": [{ "tit", "gen", "pers" }] }` deja la obra en **Crear → Usar material**, lista para adaptarla. Caben 100 por paquete y 2 MB. Hay que saber que al importar se activa el modo Sandbox de esa partida: el taller lo avisa.
+- **Lo que pediría cambiar el juego** (⏳ con el visto bueno del autor): que el paquete lleve también arco, premisas, sinopsis, y edad y arquetipo de cada personaje. Hoy solo viajan título, géneros y nombres.
+
+### Cómo se construye
+- Las listas se copian a `web/js/fabrica.js` como datos, sin la economía del juego, con el mismo `id` de allá: así las dos apps se entienden aunque cambien los nombres. Una prueba comprueba que el paquete que sale lo acepta el código real del juego.
+- Se revisan antes de traerlas: hay repetidos («Culpa» y «Culpabilidad», «Dictadura» y «Dictaduras»), y los clásicos que en el juego están libres se vuelven a mirar con la regla de Like Book, más estricta, que también cuenta a quien tradujo.
 
 ## Publicar
 Lo dice la fase 17. Para competir con Wattpad falta algo que ninguna función reemplaza: gente leyendo. Sin servidores se puede publicar, leer, seguir y comentar por archivos y enlaces; **no** se puede tener un muro mundial con moderación. Eso pide dinero y personas, y con menores de edad pide además cuidado legal. Se decide cuando haya lectores.

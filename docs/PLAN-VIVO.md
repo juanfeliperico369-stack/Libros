@@ -64,7 +64,7 @@ Pedido del autor (27-dic): «que la misma app traduzca con mucha fidelidad», co
 - ✅ 1.16.0 · **Tus palabras** (`palabras.js`): lo que se busca vuelve con su frase al día siguiente, a los 3, a los 7… Más «¿Dónde se dice así?» y palabras que no caben en una sola
 - ⏳ Medir velocidad y memoria en un celular real
 - ⏳ Que revisen el glosario personas que hablen cada lengua: lo escribió una IA y solo lo ha revisado ella
-- ⏳ Diseñado para la fase 16: el creador de personajes y el puente de la canción (el autor, 27-dic), en `docs/TALLER-DEL-ESCRITOR.md`
+- ⏳ Diseñado para la fase 16: el creador de personajes, el puente de la canción e Industry Art como base del taller (el autor, 27-dic), en `docs/TALLER-DEL-ESCRITOR.md`
 
 ## 1.15 · El mundo en su idioma (fase 12)
 Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por países, fidelidad y calidad, significados y jerga, un espacio para investigar y otro para publicar sin servidores. El resto del pedido está en las fases 13 a 19 de `docs/FASES.md`.
