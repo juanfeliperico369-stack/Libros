@@ -1,6 +1,7 @@
 // El ambiente: el sonido del lugar donde ocurre la página. Todo se calcula aquí, sin grabaciones. Cambia al pasar la hoja, nunca a mitad de un renglón.
 import { S } from './estado.js';
-let C = null; let salida = null; let capa = null; let agachado = 1; let ruidos = {};
+import { ajustarVoz, mezclaYa } from './salida.js';
+let C = null; let salida = null; let corta_ = null; let hueco_ = null; let capa = null; let agachado = 1; let ruidos = {};
 function ruido(tipo) { if (ruidos[tipo]) return ruidos[tipo]; const b = C.createBuffer(1, C.sampleRate * 4, C.sampleRate); const d = b.getChannelData(0); let u = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (tipo === 'blanco') d[i] = w * 0.5; else { u = (u + 0.02 * w) / 1.02; d[i] = u * 3.2; } } const n = 2000; for (let i = 0; i < n; i++) d[i] = d[i] * (i / n) + d[d.length - n + i] * (1 - i / n); return ruidos[tipo] = b; }
 function chorro(k, tipo, filtro, hz, q, vol, onda) { const s = C.createBufferSource(); s.buffer = ruido(tipo); s.loop = true; s.loopEnd = 3.95; const f = C.createBiquadFilter(); f.type = filtro; f.frequency.value = hz; f.Q.value = q; const g = C.createGain(); g.gain.value = vol; s.connect(f).connect(g).connect(k.g); s.start(0, Math.random() * 3); k.x.push(s); if (onda) { const [cada, hondo, abre] = onda; const o = C.createOscillator(); o.frequency.value = 1 / cada; const p = C.createGain(); p.gain.value = vol * hondo; o.connect(p).connect(g.gain); const p2 = C.createGain(); p2.gain.value = abre || 0; o.connect(p2).connect(f.frequency); o.start(); k.x.push(o); } }
 const nota = (k, hz, hz2, dur, vol, tipo = 'sine') => { const t = C.currentTime + 0.02; const o = C.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz2, t + dur); const g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); const p = C.createStereoPanner?.(); if (p) { p.pan.value = Math.random() * 1.6 - 0.8; o.connect(g).connect(p).connect(k.g); } else o.connect(g).connect(k.g); o.start(t); o.stop(t + dur + 0.05); };
@@ -24,12 +25,23 @@ const HACE = {
   casa(k) { chorro(k, 'pardo', 'lowpass', 170, 0.4, 0.26); let i = 0; cada(k, 0.98, 1.02, () => golpe(k, i++ % 2 ? 1500 : 1850, 0.018, 0.075)); },
 };
 const callar = (k) => { if (!k) return; k.fuera = true; k.r.forEach(clearTimeout); k.g.gain.cancelScheduledValues(C.currentTime); k.g.gain.setTargetAtTime(0, C.currentTime, 0.7); setTimeout(() => { for (const x of k.x) try { x.stop(); } catch { /* ya paró */ } k.g.disconnect(); }, 4000); };
-const nivel = () => { if (salida) salida.gain.setTargetAtTime(S.ajustes.volumen * agachado, C.currentTime, 0.4); };
+/** Al hablar el narrador, el lugar no solo baja: se le abre un hueco justo donde vive la voz. Así sigue ahí sin taparla. */
+const nivel = () => { if (!salida) return; const { lugar: m } = mezclaYa(); const t = C.currentTime; salida.gain.setTargetAtTime(S.ajustes.volumen * agachado * m.vol, t, agachado < 1 ? 0.25 : 0.9); corta_.frequency.setTargetAtTime(m.corta, t, 0.2); hueco_.gain.setTargetAtTime(agachado < 1 ? m.hueco : 0, t, agachado < 1 ? 0.2 : 0.9); };
 /** La salida de sonido de la app: una sola para el lugar y la música. */
-export function mesaDe() { if (!C) { C = new (window.AudioContext || window.webkitAudioContext)(); salida = C.createGain(); salida.gain.value = 0; salida.connect(C.destination); } C.resume(); return C; }
-const OYEN = []; export const alNivel = (f) => { OYEN.push(f); };
+export function mesaDe() { if (!C) { C = new (window.AudioContext || window.webkitAudioContext)(); salida = C.createGain(); salida.gain.value = 0; corta_ = C.createBiquadFilter(); corta_.type = 'highpass'; corta_.frequency.value = 40; hueco_ = C.createBiquadFilter(); hueco_.type = 'peaking'; hueco_.frequency.value = 1700; hueco_.Q.value = 0.6; salida.connect(corta_).connect(hueco_).connect(C.destination); } C.resume(); return C; }
+const OYEN = []; export const entradaMesa = () => corta_; export const alNivel = (f) => { OYEN.push(f); };
 /** Pone el sonido de un lugar. Sin lugar o apagado, se va bajando hasta callar. */
 export function sonar(lugar, noche) { const si = S.ajustes.sonido && S.ajustes.suena !== 'musica' && HACE[lugar]; if (!si) { callar(capa); capa = null; return; } const id = `${lugar}${noche ? 1 : 0}`; if (capa?.id === id) return nivel(); mesaDe(); callar(capa); capa = { id, g: C.createGain(), x: [], r: [], fuera: false }; capa.g.gain.value = 0; capa.g.connect(salida); HACE[lugar](capa, noche); capa.g.gain.setTargetAtTime(1, C.currentTime, 1.4); nivel(); }
 export const callarAmbiente = () => { callar(capa); capa = null; };
 /** Mientras el narrador habla, el lugar se oye más lejos. */
-export const agacharAmbiente = (si) => { agachado = si ? 0.4 : 1; if (C) nivel(); for (const f of OYEN) f(agachado); }; export const volumenAmbiente = () => { if (C) nivel(); };
+export const agacharAmbiente = (si) => { agachado = si ? 0.55 : 1; if (C) nivel(); for (const f of OYEN) f(agachado); }; export const volumenAmbiente = () => { if (C) nivel(); };
+/** Cambió el aparato, el gusto o la hora: se vuelve a repartir todo. */
+export const repartirSonido = () => { ajustarVoz(); if (C) nivel(); for (const f of OYEN) f(agachado); };
+/** El papel al pasar la hoja: un roce que cruza de un lado al otro y el golpecito al asentarse. Nunca dos iguales. */
+export function sonarHoja(d) {
+  if (!S.ajustes.sonido || !S.ajustes.roce) return; mesaDe(); const t = C.currentTime + 0.01; const az = () => 0.85 + Math.random() * 0.3; const largo = 0.2 * az(); const vol = 0.5 * S.ajustes.volumen * (agachado < 1 ? 0.5 : 1);
+  const s = C.createBufferSource(); s.buffer = ruido('blanco'); const f = C.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(1500 * az(), t); f.frequency.exponentialRampToValueAtTime(4300 * az(), t + largo * 0.6); f.frequency.exponentialRampToValueAtTime(2200 * az(), t + largo);
+  const g = C.createGain(); g.gain.setValueAtTime(0.0001, t); for (let i = 1; i <= 6; i++) g.gain.linearRampToValueAtTime(vol * Math.sin((i / 7) * Math.PI) * (0.55 + Math.random() * 0.45), t + (largo * i) / 7); g.gain.linearRampToValueAtTime(0.0001, t + largo);
+  const p = C.createStereoPanner?.(); if (p) { p.pan.setValueAtTime(d < 0 ? -0.5 : 0.5, t); p.pan.linearRampToValueAtTime(d < 0 ? 0.35 : -0.35, t + largo); s.connect(f).connect(g).connect(p).connect(corta_); } else s.connect(f).connect(g).connect(corta_); s.start(t, Math.random() * 3, largo + 0.05);
+  const b = C.createBufferSource(); b.buffer = ruido('pardo'); const h = C.createGain(); const t2 = t + largo * 0.9; h.gain.setValueAtTime(0.0001, t2); h.gain.linearRampToValueAtTime(vol * 0.9, t2 + 0.006); h.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.07); b.connect(h).connect(corta_); b.start(t2, Math.random() * 3, 0.09); b.onended = () => { g.disconnect(); h.disconnect(); p?.disconnect(); };
+}
