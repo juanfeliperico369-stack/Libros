@@ -95,3 +95,4 @@
 - **28-dic-2026 · Claude · 1.29.0.** Fase 29, quién es quién: siluetas, mapa de cruces y «¿En qué iba?» con frases del libro. 126 pruebas; en Chromium, `Alice`, `Fortunata y Jacinta` y el `Quijote`, en celular y computador, de noche y de día, en tres idiomas.
   - La primera versión tomaba a «Mrs. Bennet» por hombre y le ponía barba a quien solo tocaba una ajena. Ahora manda el trato y la palabra debe ir pegada al nombre.
   - Las caras del `Quijote` bajaron de 460 a unos 160 milisegundos.
+- **28-dic-2026 · Claude · 1.30.0.** Fase 30: los recuerdos del baúl de Like Music se abren como unas memorias, y la silueta de un personaje se puede cambiar. 127 pruebas; en Chromium, con un enlace de verdad y uno roto.

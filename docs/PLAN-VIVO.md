@@ -235,6 +235,12 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ✅ «Cantarla en Like Music»: una canción o un poema del taller pasa con sus estrofas y su coro, sin copiar ni pegar; allá sale sobre un ritmo, una canción o a capela, y se graba
 - ✅ En Infinite Tree, una canción dice quién hizo la letra y la música, quién más la grabó y qué ediciones tiene
 
+## 1.30 · Memorias desde el baúl (fase 30)
+| Qué | Estado | Dónde |
+|---|---|---|
+| Los recuerdos de Like Music llegan y se vuelven unas memorias del taller, una parte por década | ✅ con prueba | `alAbrirRecuerdos`, `recuerdosLimpios` en `publica.js` |
+| La silueta de un personaje se puede cambiar | ✅ con prueba | `per-d` en `vPersona`, `reparteS` |
+
 ## 1.29 · Quién es quién (fase 29)
 Libertad creativa sobre «Sigue»: que volver a un libro después de unos días no cueste.
 | Qué | Estado | Dónde |
@@ -245,7 +251,7 @@ Libertad creativa sobre «Sigue»: que volver a un libro después de unos días 
 | Señalar un nombre y «¿Qué es?» abre su ficha: cómo lo cuenta el libro, la última vez que salió y con quién suele estar | ✅ | `quienSenala`, `vRetratoS` |
 | Nada pasa de donde va la persona | ✅ con prueba | `repartoDe`, `rastroS` |
 | Arreglado: en celular, un panel con una cuadrícula ancha se salía por la derecha | ✅ | `#panel` en `estilos.css` |
-| Hombre o mujer: manda el trato («Mrs.», «Lady», «doña»); puede fallar | ✅ · ⏳ que la persona lo pueda cambiar | `damaS` |
+| Hombre o mujer: manda el trato («Mrs.», «Lady», «doña»); puede fallar | ✅ · desde la 1.30 la persona lo puede cambiar | `damaS` |
 
 ## 1.28 · Leer lo que está en papel (fase 27)
 Libertad creativa sobre un pendiente de la 1.3: un PDF escaneado ya no se rechaza, se lee.
