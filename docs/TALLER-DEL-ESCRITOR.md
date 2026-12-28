@@ -1,6 +1,8 @@
 # El taller del escritor · diseño
 Pedido del autor (27-dic-2026): herramientas para quienes escriben, hermanas de las de investigación; un modo guiado para quien empieza; guías por formato (guion, novela, cómic, manga, poesía…) con guiones libres para aprender; corrección que entienda jergas y culturas; un modo que siga lo que se escribe, arme mapas, mida relaciones y señale huecos; todo editable por la persona; subrayado; seguir referencias y explicar de dónde vienen; puente con Industry Art, que es la base del taller; y publicar. Es la fase 16 de `docs/FASES.md`. Estado: ⏳ diseñado, sin empezar.
 
+**Estado (28-dic-2026):** ✅ en 1.19.0 la chispa, las decisiones de la historia, seis formatos, los personajes completos, los versos en español y las salidas. ⏳ En 1.20 los huecos, el mapa vivo, la corrección, las referencias, el cómic y el manga.
+
 ## Una regla antes que todas
 **La app no escribe por la persona.** Pregunta, señala, explica y ordena. Quienes escriben cuidan su voz y sienten suya la obra cuando mandan en el proceso ([18 escritores, 2024](https://arxiv.org/html/2411.03137v1); [19 profesionales, 2024](https://arxiv.org/html/2411.13032v1)). Todo lo deducido se puede corregir, y lo corregido manda.
 

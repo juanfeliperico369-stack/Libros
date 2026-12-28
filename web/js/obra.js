@@ -1,10 +1,13 @@
 // Un trabajo del taller: la pregunta, las fichas de la mesa y el texto. Aquí todo es puro; lo que señala nunca cambia nada solo.
 // Obra: { id, q: pregunta, ti, au, ge: género, lg, es: estilo de cita, f: fichas, p: partes, una: en una frase, nom: nombres tapados, dat, no: pasos saltados, ok: avisos vistos, t, entro }
 // Ficha: { id, k: idea | cita | duda | hecho | fuente, x, m: [x, y], u: [[id, 1 apoya | 0 contradice]], de: id de su fuente, pp, lo: { l, c, b, o, x }, fu: datos de la fuente, ve: [{ x, de, v }], ya }
+// Lo de escribir historias (h: decisiones, e: personajes) está en elenco.js. En una obra de ese tipo, q es la chispa.
 // Parte: { id, t, g: pregunta que la guía, f: en una frase, ps: [{ id, x, s: [ids que lo sostienen], h: [[cuándo, cómo estaba]], i: ficha de donde salió }] }
 import { huella, llano, palabras } from './base.js';
 import { frases } from './preparar.js';
 import { leerRef, faltaR, personasR } from './referencias.js';
+import { elencoLimpio, guiasArco, historiaLimpia } from './elenco.js';
+import { ARCOS, piezaF } from './fabrica.js';
 
 export const GENEROS = {
   ensayo: ['Ensayo', [1, 2], [['La pregunta', '¿Qué quieres entender y por qué importa?'], ['Lo que encontré', '¿Qué dicen tus fuentes y qué ves tú en ellas?'], ['Lo que me contradice', '¿Qué diría alguien que no está de acuerdo?'], ['A dónde llego', '¿Qué piensas ahora que no pensabas al empezar?']]],
@@ -13,11 +16,21 @@ export const GENEROS = {
   monografia: ['Monografía', [1, 2], [['Introducción', '¿De qué trata y hasta dónde llega?'], ['Lo que se sabe', '¿Qué dicen las fuentes, puesto en orden?'], ['Lo que se discute', '¿En qué no se ponen de acuerdo?'], ['Conclusiones', '¿Qué queda claro y qué no?']]],
   cronica: ['Crónica de archivo', [1, 1], [['Una escena', '¿Qué se veía ese día, según los papeles?'], ['Lo que dicen los papeles', '¿Qué cuentan y quién los escribió?'], ['Lo que callan', '¿Quién no aparece y por qué?'], ['Lo que quedó', '¿Qué rastro hay hoy?']]],
   oral: ['Historia oral', [1, 2], [['Quién cuenta', '¿Quién habla y desde dónde lo vivió?'], ['Cómo lo recuerda', '¿Qué pasó, con sus palabras?'], ['Cómo lo recuerdan otros', '¿En qué coinciden y en qué no?'], ['Lo que dicen los papeles', '¿Qué confirma o corrige un documento?'], ['Por qué importa', '¿Qué se perdería si nadie lo contara?']]],
+  cuento: ['Cuento', [0, 1], [['', '¿Cómo era un día cualquiera, antes de que todo cambiara?'], ['', '¿Qué pasa que ya no se puede deshacer?'], ['', '¿Qué intenta, y por qué le sale mal?'], ['', '¿Qué es distinto ahora, aunque sea pequeño?']], 'prosa'],
+  novela: ['Novela', [0, 1], [['Capítulo 1', '¿Qué quiere, y qué se le atraviesa?'], ['Capítulo 2', '¿Qué decide que ya no tiene vuelta atrás?'], ['Capítulo 3', '¿Quién llega a complicarlo todo?']], 'prosa'],
+  teatro: ['Obra de teatro', [0, 1], [['Escena 1', '¿Quién está en el escenario, y qué quiere de la otra persona?'], ['Escena 2', '¿Qué se dice que no se debía decir?'], ['Escena 3', '¿Quién se va, y qué deja?']], 'dialogo'],
+  guion: ['Guion de cine o serie', [0, 1], [['Escena 1', '¿Qué se ve primero, antes de que alguien hable?'], ['Escena 2', '¿Qué hace que no se atreve a decir?'], ['Escena 3', '¿Con qué imagen te vas?']], 'dialogo'],
+  poema: ['Poema', [0, 0], [['', '¿Qué imagen no te puedes sacar de la cabeza?']], 'verso'],
+  cancion: ['Canción', [0, 1], [['Estrofa', '¿Qué pasó? Cuéntalo con cosas que se puedan ver.'], ['Coro', '¿Qué frase cantaría la gente sin saberse el resto?'], ['Estrofa', '¿Qué cambió desde la primera?'], ['Coro', '¿El mismo coro, o cambia una palabra?'], ['Puente', '¿Qué no te has atrevido a decir?'], ['Coro', '¿Suena distinto ahora que se sabe más?']], 'verso'],
 };
+/** Cómo se escribe: prosa, dialogo o verso. Vacío si es una investigación. */
+export const modoO = (o) => (GENEROS[o.ge] || GENEROS.ensayo)[3] || '';
 let cuentaId = 0; export const idT = (k = 'f') => `${k}${Date.now().toString(36)}${(cuentaId++ % 1296).toString(36).padStart(2, '0')}${Math.random().toString(36).slice(2, 5)}`;
 export const armazon = (ge) => (GENEROS[ge] || GENEROS.ensayo)[2].map(([t, g]) => ({ id: idT('p'), t, g, f: '', ps: [] }));
-export const nuevaObra = (q = '', ge = 'ensayo', lg = 'es', au = '') => ({ id: idT('o'), q: q.trim(), ti: '', au, ge, lg, es: 'apa', f: [], p: armazon(ge), una: '', nom: [], dat: true, no: [], ok: [], t: Date.now(), entro: Date.now() });
+export const nuevaObra = (q = '', ge = 'ensayo', lg = 'es', au = '') => ({ id: idT('o'), q: q.trim(), ti: '', au, ge, lg, es: 'apa', f: [], p: armazon(ge), h: historiaLimpia(), e: [], una: '', nom: [], dat: true, no: [], ok: [], t: Date.now(), entro: Date.now() });
 export const tituloO = (o) => o.ti || o.q || 'Sin título';
+/** Las preguntas de las partes vacías siguen la forma escogida. Si no hay nada escrito ni nombrado, también cambia cuántas partes hay. */
+export function guiarO(o) { const n = piezaF(ARCOS, o.h.ar)?.[2].length; if (!n || modoO(o) === 'verso') return; if (!parrafosO(o).some((p) => p.x.trim()) && o.ge === 'cuento' && o.p.every((a) => !a.t)) o.p = Array.from({ length: n }, () => ({ id: idT('p'), t: '', g: '', f: '', ps: [] })); const g = guiasArco(o.h, o.p.length); o.p.forEach((a, i) => { a.g = g[i]; }); }
 export const fichaT = (o, id) => o.f.find((x) => x.id === id);
 export const parrafosO = (o) => o.p.flatMap((a) => a.ps); export const parrafoT = (o, id) => parrafosO(o).find((x) => x.id === id);
 export const deTipo = (o, k) => o.f.filter((x) => x.k === k);
@@ -78,13 +91,13 @@ export function fielA(dicho, original) { const a = raso(original); const l = ras
 const yaCita = (x) => new RegExp(EN_TEXTO.source).test(x);
 /** Lo que conviene mirar: { r: regla, p: párrafo o f: ficha, x: un trozo }. Lo que la persona dio por bueno no vuelve. */
 export function revisarO(o) {
-  const r = []; const pone = (y) => { const k = `${y.r}|${y.p || y.f || ''}`; if (!o.ok.includes(k)) r.push({ ...y, k }); }; const usadas = new Set(); const vistos = new Map(); const citas = deTipo(o, 'cita');
+  const r = []; const crea = modoO(o); const pone = (y) => { if (crea && y.r !== 'repetido') return; const k = `${y.r}|${y.p || y.f || ''}`; if (!o.ok.includes(k)) r.push({ ...y, k }); }; const usadas = new Set(); const vistos = new Map(); const citas = deTipo(o, 'cita');
   for (const p of parrafosO(o)) {
     for (const s of p.s) { const f = fuenteT(o, s); if (f) usadas.add(f.id); }
     for (const q of citadoEn(p.x)) { const m = citas.map((c) => [fielA(q, c.lo?.x || c.x), c]).sort((a, b) => b[0] - a[0])[0]; if (m?.[0] === 0) pone({ r: 'cambiada', p: p.id, f: m[1].id, x: q }); }
     if (!p.s.length && !yaCita(p.x)) { const f = frases(p.x).map(([a, z]) => p.x.slice(a, z)).find((x) => DATO.test(x)); if (f) pone({ r: 'sinprueba', p: p.id, x: f }); }
     const larga = frases(p.x).map(([a, z]) => p.x.slice(a, z)).find((x) => palabras(x) > 45); if (larga) pone({ r: 'larga', p: p.id, x: larga });
-    const w = raso(p.x).split(' '); let rep = ''; for (let i = 0; i + 12 <= w.length; i += 1) { const k = huella(w.slice(i, i + 12).join(' ')); if (vistos.has(k) && vistos.get(k) !== p.id && !rep) rep = w.slice(i, i + 12).join(' '); if (!vistos.has(k)) vistos.set(k, p.id); } if (rep) pone({ r: 'repetido', p: p.id, x: rep });
+    if (crea === 'verso') continue; const w = raso(p.x).split(' '); let rep = ''; for (let i = 0; i + 12 <= w.length; i += 1) { const k = huella(w.slice(i, i + 12).join(' ')); if (vistos.has(k) && vistos.get(k) !== p.id && !rep) rep = w.slice(i, i + 12).join(' '); if (!vistos.has(k)) vistos.set(k, p.id); } if (rep) pone({ r: 'repetido', p: p.id, x: rep });
   }
   for (const f of deTipo(o, 'fuente')) { if (faltaR(f.fu).length) pone({ r: 'sindatos', f: f.id, x: f.fu.t || f.fu.o || '' }); else if (parrafosO(o).length > 2 && !usadas.has(f.id)) pone({ r: 'sinusar', f: f.id, x: f.fu.t }); }
   for (const f of o.f) if (f.k === 'idea') { const u = unidasT(o, f.id); if (u.some(([, s]) => s) && u.some(([, s]) => !s)) pone({ r: 'chocan', f: f.id, x: f.x }); }
@@ -92,9 +105,11 @@ export function revisarO(o) {
 }
 /** Cómo va: por cada parte, sus párrafos con su largo y su estado. s: sostenido, n: suelto, x: hay algo por mirar. */
 export function comoVa(o, l = revisarO(o)) { const malos = new Set(l.filter((x) => ['cambiada', 'sinprueba'].includes(x.r)).map((x) => x.p)); return o.p.map((a) => ({ id: a.id, t: a.t, l: a.ps.filter((p) => p.x.trim()).map((p) => ({ id: p.id, n: palabras(p.x), e: malos.has(p.id) ? 'x' : p.s.length || yaCita(p.x) ? 's' : 'n' })) })); }
+/** El paso siguiente de una historia: primero la chispa, después alguien, después una escena. Lo demás espera. */
+function siguienteH(o, pon, ps) { const pro = o.e[0]; const verso = modoO(o) === 'verso'; if (!o.q && !o.ti && !ps.length) pon('chispa'); if (!verso && !pro) pon('gente'); if (!verso && pro && !pro.q) pon('quiere', pro.n, { f: pro.id }); if (!ps.length) pon('escena', '', { p: o.p[0]?.id, g: o.p[0]?.g }); if (!verso && ps.length && !o.h.ar) pon('forma'); const va = ps.length && o.p.find((a) => !a.ps.some((p) => p.x.trim())); if (va) pon('sigue', va.t, { p: va.id, g: va.g }); if (ps.length && !o.ti) pon('titulo'); if (!verso && o.e.length > 1 && !o.e.some((p) => p.la.length)) pon('lazos', pro.n, { f: pro.id }); if (ps.length > 2) pon('oir'); }
 /** Un solo paso, el que más ayuda ahora. { k, y: lo que se menciona, a: acción, d: datos }. La pantalla le pone las palabras. */
 export function siguienteO(o) {
-  const l = []; const pon = (k, y = '', d = {}) => { if (!o.no.includes(`${k}|${d.f || d.p || ''}`)) l.push({ k, y, d }); }; const c = deTipo(o, 'cita'); const fu = deTipo(o, 'fuente'); const id = deTipo(o, 'idea'); const ps = parrafosO(o).filter((p) => p.x.trim()); const r = revisarO(o); const hay = ps.length > 3;
+  const l = []; const pon = (k, y = '', d = {}) => { if (!o.no.includes(`${k}|${d.f || d.p || ''}`)) l.push({ k, y, d }); }; const c = deTipo(o, 'cita'); const fu = deTipo(o, 'fuente'); const id = deTipo(o, 'idea'); const ps = parrafosO(o).filter((p) => p.x.trim()); const r = revisarO(o); const hay = ps.length > 3; if (modoO(o)) { siguienteH(o, pon, ps); return l[0] || { k: 'libre', y: '', d: {} }; }
   if (!o.q && !o.ti) pon('pregunta'); if (!hay && !fu.length && !c.length) pon('fuente'); if (!hay && c.length < 3) pon('cita', '', { n: c.length }); if (!hay && !id.length) pon('idea'); const sola = !hay && id.find((f) => !unidasT(o, f.id).some(([x]) => x.k === 'cita')); if (sola && c.length) pon('unir', sola.x, { f: sola.id });
   if (c.length > 2 && new Set(c.map((x) => x.de)).size === 1) pon('otra'); if (id.length && id.some((f) => !parrafosO(o).some((p) => p.i === f.id)) && !hay) pon('montar'); const cam = r.find((x) => x.r === 'cambiada'); if (cam) pon('cambiada', cam.x, cam); const du = o.f.find((f) => f.k === 'duda' && !f.ya); if (du) pon('duda', du.x, { f: du.id });
   const sin = r.find((x) => x.r === 'sinprueba'); if (sin) pon('prueba', sin.x, sin); const vacia = ps.length ? o.p.find((a) => !a.ps.some((p) => p.x.trim())) : null; if (vacia) pon('parte', vacia.t, { p: vacia.id, g: vacia.g }); const sd = r.find((x) => x.r === 'sindatos'); if (sd) pon('datos', sd.x, { f: sd.f }); if (ps.length > 2 && !o.una) pon('una'); if (ps.length > 2) pon('salir'); return l[0] || { k: 'libre', y: '', d: {} };
@@ -120,5 +135,5 @@ export function obraLimpia(x) {
   if (!x || !idBueno(x.id)) return null; const fu = (y) => (y && typeof y === 'object' ? Object.fromEntries(['k', 'a', 'y', 't', 'r', 'lu', 'v', 'n', 'pp', 'u', 'o', 'li'].map((k) => [k, textoL(y[k], 600)])) : null);
   const f = lis(x.f, 5000).filter((y) => idBueno(y?.id) && ['idea', 'cita', 'duda', 'hecho', 'fuente'].includes(y.k)).map((y) => ({ id: y.id, k: y.k, x: textoL(y.x), ...(y.k === 'fuente' ? { fu: fu(y.fu) || fu({}), ...(idBueno(y.l) ? { l: y.l } : {}) } : { m: lis(y.m, 2).map((n) => Math.max(-9e4, Math.min(9e4, +n || 0))), u: lis(y.u, 200).filter((z) => idBueno(z?.[0])).map((z) => [z[0], z[1] ? 1 : 0]) }), ...(idBueno(y.de) ? { de: y.de } : {}), ...(y.pp ? { pp: textoL(String(y.pp), 40) } : {}), ...(y.ya ? { ya: 1 } : {}), ...(y.lo && idBueno(y.lo.l) ? { lo: { l: y.lo.l, c: +y.lo.c || 0, b: +y.lo.b || 0, o: +y.lo.o || 0, x: textoL(y.lo.x) } } : {}), ...(y.k === 'hecho' ? { ve: lis(y.ve, 60).map((v) => ({ x: textoL(v?.x, 4000), de: idBueno(v?.de) ? v.de : '', v: [0, 1, 2].includes(v?.v) ? v.v : 1 })) } : {}) })); for (const y of f) if (y.m && y.m.length < 2) y.m = [0, 150];
   const p = lis(x.p, 300).filter((a) => idBueno(a?.id)).map((a) => ({ id: a.id, t: textoL(a.t, 300), g: textoL(a.g, 300), f: textoL(a.f, 4000), ps: lis(a.ps, 5000).filter((q) => idBueno(q?.id)).map((q) => ({ id: q.id, x: textoL(q.x), s: lis(q.s, 60).filter(idBueno), h: lis(q.h, 25).filter((z) => typeof z?.[1] === 'string').map((z) => [+z[0] || 0, textoL(z[1])]), ...(idBueno(q.i) ? { i: q.i } : {}) })) }));
-  return { ...nuevaObra(), id: x.id, q: textoL(x.q, 600), ti: textoL(x.ti, 300), au: textoL(x.au, 200), ge: x.ge in GENEROS ? x.ge : 'ensayo', lg: /^[a-z]{2}$/.test(x.lg) ? x.lg : 'es', es: ['apa', 'icontec', 'chicago', 'vancouver'].includes(x.es) ? x.es : 'apa', f, p, una: textoL(x.una, 2000), nom: lis(x.nom, 200).map((n) => [textoL(n?.[0], 120), textoL(n?.[1], 120)]).filter(([n]) => n), dat: x.dat !== false, no: lis(x.no, 2000).filter((s) => typeof s === 'string'), ok: lis(x.ok, 5000).filter((s) => typeof s === 'string'), t: +x.t || 0, entro: +x.entro || 0 };
+  return { ...nuevaObra(), id: x.id, q: textoL(x.q, 600), ti: textoL(x.ti, 300), au: textoL(x.au, 200), ge: x.ge in GENEROS ? x.ge : 'ensayo', lg: /^[a-z]{2}$/.test(x.lg) ? x.lg : 'es', es: ['apa', 'icontec', 'chicago', 'vancouver'].includes(x.es) ? x.es : 'apa', f, p, h: historiaLimpia(x.h), e: elencoLimpio(x.e), una: textoL(x.una, 2000), nom: lis(x.nom, 200).map((n) => [textoL(n?.[0], 120), textoL(n?.[1], 120)]).filter(([n]) => n), dat: x.dat !== false, no: lis(x.no, 2000).filter((s) => typeof s === 'string'), ok: lis(x.ok, 5000).filter((s) => typeof s === 'string'), t: +x.t || 0, entro: +x.entro || 0 };
 }

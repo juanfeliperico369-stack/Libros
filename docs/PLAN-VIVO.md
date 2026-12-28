@@ -47,6 +47,19 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.19 · El taller, puerta de escribir (fase 16, primera parte)
+Pedidos del autor (27-dic): herramientas para quienes escriben con Industry Art como base; «es muy importante la creación de personajes… donde decides un montón de cosas sobre él»; y (28-dic) «características personalizables, como elegir el color de piel, de cabello, altura, etc.».
+- ✅ 1.19.0 · **La chispa:** quién, qué y cuándo en tres pedazos; se cambia solo el que no gusta. Sale de la fábrica de ideas de Industry Art
+- ✅ 1.19.0 · **Seis formatos:** cuento, novela, teatro, guion, poema y canción, cada uno con sus partes y sus preguntas
+- ✅ 1.19.0 · **La historia:** aire, época, problema, giro y forma. La forma se ve como una curva con un punto por parte
+- ✅ 1.19.0 · **Crear personajes:** cara dibujada por piezas; cuerpo con altura en centímetros, contextura, ropa y con qué anda (bastón, silla de ruedas o prótesis); piel, cabello, ojos, labios y ropa de la paleta o de cualquier color; vida, carácter, deseo, voz, lazos y cambio. «Sorpréndeme» no toca lo que la persona escogió
+- ✅ 1.19.0 · **Todos juntos:** los personajes en el mismo piso, con su altura de verdad
+- ✅ 1.19.0 · **«¿Qué haría si…?»:** situaciones para conocerlos; la respuesta se lleva al texto
+- ✅ 1.19.0 · **Mientras se escribe:** las caras a la mano, quién habla en teatro y guion, y sílabas y rima al lado de cada verso en español
+- ✅ 1.19.0 · **Oírla con cada voz,** y sacarla en Word, EPUB, página web, Markdown, Fountain, letra o paquete para Industry Art
+- ⏳ 1.20 · Huecos de la historia, mapa vivo, línea de tiempo, corrección que enseña, referencias, cómic y manga, y fichas con imagen y sonido
+- ⏳ Contar sílabas en otras lenguas: hoy solo en español, porque las reglas cambian en cada una
+
 ## 1.18 · El taller, puerta de investigar (fase 15)
 Pedido del autor (27-dic): «una forma para que investigadores coloquen sus trabajos… este puede ser un editor investigativo», y una sección con lo poco conocido.
 - ✅ 1.18.0 · **La mesa:** fichas de idea, cita, duda y hecho que se mueven con el dedo y se unen con un hilo (apoya o contradice). Existe también como lista, para teclado, TV y lector de pantalla
@@ -77,7 +90,7 @@ Pedido del autor (27-dic): «que la misma app traduzca con mucha fidelidad», co
 - ✅ 1.16.0 · **Tus palabras** (`palabras.js`): lo que se busca vuelve con su frase al día siguiente, a los 3, a los 7… Más «¿Dónde se dice así?» y palabras que no caben en una sola
 - ⏳ Medir velocidad y memoria en un celular real
 - ⏳ Que revisen el glosario personas que hablen cada lengua: lo escribió una IA y solo lo ha revisado ella
-- ⏳ Diseñado para la fase 16: el creador de personajes, el puente de la canción e Industry Art como base del taller (el autor, 27-dic), en `docs/TALLER-DEL-ESCRITOR.md`
+- ✅ El creador de personajes e Industry Art como base del taller: 1.19.0. ⏳ El puente de la canción se termina en la fase 18, en `docs/TALLER-DEL-ESCRITOR.md`
 
 ## 1.15 · El mundo en su idioma (fase 12)
 Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por países, fidelidad y calidad, significados y jerga, un espacio para investigar y otro para publicar sin servidores. El resto del pedido está en las fases 13 a 19 de `docs/FASES.md`.
