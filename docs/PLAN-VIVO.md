@@ -1,6 +1,11 @@
 # Plan vivo de Like Book
 Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 
+## Expediente y auditoría (28-dic)
+- ✅ Diecisiete documentos (`docs/expediente/`), página oficial (`web/oficial/`) y prompt de auditoría total
+- ⏳ Que otra IA audite y deje sus notas en `docs/auditorias/`
+- ⏳ Negocio y simulación definitivos · ⏳ Mudanza a un repositorio privado
+
 ## 1.0 · Tu libro, preparado
 - ✅ Abrir EPUB, PDF con texto, Word, HTML y texto, con mensajes claros para los que no se pueden (con candado, Kindle, Word antiguo)
 - ✅ Estante de lomos y de carátulas; carátula tallada para el libro que no trae

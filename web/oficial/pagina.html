@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#DDEBE8">
+<title>Like Book, la página oficial</title>
+<meta name="description" content="Abres tu libro y la app te lo prepara: dónde pasa, qué luz tiene y cómo lo necesitas tú. Gratis, sin anuncios y sin cuenta.">
+<link rel="canonical" href="https://juanfeliperico369-stack.github.io/Libros/oficial/">
+<link rel="icon" href="../icono/icono-192.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Like Book: tu libro se acomoda a ti"><meta property="og:description" content="Pasa las páginas de un cuento y mira cómo cambian. Gratis, sin anuncios y sin cuenta."><meta property="og:url" content="https://juanfeliperico369-stack.github.io/Libros/oficial/"><meta property="og:image" content="https://juanfeliperico369-stack.github.io/Libros/icono/tarjeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>
+/*LETRAS*/
+:root{--p:#E4F3EE;--t:#0B1526;--a:#FF2B45;--m:#2FBF8F;--papel:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EEF1EE;color:#14202B;font:1.2rem/1.55 "LB Voz",system-ui,sans-serif;font-weight:500;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"LB Libro",Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.012em}
+h2{font-size:clamp(2rem,5.4vw,3.4rem)}
+p{margin:0 0 1em;max-width:33em}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #1F5FD0;outline-offset:3px}
+.mesa{background:var(--p);color:var(--t);min-height:100svh;padding:max(.7rem,env(safe-area-inset-top)) max(clamp(1rem,4vw,3rem),calc((100vw - 78rem)/2)) 1.6rem;display:flex;flex-direction:column;transition:background-color .5s,color .5s}
+.barra{display:flex;align-items:center;justify-content:space-between}
+.barra svg{width:3.4rem;height:3.4rem;display:block}
+.barra button{min-height:44px;padding:0 .6rem;text-decoration:underline;text-underline-offset:.25em}
+h1{font-size:clamp(2.3rem,7.2vw,5rem);margin:.35rem 0 0}
+.mesa>p{margin:.6rem 0 1.2rem;font-size:clamp(1.1rem,1.8vw,1.35rem)}
+.libro{flex:1;display:grid;background:var(--papel);width:100%;margin:0;box-shadow:0 1px 0 var(--t),.4rem .5rem 0 var(--m);transition:background-color .5s}
+.lamina{min-height:11.5rem;overflow:hidden;background:var(--m);position:relative}
+.lamina svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hoja{padding:clamp(1.2rem,3vw,2.8rem);display:flex;flex-direction:column;min-width:0}
+.hoja h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:.8rem}
+.texto{font:1.28rem/1.55 "LB Libro",Georgia,serif;flex:1;min-height:13.5em}
+.texto p{max-width:31em;margin-bottom:.7em}
+.hoja[data-m=clara] .texto{font:1.32rem/1.72 "LB Clara",sans-serif;letter-spacing:.015em;word-spacing:.08em}
+.hoja[data-m=guia] .texto{font-family:"LB Libro",serif}
+.hoja[data-m=frase] .texto{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.frase{text-align:left;padding:.4rem 0;width:100%;min-height:44px}
+.r{transition:opacity .15s}.hoja[data-m=guia] .r{opacity:.32}.hoja[data-m=guia] .r.ya{opacity:1;background:linear-gradient(transparent 88%,var(--a) 88%)}
+.nota{font-size:1rem;margin:.4rem 0 0;min-height:1.6em}
+.pasa{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.8rem}
+.pasa button{min-width:52px;min-height:52px;font-weight:800;padding:0 1rem;border:2px solid var(--t);border-radius:3px}
+.pasa button:hover{background:var(--t);color:var(--p)}
+.modos{border:0;margin:1.2rem 0 0;padding:0;width:100%;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center}
+.modos legend{float:left;font-weight:800;padding:0 .6rem 0 0}
+.modos label{min-height:44px;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer}
+.modos input{width:1.25rem;height:1.25rem;accent-color:var(--a);margin:0}
+.noche{margin-left:auto;min-height:44px;text-decoration:underline;text-underline-offset:.25em;padding:0}
+.entra{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.5rem 1.5rem;border-radius:3px;font-weight:800;text-decoration:none;background:#B3122A;color:#fff}
+.tramo{padding:clamp(3.4rem,9vw,6.5rem) clamp(1rem,7vw,7rem)}
+.tramo>p{margin-top:1rem;font-size:clamp(1.15rem,1.9vw,1.35rem)}
+.estante{display:flex;gap:1rem;overflow-x:auto;padding:1.6rem clamp(1rem,7vw,7rem) 1.4rem;margin:.6rem calc(-1*clamp(1rem,7vw,7rem)) 0;scroll-snap-type:x proximity;scroll-padding-inline:clamp(1rem,7vw,7rem);scrollbar-width:thin}
+.estante a{flex:0 0 clamp(8.6rem,15vw,11.5rem);text-decoration:none;scroll-snap-align:start;font-size:1rem;line-height:1.3}
+.estante svg{width:100%;display:block;margin-bottom:.6rem;transition:transform .2s}
+.estante a:hover svg{transform:translateY(-6px)}
+.tinta{background:#12263A;color:#F1E9D8}
+.margen{display:grid;gap:2.6rem;margin-top:2.6rem;max-width:64rem}
+.margen div{display:grid;gap:.2rem 2.6rem}
+.margen dt{font:800 clamp(1.5rem,3vw,2rem)/1.1 "LB Libro",serif}
+.margen dd{margin:0;max-width:33em}
+.margen{margin-inline:0}
+.cuento{font:1.28rem/1.62 "LB Libro",Georgia,serif;max-width:33em}
+.cuento h3{font-size:1.8rem;margin:2.2em 0 .6em}
+summary{cursor:pointer;display:inline-flex;align-items:center;min-height:48px;font-weight:800;text-decoration:underline;text-underline-offset:.25em;list-style:none}
+summary::-webkit-details-marker{display:none}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:2rem 4rem;margin-top:2rem;max-width:68rem}
+.dos h3{font-size:1.5rem;margin-bottom:.5rem}.dos ul{margin:0;padding-left:1.1em}.dos li{margin:.35em 0}
+.oro{background:#E0A62B;color:#1D1A10}.oro .entra{background:#1D1A10;color:#FBF0CF}
+footer{background:#1D1A10;color:#FBF0CF;padding:2.4rem clamp(1rem,7vw,7rem) max(2.4rem,env(safe-area-inset-bottom));font-size:1.05rem}
+footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-bottom:1rem}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:800px){.libro{grid-template-columns:1.05fr 1fr}.margen div{grid-template-columns:13rem 1fr}.texto{min-height:14.5em}.lamina{min-height:22rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="mesa" id="mesa" aria-labelledby="t">
+  <div class="barra"><span id="marca"></span><button id="lengua" lang="en">English</button></div>
+  <h1 id="t" data-en="Your book makes room for you">Tu libro se acomoda a ti</h1>
+  <p data-en="Turn the page. Like Book reads where the story takes place and changes the engraving, the paper and the light. It does this with the books you bring.">Pasa la hoja. Like Book lee dónde pasa la historia y cambia el grabado, el papel y la luz. Lo hace con los libros que tú le traigas.</p>
+  <div class="libro"><div class="lamina" id="lamina"></div>
+    <article class="hoja" id="hoja" data-m="libro" aria-live="polite"><h2 id="cap"></h2><div class="texto" id="texto"></div><p class="nota" id="nota"></p>
+      <div class="pasa"><button id="antes"></button><span id="van"></span><button id="sigue"></button></div></article></div>
+  <fieldset class="modos"><legend data-en="How do you read best?">¿Cómo lees mejor?</legend>
+    <label><input type="radio" name="m" value="libro" checked><span data-en="Like a book">Como un libro</span></label>
+    <label><input type="radio" name="m" value="clara"><span data-en="With clear letters">Con letra clara</span></label>
+    <label><input type="radio" name="m" value="guia"><span data-en="Line by line">Renglón por renglón</span></label>
+    <label><input type="radio" name="m" value="frase"><span data-en="One sentence at a time">Una frase a la vez</span></label>
+    <button class="noche" id="noche"></button></fieldset>
+  <p style="margin:1.2rem 0 0"><a class="entra" href="../" data-en="Open Like Book">Abrir Like Book</a></p>
+</section>
+<section class="tramo">
+  <h2 data-en="A hundred and sixty-seven, already yours">Ciento sesenta y siete que ya son tuyos</h2>
+  <p data-en="Classics from 32 countries in eight languages, out of copyright. Eighteen come with a human translation, paragraph by paragraph. If a book has no cover, the app carves one: these are made by the app.">Clásicos de 32 países en ocho lenguas, sin derechos de autor. Dieciocho traen la traducción de una persona, párrafo con párrafo. Si un libro no tiene carátula, la app se la talla: estas las hizo ella.</p>
+  <div class="estante" id="estante" tabindex="0" role="group" aria-label="Clásicos"></div>
+</section>
+<section class="tramo tinta">
+  <h2 data-en="And if what you bring is a story">Y si lo que traes es una historia</h2>
+  <p data-en="The workshop asks, points things out and explains. It never writes for you.">El taller pregunta, señala y explica. Nunca escribe por ti.</p>
+  <dl class="margen" id="margen"></dl>
+</section>
+<section class="tramo">
+  <h2 data-en="The one who lights and the one who reads">El que alumbra y la que lee</h2>
+  <p data-en="Faro is a lighthouse that did not know how to read. Marea is the tide that learned every book that fell into the sea, but told them all without stopping. This is how they met.">Faro es un faro que no sabía leer. Marea es la ola que se aprendió todos los libros que se cayeron al mar, pero los contaba sin respirar. Así se conocieron las dos voces que narran en la app.</p>
+  <details><summary data-en="Read the story (in Spanish, 5 minutes)">Leer la historia (5 minutos)</summary><div class="cuento" lang="es-CO"><!--CUENTO--></div></details>
+</section>
+<section class="tramo oro">
+  <h2 data-en="Free, and it stays free">Es gratis y se queda gratis</h2>
+  <div class="dos">
+    <div><h3 data-en="You will not find">No vas a encontrar</h3><ul data-en="<li>Ads or paid features.</li><li>An account to create.</li><li>Goals, streaks or scolding.</li><li>Your books or your writing on someone else’s server.</li>"><li>Anuncios ni funciones pagas.</li><li>Una cuenta por crear.</li><li>Metas, rachas ni regaños.</li><li>Tus libros ni lo que escribes en el servidor de nadie.</li></ul></div>
+    <div><h3 data-en="Not there yet">Todavía no está</h3><ul data-en="<li>It is not on Google Play. The Android app is being tested.</li><li>There is no iPhone app: use the web, which works there too.</li><li>It does not open books with a lock (DRM).</li>"><li>En Google Play: la app de Android está en prueba.</li><li>En iPhone como app: ahí sirve la web.</li><li>No abre libros con candado (DRM).</li></ul></div>
+    <div><h3 data-en="What it opens">Qué abre</h3><p data-en="EPUB, PDF, Word, web pages, plain text and photos of paper pages. In nine languages, and without internet.">EPUB, PDF, Word, páginas de internet, texto y fotos de hojas de papel. En nueve idiomas, y sin internet.</p><a class="entra" href="../" data-en="Open Like Book">Abrir Like Book</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <nav><a href="https://juanfeliperico369-stack.github.io/Like-Music/oficial/" data-en="Like Music, the sister app for listening">Like Music, la app hermana para oír</a><a href="../privacidad.html" id="priv" data-en="Privacy">Privacidad</a><a href="https://github.com/juanfeliperico369-stack/Libros/blob/main/LICENCIAS-DE-TERCEROS.md" data-en="Credits and licences">Créditos y licencias</a></nav>
+  <p data-en="Like Book is an Infinite Tree work. It has no connection with makers of e-readers. All rights reserved, except for the classics, which belong to everyone.">Like Book es una obra de Infinite Tree. No tiene relación con fabricantes de lectores electrónicos. Todos los derechos reservados, menos los clásicos, que son de todos.</p>
+</footer>
+<script>
+/*CODIGO*/
+</script>
+</body>
+</html>
