@@ -1,4 +1,4 @@
-# Relevo de Like Book (28-dic-2026, versión 1.22.0)
+# Relevo de Like Book (28-dic-2026, versión 1.23.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -17,7 +17,7 @@
 1. **Mientras se lee no se mueve nada.** La luz, el sonido y la vibración cambian al pasar la hoja. Máximo una vibración por hoja.
 2. Renglones de 45 a 75 letras (30 a 45 en celular), interlínea de 1,4 a 1,6, texto sin justificar de fábrica.
 3. Sin metas, rachas, regaños ni lectura veloz.
-4. El libro no sale del equipo. Solo viaja una palabra a Wikcionario, si la persona lo pide. Un clásico se baja una vez de la web de la app y después queda en el equipo.
+4. El libro no sale del equipo. Solo viaja lo que la persona escribe para buscar (una palabra a Wikcionario, una obra a Infinite Tree). El diccionario grande busca en el equipo. Un clásico se baja una vez de la web de la app y después queda en el equipo.
 5. Lo que la app deduce (lugares, personajes) sale con reglas, puede fallar, lo dice y se puede corregir. Los personajes, solo hasta donde va la persona.
 
 ## Estado
