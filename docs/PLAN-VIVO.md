@@ -246,7 +246,7 @@ Libertad creativa sobre un pendiente de la 1.3: un PDF escaneado ya no se rechaz
 | Los dibujos y las páginas borrosas quedan con su foto adentro del libro | ✅ | `deHojasFo` |
 | Tomar la foto desde la app y recibir varias desde la galería (Android) | ✅ compila · ⏳ en celular | `MainActivity.java`, `Compartidos.java` |
 | Letra a mano | ⏹ por ahora: no hay un modelo libre y liviano que lo haga bien en español | |
-| Francés: los menús de siempre hablan de «tu» y unas 450 frases de los talleres, de «vous». La voz de la casa es «tu» | ⏳ unificar | `web/idiomas/fr.json` |
+| Francés: todo habla de «tu», como la voz de la casa; en las escenas de ejemplo los personajes se tratan de «vous» a propósito | ✅ 1.28.1 | `web/idiomas/fr.json` |
 
 ## 1.27 · Voces en más idiomas y rendimiento (fases 25 y 26)
 | Pedido | Estado | Dónde |

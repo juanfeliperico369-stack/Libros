@@ -91,3 +91,4 @@
   - Medido aquí: de 1,5 a 3 segundos por página en un computador. En un celular se espera más; falta medirlo.
   - Lo que más mejoró no fue el motor sino la luz: emparejar la sombra de la foto antes de leer recuperó renglones enteros que se perdían.
   - Cada foto se toma a otra distancia, así que el tamaño de la letra se compara hoja por hoja; si no, salían títulos falsos.
+- **28-dic-2026 · Claude · 1.28.1.** El francés dejó de mezclar «tu» y «vous»: 436 frases pasaron a «tu», que es como habla el resto de la app. Las escenas de ejemplo conservan el «vous» entre personajes. Lo revisó la misma IA; falta una persona que hable francés.
