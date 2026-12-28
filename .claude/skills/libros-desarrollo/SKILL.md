@@ -21,7 +21,7 @@ Vanilla JS en módulos que `tools/construir.mjs` une en un solo HTML. Sin librer
 | `estado`, `almacen` | IndexedDB: libros, textos, imagenes, notas, dias, varios (`letra`: la fuente de la persona). `ordenarEstante` es pura; en la ficha, `nota` son las estrellas y `rep` la repisa |
 | `lector` | Hojas por columnas CSS, posición `{ c, b, o, p }`, guía, selección, seguimiento de la voz |
 | `voz`, `ambiente` | La cola del narrador y el sonido del lugar |
-| `garganta`, `fonemas`, `obertura`, `compania` | Las voces propias (Kitten TTS 2 Nano en un Worker; `ti` es el timbre y `me` la melodía), el español a fonemas y la apertura. **Iguales en Like Music:** se cambian en un repositorio y se copian al otro. `recetaPara` (en `voz.js`) da a cada personaje su timbre; si la voz falla o va lenta, `V.sinPropia` vuelve a la del sistema |
+| `garganta`, `fonemas`, `lecturas`, `obertura`, `compania` | Las voces propias (Kitten TTS 2 Nano en un Worker; `ti` es el timbre y `me` la melodía), el español a fonemas, los números y enlaces de los otros cinco idiomas con voz propia (`estadoG(idioma)`) y la apertura. **Iguales en Like Music:** se cambian en un repositorio y se copian al otro. `recetaPara` (en `voz.js`) da a cada personaje su timbre; si la voz falla o va lenta, `V.sinPropia` vuelve a la del sistema |
 | `rato` | «Leer un rato»: `ponerRato`, `ratoCumplido` (contesta una sola vez, al pasar hoja o frase), `respirar`, `vPausa` |
 | `musica` | El tema de cada libro. `temaDe` y `compasDe` son puras. Calla más de lo que suena, y un cambio llega con el compás siguiente |
 | `marca`, `citas` | El dibujo (nace en `Like-Music/web/js/marca.js`, `PIEZAS_LIBROS`) · las citas en texto. Íconos: `tools/iconos.mjs`, `letrero.mjs` y `tarjeta.mjs` |

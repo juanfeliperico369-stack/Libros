@@ -86,3 +86,4 @@
   - El Python es propio (`serpiente.js`), un generador que avanza línea por línea: por eso se puede ver paso a paso y cortar lo que no termina. Se comparó con CPython en los programas de la prueba.
   - Las páginas web de la persona corren en un `iframe` con `sandbox="allow-scripts"`: no ven sus libros ni sus notas.
   - Lo aprendido vive en `S.ajustes` y viaja en la copia: cada llave nueva tiene que estar en `AJUSTES_BASE` o la copia la bota.
+- **28-dic-2026 · 1.27.0.** El narrador lee con voces propias en inglés, portugués, francés, italiano y alemán (fase 25); cada idioma se baja aparte. La web abre con la copia guardada y se actualiza por detrás (fase 26). 116 pruebas.

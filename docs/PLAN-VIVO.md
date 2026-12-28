@@ -235,6 +235,12 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ✅ «Cantarla en Like Music»: una canción o un poema del taller pasa con sus estrofas y su coro, sin copiar ni pegar; allá sale sobre un ritmo, una canción o a capela, y se graba
 - ✅ En Infinite Tree, una canción dice quién hizo la letra y la música, quién más la grabó y qué ediciones tiene
 
+## 1.27 · Voces en más idiomas y rendimiento (fases 25 y 26)
+| Pedido | Estado | Dónde |
+|---|---|---|
+| Narrador, mujer y hombre, en otros idiomas | ✅ inglés, portugués, francés, italiano y alemán · ⏹ neerlandés, catalán e indonesio, no hay modelo abierto · ⏳ que los oiga gente de cada lengua | `garganta.js`, `lecturas.js`, `docs/VOCES.md` |
+| Optimizar otra vez | ✅ la web abre con la copia guardada y se actualiza por detrás; ninguna pantalla en reposo gasta de más · ⏳ celulares reales | `sw.js`, `alDiaWeb` en `hermana.js` |
+
 ## 1.26 · Aprender (fase 24)
 - ✅ «Aprender», con siete puertas, en Inicio. Con un ajuste, la app abre en «A leer»: para quien todavía no lee los menús
 - ✅ A leer: letra por letra, en nueve lenguas; trazar, oír, leer y armar solo con las letras que ya llegaron

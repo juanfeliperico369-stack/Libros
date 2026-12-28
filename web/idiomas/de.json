@@ -846,7 +846,6 @@
 "<b>Idioma</b>": "<b>Sprache</b>",
 "Las voces «en línea» envían el texto a quien las hace. Las demás hablan sin salir del equipo.": "„Online“-Stimmen schicken den Text an ihren Hersteller. Die anderen sprechen, ohne das Gerät zu verlassen.",
 "<b>Voz</b>": "<b>Stimme</b>",
-"Este equipo no trae otras voces en español.": "Dieses Gerät hat keine weiteren spanischen Stimmen.",
 "No hay voces para este idioma.": "Für diese Sprache gibt es keine Stimmen.",
 "Se instalan en los ajustes de Android, en «Salida de texto a voz».": "Du installierst sie in den Android-Einstellungen unter „Sprachausgabe“.",
 "Prueba en Chrome, Edge o Safari, o instala una en tu sistema.": "Versuch es mit Chrome, Edge oder Safari oder installiere eine im System.",
@@ -4454,5 +4453,7 @@
 "Donde hay un punto, el equipo vibra.": "Wo ein Punkt ist, vibriert das Gerät.",
 "Donde hay un punto, suena.": "Wo ein Punkt ist, klingt es.",
 "Cierra los ojos y pasa el dedo despacio. {0}": "Schließ die Augen und streich langsam darüber. {0}",
-"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "Unter Android wird um Mitteilungen gebeten, um die Steuerung des Vorlesens bei ausgeschaltetem Bildschirm zu zeigen. Nach dem Mikrofon wird nur gefragt, wenn du diktieren oder dich aufnehmen willst, um deine Aussprache zu vergleichen. Diese Aufnahme wird nicht gespeichert und verlässt das Gerät nicht. Deine Dateien will die App nicht sehen: Es kommt nur die an, die du auswählst."
+"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "Unter Android wird um Mitteilungen gebeten, um die Steuerung des Vorlesens bei ausgeschaltetem Bildschirm zu zeigen. Nach dem Mikrofon wird nur gefragt, wenn du diktieren oder dich aufnehmen willst, um deine Aussprache zu vergleichen. Diese Aufnahme wird nicht gespeichert und verlässt das Gerät nicht. Deine Dateien will die App nicht sehen: Es kommt nur die an, die du auswählst.",
+"Este equipo no trae otras voces para este idioma.": "Dieses Gerät hat keine weiteren Stimmen für diese Sprache.",
+"Cómo se pronuncia cada idioma lo aprendió del Wikcionario (CC BY-SA 4.0), que reúne kaikki.org. En inglés, también de Misaki (Apache 2.0) y del diccionario CMU.": "Wie jede Sprache ausgesprochen wird, hat sie aus dem Wiktionary gelernt (CC BY-SA 4.0), gesammelt von kaikki.org. Für Englisch auch aus Misaki (Apache 2.0) und dem CMU-Wörterbuch."
 }
