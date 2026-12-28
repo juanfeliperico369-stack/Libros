@@ -8,7 +8,7 @@ import { abrirLibro } from './abrir.js';
 import { dibujoCuadros } from './cuadros.js';
 import { firmaY } from './ficha.js';
 import { abrirHermana } from './hermana.js';
-import { GENEROS, tituloO } from './obra.js';
+import { GENEROS, idT, nuevaObra, tituloO } from './obra.js';
 import { aEpub, cuerpoH, documentoO, ESTILO_X } from './exportar.js';
 import { ESTILO_LOMO, aprieta, cartaLimpia, deEnlace, enEnlace, firmarEpub, nacerFirma, selloDe, selloEpub, senasP, suelta, viajera } from './firmar.js';
 
@@ -79,6 +79,16 @@ export const vDeQuien = (l) => (l.pub ? `<section class="sello-p ${l.pub.b > 0 ?
 function hojaCarta(id) { const l = libroDe(id); const n = notasDe(id).length; KP.abrirHoja('Una carta', `<p>¿Qué te pasó leyéndola? Eso ayuda más que una nota del uno al diez.</p><textarea id="ca-x" rows="6" maxlength="4000" aria-label="Tu carta" placeholder="Dónde me reí, dónde me perdí, qué quiero saber todavía"></textarea><label>Firmas como<input id="ca-de" maxlength="80" value="${esc(S.ajustes.yo?.dicen || S.ajustes.yo?.nombre || '')}" placeholder="Opcional"></label>${n ? `<label class="fila"><span><b>Mandar también lo que subrayaste</b><small>${plural(n, 'cita', 'citas')}, con tus notas</small></span><input type="checkbox" role="switch" id="ca-no" checked></label>` : ''}<p class="acciones">${boton('ca-ya', 'Mandarla', { ico: 'compartir', clase: 'fuerte-b', d: { id } })}</p>${l.pub?.co ? '' : '<p class="nota">Quien la escribió no dejó contacto. Mándasela por donde te llegó la obra.</p>'}`); }
 async function mandaCarta(id) { const l = libroDe(id); const x = $('#ca-x').value.trim(); const no = $('#ca-no')?.checked ? notasDe(id).slice(0, 60).map((y) => [y.x.slice(0, 280), (y.n || '').slice(0, 600)]) : []; if (!x && !no.length) { $('#ca-x').focus(); return; } const c = { t: 'carta', id, ti: l.ti, de: $('#ca-de').value.trim(), x, l: no }; let u = `${WEB}#/carta/${await aprieta(c)}`; while (u.length > CABE && c.l.length) { c.l = c.l.slice(0, c.l.length >> 1); u = `${WEB}#/carta/${await aprieta(c)}`; } const t = `Leí «${l.ti}» y te escribí esto:`; const co = l.pub?.co || ''; KP.cerrarHoja(); if (/@/.test(co) && !/^https/.test(co) && u.length < 1800) { open(`mailto:${encodeURIComponent(co)}?subject=${encodeURIComponent(l.ti)}&body=${encodeURIComponent(`${t}\n${u}`)}`); return; } await manda(t, u); }
 export async function alAbrirCarta(s) { const v = $('#vista'); let c = null; try { c = cartaLimpia(await suelta(s, 1e6)); } catch { /* se dice abajo */ } LL.c = c; v.innerHTML = c ? `<h1>${c.de ? `Carta de ${esc(c.de)}` : 'Te escribieron'}</h1><p class="autor">Sobre «${esc(c.ti)}»</p>${c.x ? `<div class="carta-p">${c.x.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}${c.l.length ? `<section><h2>Lo que subrayó</h2>${c.l.map(([a, b]) => `<blockquote class="cita"><p>${esc(a)}</p>${b ? `<footer>${esc(b)}</footer>` : ''}</blockquote>`).join('')}</section>` : ''}<p class="acciones">${boton('ca-guarda', 'Guardarla en mis notas', { ico: 'nota', clase: 'fuerte-b' })}</p>` : '<h1>Esta carta llegó cortada</h1><p>A algunos chats no les caben los enlaces largos. Pide que te la manden por correo.</p>'; }
+/** Los recuerdos que llegan del baúl de Like Music, sin confiar en ellos: { t, p: [[parte, [párrafos]]] }. Pura. */
+export function recuerdosLimpios(o) {
+  const t = (v, m) => (typeof v === 'string' ? v.trim().slice(0, m) : ''); const p = (Array.isArray(o?.p) ? o.p : []).slice(0, 60).map((x) => ({ t: t(x?.[0], 120), ps: (Array.isArray(x?.[1]) ? x[1] : []).slice(0, 400).flatMap((y) => t(y, 2400).split(/\n+/)).filter(Boolean) })).filter((x) => x.ps.length);
+  return p.length ? { t: t(o.t, 200), p } : null;
+}
+export async function alAbrirRecuerdos(s) {
+  const v = $('#vista'); let c = null; try { c = recuerdosLimpios(await suelta(s, 1e6)); } catch { /* se dice abajo */ } LL.r = c;
+  v.innerHTML = c ? `<h1>${esc(c.t || 'Mi vida en canciones')}</h1><p class="autor">Vienen de tu baúl de Like Music. Aquí se vuelven unas memorias, para seguir escribiendo.</p><p class="acciones">${boton('re-empieza', 'Empezar a escribir', { ico: 'nota', clase: 'fuerte-b' })}</p>${c.p.map((x) => `<section><h2>${esc(x.t)}</h2><div class="carta-p">${x.ps.map((y) => `<p>${esc(y)}</p>`).join('')}</div></section>`).join('')}` : '<h1>Estos recuerdos llegaron cortados</h1><p>Vuelve a mandarlos desde el baúl de Like Music.</p>';
+}
+async function empezarMemorias() { const c = LL.r; if (!c) return; const o = nuevaObra('', 'memorias', UI, firmaY(S.ajustes.yo) || ''); o.ti = c.t; o.p = c.p.map((x) => ({ id: idT('p'), t: x.t, g: '¿Qué más había ese día?', f: '', ps: x.ps.map((y) => ({ id: idT('t'), x: y, s: [], h: [] })) })); await KP.guardarO(o, true); LL.r = null; KP.andar(`#/taller/${o.id}/hoja`); }
 /** ¿Lo que se escribió en el buscador es un enlace de estos? Devuelve la ruta. Pura. */
 export const rutaDeEnlace = (q) => q.match(/#(\/(?:obra|carta)\/[\w-]{20,})/)?.[0] || '';
 
@@ -86,7 +96,7 @@ export const HACE_PU = {
   'pu-abre': hojaPublicar, 'pu-canta': cantarP, 'pu-lleva': hojaLleva, 'pu-parte': (b) => copiaParte(+b.dataset.v), 'pu-li': (b) => { for (const n of b.parentNode.children) n.setAttribute('aria-checked', n === b); }, 'pu-ya': publicar, 'pu-manda': () => manda(`«${tituloO(KP.obraDe(LL.o))}»`, LL.u), 'pu-copia': () => copia(LL.u), 'pu-lee': leerP,
   'pu-epub': async () => { const o = KP.obraDe(LL.o); const k = await miFirma(); const m = await senasDe(o, k); const e = aEpub(documentoO(o), m.id); await KP.bajar(`${KP.nombreA(o)}.epub`, k ? await firmarEpub(e, m, k) : e); },
   'pu-estante': async () => { const k = await miFirma(); const l = []; for (const o of publicadasP()) { const d = documentoO(o); const s = await enEnlace(await senasDe(o, k), d, k); l.push([o, d, s.length < 2e5 ? `${WEB}#/obra/${s}` : '']); } await KP.bajar(`${llano('Estantería').replace(/\W+/g, '-')}.html`, new Blob([aEstanteria(l, l[0]?.[0].au || '')], { type: 'text/html' })); },
-  'pu-carta': (b) => hojaCarta(b.dataset.id), 'ca-ya': (b) => mandaCarta(b.dataset.id), 'ca-guarda': async () => { const { c } = LL; await KP.nota([`${c.de || '—'}: ${c.ti}`, c.x, ...c.l.map(([a, b]) => `«${a}»${b ? `\n${b}` : ''}`)].filter(Boolean).join('\n\n')); },
+  'pu-carta': (b) => hojaCarta(b.dataset.id), 'ca-ya': (b) => mandaCarta(b.dataset.id), 're-empieza': empezarMemorias, 'ca-guarda': async () => { const { c } = LL; await KP.nota([`${c.de || '—'}: ${c.ti}`, c.x, ...c.l.map(([a, b]) => `«${a}»${b ? `\n${b}` : ''}`)].filter(Boolean).join('\n\n')); },
 };
 /** k: abrirHoja, cerrarHoja, avisar, andar, pintar, bajar, guardarO, obraT, obraDe, obras, nombreA y nota. */
 export const iniciarPublica = (k) => { KP = k; };
