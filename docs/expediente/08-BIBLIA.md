@@ -1,5 +1,5 @@
 # Biblia de Like Book
-*Toda la historia del proyecto hasta la versión 1.30.0, 28 de diciembre de 2026. Para saber qué es, por qué es así y dónde está cada cosa. El día a día está en la bitácora.*
+*Toda la historia del proyecto hasta la versión 1.31.0, 28 de diciembre de 2026. Para saber qué es, por qué es así y dónde está cada cosa. El día a día está en la bitácora.*
 
 ## 1. Qué es
 Una app para leer y escribir. Abres tu libro y la app te lo prepara: dónde pasa, cómo suena, qué luz tiene y cómo lo necesitas tú. Si lo que traes es una idea, el taller te hace preguntas hasta que la historia salga.
@@ -79,6 +79,7 @@ La historia completa está en `01-HISTORIA.md`. La compañía vive en `web/js/co
 | 1.28 | 28 dic | Leer lo que está en papel |
 | 1.29 | 28 dic | Quién es quién y ¿en qué iba? |
 | 1.30 | 28 dic | Memorias desde el baúl de Like Music |
+| 1.31 | 28 dic | PDF de dos y tres columnas en su orden, con las notas al pie aparte |
 
 ## 8. Decisiones que explican lo raro
 - **El repositorio y la dirección se llaman `Libros`** aunque la app sea Like Book: cambiarlos rompería los enlaces.

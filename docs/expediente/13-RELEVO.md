@@ -1,5 +1,5 @@
 # Informe de relevo · Like Book
-*28 de diciembre de 2026 · versión 1.30.0*
+*28 de diciembre de 2026 · versión 1.31.0*
 
 ## El prompt
 Se copia tal cual en una sesión nueva:
@@ -24,7 +24,7 @@ Se copia tal cual en una sesión nueva:
 | Se arma con | `tools/construir.mjs`, en el orden de `ORDEN` |
 | Android | `android/`. Se firma fuera del repositorio (documento privado 07) |
 | Textos en nueve idiomas | `web/idiomas/` |
-| Pruebas | `pruebas/unidad.mjs`, 127 |
+| Pruebas | `pruebas/unidad.mjs`, 132 |
 | Publicación | `.github/workflows/pruebas.yml`: al unir a `main`, la web queda al día sola |
 
 ## Las trampas que ya costaron tiempo

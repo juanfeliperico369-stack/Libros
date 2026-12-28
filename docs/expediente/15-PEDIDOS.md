@@ -1,5 +1,5 @@
 # Todo lo que pediste y cómo va · Like Book
-*28 de diciembre de 2026 · versión 1.30.0. ✅ hecho · 🔄 hecho en código, falta confirmarlo afuera · ⏳ pendiente · ⏹ descartado, con su razón. El detalle con archivos está en `docs/PLAN-VIVO.md`.*
+*28 de diciembre de 2026 · versión 1.31.0. ✅ hecho · 🔄 hecho en código, falta confirmarlo afuera · ⏳ pendiente · ⏹ descartado, con su razón. El detalle con archivos está en `docs/PLAN-VIVO.md`.*
 
 | Pedido | Estado | Dónde |
 |---|---|---|

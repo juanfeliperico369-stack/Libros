@@ -1,5 +1,5 @@
 # Prompt para la auditoría total · Like Book
-*28 de diciembre de 2026 · versión 1.30.0. Se copia entero, desde «Eres» hasta el final, en una sesión nueva de otra IA que tenga acceso al repositorio.*
+*28 de diciembre de 2026 · versión 1.31.0. Se copia entero, desde «Eres» hasta el final, en una sesión nueva de otra IA que tenga acceso al repositorio.*
 
 > **Para el autor.** Una sesión por app: así ninguna queda a medias. Si le adjuntas el expediente privado en ZIP, también revisa el negocio y los derechos. **No le adjuntes la carpeta de llaves.** Al terminar, dile a la sesión de siempre: «lee `docs/auditorias/` y arregla lo que encontraron».
 

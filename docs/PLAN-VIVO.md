@@ -6,6 +6,12 @@ Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 - ⏳ Que otra IA audite y deje sus notas en `docs/auditorias/`
 - ⏳ Negocio y simulación definitivos · ⏳ Mudanza a un repositorio privado
 
+## 1.31 · PDF de varias columnas
+- ✅ Halla las columnas por el dibujo de la hoja, no por el orden del archivo (`canales`, `renglones` en `pdf.js`). Si el archivo ya venía en orden, se respeta
+- ✅ Notas al pie y rótulos de figuras salen al terminar el párrafo, no en la mitad
+- ✅ Medido con tres artículos de dos columnas escritos renglón por renglón: el texto en orden pasa de 47 a 57 % a 89 a 92 %. Con cuatro de una columna, el resultado es idéntico al de antes
+- ⏳ Fórmulas y tablas como tales · ⏳ Con más revistas y periódicos en español
+
 ## 1.0 · Tu libro, preparado
 - ✅ Abrir EPUB, PDF con texto, Word, HTML y texto, con mensajes claros para los que no se pueden (con candado, Kindle, Word antiguo)
 - ✅ Estante de lomos y de carátulas; carátula tallada para el libro que no trae
@@ -228,7 +234,7 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro
 
 ## 1.3 · Documentos
-- ✅ 1.28.0 · PDF escaneado y fotos de páginas (fase 27) · ⏳ PDF con letras en dos columnas difíciles
+- ✅ 1.28.0 · PDF escaneado y fotos de páginas (fase 27) · ✅ 1.31.0 · PDF con letras en dos y tres columnas · ⏳ Fórmulas y tablas de un PDF
 - ✅ 1.4.0 · Llevarse las citas en un archivo de texto, por libro y capítulo
 - ⏳ Estudiar: resumir a mano
 
