@@ -1,7 +1,7 @@
 // Un código QR hecho aquí mismo, para que nadie tenga que mandar el enlace a otra página a que se lo dibuje. Todo es puro.
-const TOTAL_Q = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346]; // palabras por versión
-const POR_BLOQUE = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26]; const BLOQUES = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5]; // corrección de nivel M: aguanta 15 % dañado
-const CENTROS = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+const TOTAL_Q = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346, 404, 466, 532, 581, 655, 733, 815, 901, 991, 1085]; // palabras por versión
+const POR_BLOQUE = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26]; const BLOQUES = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16]; // corrección de nivel M: aguanta 15 % dañado
+const CENTROS = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]];
 const EXP_Q = new Uint8Array(512); const LOG_Q = new Uint8Array(256); for (let i = 0, x = 1; i < 255; i++) { EXP_Q[i] = EXP_Q[i + 255] = x; LOG_Q[x] = i; x = x & 128 ? (x << 1) ^ 285 : x << 1; }
 const porQ = (a, b) => (a && b ? EXP_Q[LOG_Q[a] + LOG_Q[b]] : 0);
 /** Las palabras de corrección (Reed-Solomon) de un bloque. */
@@ -9,7 +9,7 @@ function correccionQ(d, n) { let g = [1]; for (let i = 0; i < n; i++) { const h 
 const MASCARAS = [(y, x) => (y + x) % 2, (y) => y % 2, (y, x) => x % 3, (y, x) => (y + x) % 3, (y, x) => ((y >> 1) + Math.floor(x / 3)) % 2, (y, x) => ((y * x) % 2) + ((y * x) % 3), (y, x) => (((y * x) % 2) + ((y * x) % 3)) % 2, (y, x) => (((y + x) % 2) + ((y * x) % 3)) % 2];
 /** @returns {boolean[][]} la cuadrícula, sin margen. */
 export function cuadrosDe(texto) {
-  const b = [...new TextEncoder().encode(texto)]; let v = 1; const caben = (w) => TOTAL_Q[w] - POR_BLOQUE[w] * BLOQUES[w]; while (v <= 10 && b.length + (v > 9 ? 3 : 2) > caben(v)) v++; if (v > 10) throw new Error('Texto muy largo para el código.');
+  const b = [...new TextEncoder().encode(texto)]; let v = 1; const caben = (w) => TOTAL_Q[w] - POR_BLOQUE[w] * BLOQUES[w]; while (v <= 20 && b.length + (v > 9 ? 3 : 2) > caben(v)) v++; if (v > 20) throw new Error('Texto muy largo para el código.');
   const bits = []; const mete = (n, k) => { for (let i = k - 1; i >= 0; i--) bits.push((n >> i) & 1); }; mete(4, 4); mete(b.length, v > 9 ? 16 : 8); for (const x of b) mete(x, 8); const cupo = caben(v); mete(0, Math.min(4, cupo * 8 - bits.length)); while (bits.length % 8) bits.push(0);
   const d = []; for (let i = 0; i < bits.length; i += 8) d.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let i = 0; d.length < cupo; i++) d.push(i % 2 ? 17 : 236);
   const nb = BLOQUES[v]; const corto = Math.floor(cupo / nb); const largos = cupo % nb; const bl = []; let p = 0; for (let i = 0; i < nb; i++) { const l = corto + (i >= nb - largos ? 1 : 0); bl.push(d.slice(p, p + l)); p += l; } const ec = bl.map((x) => correccionQ(x, POR_BLOQUE[v])); const todo = []; for (let i = 0; i <= corto; i++) for (const x of bl) if (i < x.length) todo.push(x[i]); for (let i = 0; i < POR_BLOQUE[v]; i++) for (const x of ec) todo.push(x[i]);
