@@ -121,6 +121,13 @@ export const elDeAhora = () => recientes().find((l) => l.t && !l.fin);
 function aLeer() { const l = elDeAhora(); return `<p class="acciones"><a class="boton fuerte-b" href="${l ? `#/leer/${l.id}` : '#/biblioteca'}">${ICO.libro}<span>${l ? 'Seguir leyendo' : 'Escoger un libro'}</span></a></p>`; }
 /** Todo lo que se puede hacer. [ícono, nombre, qué es, ruta o @acción, otras palabras, 1 si necesita un libro empezado]. */
 export const FUNCIONES_L = [
+  ['libro', 'Aprender a leer', 'Desde la primera letra, con voz y dibujos', '#/aprender/leer', 'leer niños letras sílabas cartilla abecedario alfabeto analfabeto alfabetizar'],
+  ['lenguas', 'Un idioma desde cero', 'Palabras con dibujo que vuelven justo antes de olvidarse', '#/aprender/idiomas', 'idioma idiomas inglés francés alemán italiano portugués vocabulario aprender estudiar'],
+  ['voz', 'Aprender a pronunciar', 'Oír la diferencia entre dos sonidos y grabarte', '#/aprender/sonidos', 'pronunciación pronunciar acento sonidos fonética grabarme'],
+  ['marca', 'Braille', 'Leerlo, escribirlo, tocarlo y pasar un texto a celdas', '#/aprender/braille', 'braille ciego ciega puntos regleta perkins accesibilidad'],
+  ['marca', 'Lengua de señas', 'De qué está hecha una seña, dónde verlas y cómo no olvidarlas', '#/aprender/senas', 'señas sordo sorda signos lsc lse asl accesibilidad'],
+  ['nota', 'Aprender a programar', 'Escribir código, correrlo aquí mismo y entender qué falló', '#/aprender/codigo', 'código programar programación python html javascript arduino software hardware laboratorio errores'],
+  ['nota', 'Pedir bien las cosas', 'Una forma guiada para una IA, una app, un aparato o un texto', '#/aprender/pedir', 'prompt prompts pedir ia inteligencia artificial estructura plan idea app aparato'],
   ['reloj', 'Leer con ganas', 'Un plan a tu medida, cuánto te va a durar el libro y tres comienzos a ciegas', '#/rumbo', 'plan rutina hábito meta concentración atención enfocarme constancia preguntas examen trivia recordatorio terminar cuánto'],
   ['mas', 'Traer un libro', 'EPUB, PDF, Word, Markdown o texto', '@abrir', 'agregar abrir archivo epub pdf word docx importar subir'],
   ['mas', 'Traer una página web', 'Un artículo o un blog, limpio de menús y avisos, para leer u oír sin internet', '#/traer', 'página web artículo enlace link url blog noticia guardar para después pocket importar internet mhtml html pegar'],

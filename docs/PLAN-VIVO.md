@@ -234,3 +234,15 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 ## 1.25 · El puente para cantar
 - ✅ «Cantarla en Like Music»: una canción o un poema del taller pasa con sus estrofas y su coro, sin copiar ni pegar; allá sale sobre un ritmo, una canción o a capela, y se graba
 - ✅ En Infinite Tree, una canción dice quién hizo la letra y la música, quién más la grabó y qué ediciones tiene
+
+## 1.26 · Aprender (fase 24)
+- ✅ «Aprender», con siete puertas, en Inicio. Con un ajuste, la app abre en «A leer»: para quien todavía no lee los menús
+- ✅ A leer: letra por letra, en nueve lenguas; trazar, oír, leer y armar solo con las letras que ya llegaron
+- ✅ Un idioma: 69 palabras con dibujo que vuelven antes de olvidarse, 16 frases del primer día y el puente a «Un idioma, cantando»
+- ✅ A pronunciar: pares que solo cambian en un sonido, cómo poner la boca, y grabarse para comparar (no se guarda)
+- ✅ Braille: letras, práctica con teclado Perkins, texto a celdas en español, inglés y portugués, archivo para impresora y vista para regleta
+- ✅ Señas: de qué está hecha una seña, diccionarios hechos con personas sordas y notas propias. ⏹ No se dibujan manos: sin fuente revisada, enseñarían otra palabra
+- ✅ Código: 16 retos, laboratorio de Python con una placa de mentira, páginas web en una caja cerrada y errores explicados en cristiano
+- ✅ A pedir bien: formas guiadas para una IA, una imagen, una app, un aparato o un texto
+- ⏳ Que lo prueben una persona que esté aprendiendo a leer, una que lea Braille y una persona sorda
+- ⏳ Voces en un celular de verdad: sin voz, los ejercicios de oír no salen y la app lo dice

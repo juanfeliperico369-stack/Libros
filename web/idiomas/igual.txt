@@ -444,3 +444,32 @@ AniList
 DOI <b>{0}</b> {1}
 cantar/{0}
 MusicBrainz
+ acierto
+Braille
+ espejo
+Handspeak
+Elix
+Signbank
+Spread the Sign
+Aa</b>
+Hé</b>
+rr</b>
+ si
+Scratch
+Hedy
+Thonny
+Python Tutor
+Exercism
+Wokwi
+MakeCode
+Arduino
+Godot
+Python
+ fuerte-b
+Backspace
+que quien contexto ejemplo limites salida comprobar
+que estilo contexto limites salida
+que quien datos pasos limites comprobar
+que piezas datos pasos limites comprobar
+que quien pasos ejemplo limites salida
+
