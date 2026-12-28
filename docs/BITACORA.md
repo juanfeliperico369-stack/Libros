@@ -97,3 +97,4 @@
   - Las caras del `Quijote` bajaron de 460 a unos 160 milisegundos.
 - **28-dic-2026 · Claude · 1.30.0.** Fase 30: los recuerdos del baúl de Like Music se abren como unas memorias, y la silueta de un personaje se puede cambiar. 127 pruebas; en Chromium, con un enlace de verdad y uno roto.
 - **28-dic-2026 · Claude · Expediente.** Diecisiete documentos del proyecto, prompt de auditoría total y página oficial en `oficial/`: un cuento propio que cambia de grabado, papel y luz al pasar la hoja, con cuatro maneras de leerlo. Es un solo archivo, sin nada de afuera, en español y en inglés. La app no cambia de versión.
+- **28-dic-2026 · Claude · 1.31.0.** PDF de dos y tres columnas: se leen una después de la otra aunque el archivo venga escrito renglón por renglón. Las notas al pie y los rótulos esperan a que termine el párrafo. 131 pruebas. Medido contra el texto de `pdftotext`, que no es perfecto, con ocho artículos de arXiv que no se guardan en el repositorio.

@@ -368,3 +368,17 @@ test('recuerdos: lo que llega del baúl de Like Music se limpia, y la silueta se
   const { recuerdosLimpios } = await import('../web/js/publica.js'); assert.equal(recuerdosLimpios(null), null); assert.equal(recuerdosLimpios({ t: 'x', p: [['a', [' ', 5]]] }), null); assert.deepEqual(recuerdosLimpios({ t: ' Mi vida ', z: 1, p: [['Años 1990', ['«La Piragua». 1998', 'uno\ndos']], 7, ['b', 'c']] }), { t: 'Mi vida', p: [{ t: 'Años 1990', ps: ['«La Piragua». 1998', 'uno', 'dos'] }] });
   const { reparteS } = await import('../web/js/siluetas.js'); const caps = [{ t: '', b: [{ x: 'Lucero habló con Tomás. Tomás se rió y Lucero también.' }] }]; const gente = [{ k: 'lucero', n: 'Lucero', c: 2, v: 0, p: [0, 0], otros: [] }]; const con = (d) => reparteS({ id: 'x', l: 'es', gente: d ? { lucero: { d } } : {} }, caps, { gente }, [Infinity, 0]).cara('lucero').ella; assert.deepEqual([con('a'), con('o')], [true, false]);
 });
+
+// ---- PDF de varias columnas ----
+{
+  const { aParrafos: ap, canales, renglones: ren } = await import('../web/js/pdf.js');
+  const z = (x, y, s, w, t = 10) => ({ x, y, w: w ?? s.length * 4.8, t, s }); const frase = (k, i) => `${k}${i} va contando despacio lo que pasó ese día en la ${i % 6 === 5 ? 'isla.' : 'isla'}`; const largo = 230;
+  const dos = (n = 24) => { const r = [z(150, 740, 'El faro y la marea', 280, 18)]; for (let i = 0; i < n; i++) r.push(z(50, 700 - i * 12, frase('uno', i), largo), z(300, 700 - i * 12 - 3, frase('dos', i), largo)); return r; };
+  test('PDF: dos columnas escritas renglón por renglón se leen una después de la otra', () => { const s = ren(dos()).map((l) => l.s); assert.equal(s[0], 'El faro y la marea'); assert.ok(s[1].startsWith('uno0') && s[24].startsWith('uno23') && s[25].startsWith('dos0') && s[48].startsWith('dos23'), s.slice(0, 4).join(' | ')); });
+  test('PDF: una franja que cruza la hoja separa lo de arriba y lo de abajo', () => { const h = dos(20).map((q) => (q.y < 580 && q.t === 10 ? { ...q, y: q.y - 40 } : q)); h.push(z(50, 572, 'Lo que sigue lo escribió otra persona muchos años después, y por eso la voz cambia tanto', 480)); const s = ren(h).map((l) => l.s.split(' ')[0]); const k = s.indexOf('Lo'); assert.ok(s.indexOf('dos9') < k && s.indexOf('uno12') > k && s.indexOf('dos12') > s.indexOf('uno19'), s.join(' ')); });
+  test('PDF: una nota al pie y un rótulo no parten el párrafo', () => { const h = dos(24).map((q) => (q.s.startsWith('uno23') ? { ...q, s: 'uno23 y entonces la tarde se volvió noc-' } : q.s.startsWith('dos0 ') ? { ...q, s: 'he sobre toda la bahía de Punta Brava' } : q)); h.push(z(50, 395, '1 La nota va en letra más pequeña que el resto', 200, 7.5)); const b = ap([ren(h)]); assert.ok(b.some((x) => x.x.includes('se volvió noche sobre toda la bahía')), JSON.stringify(b.map((x) => x.x))); assert.ok(b.some((x) => x.x.startsWith('1 La nota'))); });
+  test('PDF: ni una tabla, ni el teatro, ni una sola columna se toman por columnas', () => {
+    const tabla = []; const teatro = []; const sola = []; for (let i = 0; i < 24; i++) { const y = 700 - i * 12; for (const x of [50, 170, 290, 410]) tabla.push(z(x, y, `dato ${i}`, 40)); teatro.push(z(50, y, i % 2 ? 'ISIDORA' : 'TOMÁS', 45), z(150, y, frase('dice', i), 330)); sola.push(z(50, y, frase('todo', i), 480)); }
+    for (const h of [tabla, teatro, sola]) { const l = ren(h); assert.ok(l.every((x) => x.col === undefined)); if (h !== tabla) assert.equal(l.length, 24); } assert.deepEqual(canales([]), []);
+  });
+}

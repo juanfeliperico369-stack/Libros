@@ -1,4 +1,4 @@
-# Relevo de Like Book (28-dic-2026, versión 1.30.0)
+# Relevo de Like Book (28-dic-2026, versión 1.31.0)
 
 > **Expediente (28-dic):** los diecisiete documentos están en `docs/expediente/`; los de negocio y derechos, en `privado/`, que no se sube. La página oficial es `web/oficial/` y la arma `tools/oficial.mjs`. **Lo que sigue, en orden:** otra IA audita (`06-PROMPT-DE-AUDITORIA.md`) y deja sus notas en `docs/auditorias/` · se arreglan · se cierra el plan de negocio · se muda lo privado a un repositorio privado.
 
