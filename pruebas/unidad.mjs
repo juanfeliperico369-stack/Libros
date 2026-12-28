@@ -382,3 +382,4 @@ test('recuerdos: lo que llega del baúl de Like Music se limpia, y la silueta se
     for (const h of [tabla, teatro, sola]) { const l = ren(h); assert.ok(l.every((x) => x.col === undefined)); if (h !== tabla) assert.equal(l.length, 24); } assert.deepEqual(canales([]), []);
   });
 }
+test('un PDF sin título toma el suyo de la primera hoja solo si el archivo se llama con un código', async () => { const { tituloPdf } = await import('../web/js/abrir.js'); const b = [{ k: 'p', x: 'Revista 12' }, { k: 'h', x: 'La luz de los faros viejos' }]; assert.equal(tituloPdf('', '1810.04805.pdf', b), 'La luz de los faros viejos'); assert.equal(tituloPdf('Microsoft Word - x.doc', 'descarga (3).pdf', b), 'La luz de los faros viejos'); assert.equal(tituloPdf('', 'Cien faros.pdf', b), ''); assert.equal(tituloPdf('Faros', '12.pdf', b), 'Faros'); assert.equal(tituloPdf('', '12.pdf', [{ k: 'h', x: 'Capítulo primero' }]), ''); });

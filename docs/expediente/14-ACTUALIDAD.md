@@ -3,7 +3,7 @@
 
 ## En cinco renglones
 1. **Está publicada y funciona:** [la web](https://juanfeliperico369-stack.github.io/Libros/) y una APK firmada para Android.
-2. **Las treinta fases del plan están hechas en código,** con 131 pruebas automáticas en verde.
+2. **Las treinta fases del plan están hechas en código,** con 132 pruebas automáticas en verde.
 3. **Casi nada se ha medido en aparatos reales.** Es la deuda más grande.
 4. **Nadie la ha auditado de afuera.** Es lo que sigue.
 5. **No está en ninguna tienda.**
@@ -12,8 +12,8 @@
 | Qué | Cuánto |
 |---|---|
 | Nació | 26 de diciembre de 2026 |
-| Cambios guardados en la historia | 93 |
-| Archivos de código web | 101, con 7.908 renglones |
+| Cambios guardados en la historia | 96 |
+| Archivos de código web | 101, con 7.913 renglones |
 | Código de Android | 743 renglones |
 | Idiomas de la interfaz | 9 |
 | Peso de la APK | 1,5 MB |

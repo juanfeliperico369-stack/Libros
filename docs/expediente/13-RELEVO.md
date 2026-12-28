@@ -24,7 +24,7 @@ Se copia tal cual en una sesión nueva:
 | Se arma con | `tools/construir.mjs`, en el orden de `ORDEN` |
 | Android | `android/`. Se firma fuera del repositorio (documento privado 07) |
 | Textos en nueve idiomas | `web/idiomas/` |
-| Pruebas | `pruebas/unidad.mjs`, 131 |
+| Pruebas | `pruebas/unidad.mjs`, 132 |
 | Publicación | `.github/workflows/pruebas.yml`: al unir a `main`, la web queda al día sola |
 
 ## Las trampas que ya costaron tiempo
