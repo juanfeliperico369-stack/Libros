@@ -286,7 +286,7 @@ const VIEJAS = {
   nl: { zoo: 'zo', eene: 'een', geene: 'geen', mensch: 'mens', menschen: 'mensen', wenschen: 'wensen', visch: 'vis', mijne: 'mijn', zijne: 'zijn', hare: 'haar', uwe: 'uw', den: 'de', dien: 'die', oogenblik: 'ogenblik', gelooven: 'geloven' },
 };
 /** Lo que se escribía de otra manera, como se escribe hoy, solo para que la máquina entienda. La hoja no cambia. Pura. */
-export function deHoy(l, x) {
+export function deHoyT(l, x) {
   let t = VIEJAS[l] ? cambiaP(l === 'en' ? x.replace(/(?<!\p{L})['’](tis|twas|twere|twill)(?!\p{L})/giu, (m, w) => (/^[tT]/.test(w) && w[0] === 'T' ? `It ${{ tis: 'is', twas: 'was', twere: 'were', twill: 'will' }[w.toLowerCase()]}` : `it ${{ tis: 'is', twas: 'was', twere: 'were', twill: 'will' }[w]}`)) : l === 'it' ? x.replace(/(?<!\p{L})[’']l(?!\p{L})/gu, 'il').replace(/\b(ne|de|a|da|su|co) (la|le|lo|li|gli)\b/g, (m, a, b) => a + (/^g?li$/.test(b) ? 'gli' : `l${b}`)) : x, VIEJAS[l]) : x;
   if (l === 'en') t = t.replace(/(?<!\p{L})([a-z]{3,}?)eth(?!\p{L})/gu, (w, r) => (/^(te|be?ne|twenti|thirti|fifti)$/.test(r) || w === 'teeth' ? w : r + (/([vczsg]|om|[^e]ak|ov)$/.test(r) ? 'es' : 's')));
   if (l === 'pt') { t = t.replace(/(?<!\p{L})([dn])['’](?=um|ell|est|ess|iss|ist|aqu|ahi|onde|outr)/giu, '$1'); t = t.replace(/[\p{L}]+/gu, (w, i) => { if (i && /^\p{Lu}/u.test(w)) return w; const y = w.replace(/ph/g, 'f').replace(/th/g, 't').replace(/([^aeiou]|^)rh/g, '$1r').replace(/chr/g, 'cr').replace(/(bb|cc|dd|ff|gg|ll|mm|nn|pp|tt)/g, (z) => z[0]).replace(/^sc(?=[ei])/, 'c').replace(/ah(?=[ií])/g, 'a').replace(/aes$/, 'ais').replace(/(?<=\p{L})y(?=\p{L})/gu, 'i'); return y; }); }
@@ -353,7 +353,7 @@ export const enOtrasTierras = (w) => { const q = w.toLowerCase(); return VARIAS.
 
 // ---- ¿Se puede confiar? ----
 /** Señales de que una traducción salió mal: '' si no hay ninguna. Pura. */
-export function dudosa(a, b) {
+export function dudosaT(a, b) {
   const n = (s) => (s.match(/\d+/g) || []).map(Number).sort((x, y) => x - y).join(); if (!b.trim()) return 'vacía'; if (a.length > 40 && (b.length / a.length < 0.42 || b.length / a.length > 2.3)) return 'largo'; if (n(a) !== n(b) && /\d/.test(a)) return 'cifras';
   const p = b.toLowerCase().match(/[\p{L}]+/gu) || []; const v = new Map(); for (let i = 0; i + 2 < p.length; i++) { const k = p.slice(i, i + 3).join(' '); v.set(k, (v.get(k) || 0) + 1); } const orig = a.toLowerCase().match(/[\p{L}]+/gu) || []; if ([...v].some(([k, c]) => c > 2 && c > orig.join(' ').split(k.split(' ')[0]).length)) return 'repite';
   const s = new Set(a.match(/(?<!\p{L})\p{Ll}{6,}(?!\p{L})/gu) || []); const q = b.match(/(?<!\p{L})\p{Ll}{6,}(?!\p{L})/gu) || []; return q.length > 3 && q.filter((w) => s.has(w) && !/(al|or|ar|ble|ista|ico|ica)$/.test(w)).length / q.length > 0.4 ? 'sin traducir' : '';

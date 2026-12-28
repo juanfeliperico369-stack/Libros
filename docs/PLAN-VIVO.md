@@ -230,3 +230,7 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 ## Descartado
 - ⏹ Rachas que se pierden y lectura en ráfaga. ⏳ Los planes y rutinas sí van: los pidió el autor el 28-dic (fase 20)
 - ⏹ Marco HTML del libro dentro de la app: el contenido nunca llega como HTML a la pantalla
+
+## 1.25 · El puente para cantar
+- ✅ «Cantarla en Like Music»: una canción o un poema del taller pasa con sus estrofas y su coro, sin copiar ni pegar; allá sale sobre un ritmo, una canción o a capela, y se graba
+- ✅ En Infinite Tree, una canción dice quién hizo la letra y la música, quién más la grabó y qué ediciones tiene

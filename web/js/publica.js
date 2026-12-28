@@ -7,6 +7,7 @@ import { boton, cubierta } from './vistas.js';
 import { abrirLibro } from './abrir.js';
 import { dibujoCuadros } from './cuadros.js';
 import { firmaY } from './ficha.js';
+import { abrirHermana } from './hermana.js';
 import { GENEROS, tituloO } from './obra.js';
 import { aEpub, cuerpoH, documentoO, ESTILO_X } from './exportar.js';
 import { ESTILO_LOMO, aprieta, cartaLimpia, deEnlace, enEnlace, firmarEpub, nacerFirma, selloDe, selloEpub, senasP, suelta, viajera } from './firmar.js';
@@ -20,7 +21,11 @@ async function miFirma(nace = true) { if (FIR) return FIR; FIR = await db.leer('
 export const firmaGuardada = () => miFirma(false); export async function traerFirma(k) { if (k?.x && k.y && k.d && !await miFirma(false)) { FIR = { x: String(k.x), y: String(k.y), d: String(k.d) }; await db.guardar('varios', FIR, 'firma'); } }
 
 // ---- Quien publica ----
-export const vPublicarO = (o) => (ES_TV ? '' : `<section class="publica-p"><h2>Publicarla</h2><p>Sale con tu firma, sin cuenta y gratis. La obra viaja completa dentro de un enlace o de un archivo: no queda guardada en ningún servidor.</p><p class="acciones">${boton('pu-abre', o.pu ? 'Publicar otra vez' : 'Publicar', { ico: 'compartir', clase: 'fuerte-b' })}${boton('pu-lleva', 'Llevarla a otra plataforma')}<a class="boton" href="#/taller/estanteria"><span>Mi estantería</span></a></p>${o.pu ? `<p class="nota">Va en la versión ${o.pu.n}, del ${diaP(o.pu.fe)}.</p>` : ''}</section>`);
+const VERSO_P = ['cancion', 'poema'];
+/** Una letra como la espera el karaoke de Like Music: una estrofa por parte y el coro con su rótulo. partes: [{ t, ps: [textos] }]. Pura. */
+export const letraP = (partes) => partes.map(({ t, ps }) => { const x = ps.join(ps.some((y) => y.includes('\n')) ? '\n\n' : '\n').trim(); return x && `${/coro|estribillo|chorus|refr/i.test(t || '') ? '[Coro]\n' : ''}${x}`; }).filter(Boolean).join('\n\n');
+async function cantarP() { const o = KP.obraT(); const x = letraP(documentoO(o).partes); if (!x) return KP.avisar('Escribe la letra primero.'); const k = await aprieta({ t: tituloO(o), x: x.slice(0, 20000) }); return k.length > 60000 ? KP.avisar('Es muy larga para mandarla de una vez.') : abrirHermana(`cantar/${k}`); }
+export const vPublicarO = (o) => (ES_TV ? '' : `<section class="publica-p"><h2>Publicarla</h2><p>Sale con tu firma, sin cuenta y gratis. La obra viaja completa dentro de un enlace o de un archivo: no queda guardada en ningún servidor.</p><p class="acciones">${boton('pu-abre', o.pu ? 'Publicar otra vez' : 'Publicar', { ico: 'compartir', clase: 'fuerte-b' })}${VERSO_P.includes(o.ge) ? boton('pu-canta', 'Cantarla en Like Music') : ''}${boton('pu-lleva', 'Llevarla a otra plataforma')}<a class="boton" href="#/taller/estanteria"><span>Mi estantería</span></a></p>${o.pu ? `<p class="nota">Va en la versión ${o.pu.n}, del ${diaP(o.pu.fe)}.</p>` : ''}</section>`);
 function hojaPublicar() { const o = KP.obraT(); const p = o.pu || {}; const li = p.li || 'todos'; KP.abrirHoja('Publicar', `<label>Firmas como<input id="pu-au" maxlength="200" value="${esc(o.au || firmaY(S.ajustes.yo))}" placeholder="Tu nombre o un seudónimo"></label><h3>Qué pueden hacer con ella</h3><div class="que-n" role="radiogroup" aria-label="Qué pueden hacer con ella">${PERMISOS.map(([k, n, d]) => `<button type="button" role="radio" aria-checked="${k === li}" data-a="pu-li" data-v="${k}"><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div><details class="masaj"><summary>Un aviso o un contacto</summary><label>Aviso para quien lee<input id="pu-av" maxlength="300" value="${esc(p.av || '')}" placeholder="Opcional. Lo decides tú"></label><label>Dónde escribirte<input id="pu-co" maxlength="200" value="${esc(p.co || '')}" placeholder="Un correo o una página. Lo ve quien la reciba"></label></details><p class="acciones">${boton('pu-ya', 'Publicar', { ico: 'compartir', clase: 'fuerte-b' })}</p>`); }
 const huellaP = (d) => { let h = 5381; const s = JSON.stringify(viajera(d, true)); for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 async function publicar() {
@@ -78,7 +83,7 @@ export async function alAbrirCarta(s) { const v = $('#vista'); let c = null; try
 export const rutaDeEnlace = (q) => q.match(/#(\/(?:obra|carta)\/[\w-]{20,})/)?.[0] || '';
 
 export const HACE_PU = {
-  'pu-abre': hojaPublicar, 'pu-lleva': hojaLleva, 'pu-parte': (b) => copiaParte(+b.dataset.v), 'pu-li': (b) => { for (const n of b.parentNode.children) n.setAttribute('aria-checked', n === b); }, 'pu-ya': publicar, 'pu-manda': () => manda(`«${tituloO(KP.obraDe(LL.o))}»`, LL.u), 'pu-copia': () => copia(LL.u), 'pu-lee': leerP,
+  'pu-abre': hojaPublicar, 'pu-canta': cantarP, 'pu-lleva': hojaLleva, 'pu-parte': (b) => copiaParte(+b.dataset.v), 'pu-li': (b) => { for (const n of b.parentNode.children) n.setAttribute('aria-checked', n === b); }, 'pu-ya': publicar, 'pu-manda': () => manda(`«${tituloO(KP.obraDe(LL.o))}»`, LL.u), 'pu-copia': () => copia(LL.u), 'pu-lee': leerP,
   'pu-epub': async () => { const o = KP.obraDe(LL.o); const k = await miFirma(); const m = await senasDe(o, k); const e = aEpub(documentoO(o), m.id); await KP.bajar(`${KP.nombreA(o)}.epub`, k ? await firmarEpub(e, m, k) : e); },
   'pu-estante': async () => { const k = await miFirma(); const l = []; for (const o of publicadasP()) { const d = documentoO(o); const s = await enEnlace(await senasDe(o, k), d, k); l.push([o, d, s.length < 2e5 ? `${WEB}#/obra/${s}` : '']); } await KP.bajar(`${llano('Estantería').replace(/\W+/g, '-')}.html`, new Blob([aEstanteria(l, l[0]?.[0].au || '')], { type: 'text/html' })); },
   'pu-carta': (b) => hojaCarta(b.dataset.id), 'ca-ya': (b) => mandaCarta(b.dataset.id), 'ca-guarda': async () => { const { c } = LL; await KP.nota([`${c.de || '—'}: ${c.ti}`, c.x, ...c.l.map(([a, b]) => `«${a}»${b ? `\n${b}` : ''}`)].filter(Boolean).join('\n\n')); },

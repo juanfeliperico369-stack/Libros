@@ -1,5 +1,5 @@
 // El traductor: vive en el equipo y el texto nunca sale de él. El motor es Bergamot, el de Firefox (MPL-2.0), y cada dirección es un modelo que se baja una vez. Es igual en Like Music y en Like Book.
-import { deHoy, dudosa, enLlano } from './jerga.js';
+import { deHoyT, dudosaT, enLlano } from './jerga.js';
 
 const SITIO_T = 'https://juanfeliperico369-stack.github.io/Libros/traductor/'; const BODEGA_T = 'infinite-tree-traductor-1';
 /** Cada pieza con su firma y su peso en MB: si no es exactamente esta, no se usa. */
@@ -23,7 +23,8 @@ export const LENGUAS_T = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ca', 'nl'];
 export const TR = { estado: SIN_T ? 'no' : 'nada', va: 0, falla: '' };
 /** Los modelos que hacen falta. Casi todo pasa por el inglés: es la lengua con la que se entrenaron todos. Pura. */
 export const rutaT = (de, a) => (de === a || !LENGUAS_T.includes(de) || !LENGUAS_T.includes(a) ? null : de === 'en' || a === 'en' ? [`${de}-${a}`] : [`${de}-en`, `en-${a}`]);
-const dondeT = (k) => `${SITIO_T}${k}-1.bin`; let alCambiarT = () => {}; export const alMoverT = (f) => { alCambiarT = f; };
+const dondeT = (k) => `${SITIO_T}${k}-1.bin`; let alCambiarT = () => {};
+export const alMoverT = (f) => { alCambiarT = f; };
 /** Qué falta por bajar para ir de una lengua a otra: { l: piezas, mb }. */
 export async function faltaT(de, a) { const r = rutaT(de, a); if (!r || SIN_T) return null; const c = await caches.open(BODEGA_T); const l = []; for (const k of ['motor', ...r]) if (!(await c.match(dondeT(k)))) l.push(k); return { l, mb: Math.round(l.reduce((s, k) => s + PIEZAS_T[k][1], 0)) }; }
 const firmaT = async (b) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -54,8 +55,8 @@ function obreroT() {
     } catch (e) { self.postMessage({ n: d.n, mal: String(e?.message || e) }); }
   };
 }
-let hiloT = null; let nT = 0; let siestaT = 0; let puestosT = new Map(); const esperaT = new Map();
-const pideT = (h, d, t) => new Promise((ok, no) => { const n = ++nT; esperaT.set(n, { ok, no }); h.postMessage({ ...d, n }, t || []); });
+let hiloT = null; let hiloN = 0; let siestaT = 0; let puestosT = new Map(); const esperaT = new Map();
+const pideT = (h, d, t) => new Promise((ok, no) => { const n = ++hiloN; esperaT.set(n, { ok, no }); h.postMessage({ ...d, n }, t || []); });
 export function dormirT() { clearTimeout(siestaT); hiloT?.then((h) => h.terminate()).catch(() => {}); hiloT = null; puestosT = new Map(); for (const x of esperaT.values()) x.no(new Error('dormido')); esperaT.clear(); }
 const inflarT = (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 /** Abre un paquete: tantos largos de cuatro bytes como piezas trae y, detrás, cada pieza comprimida. */
@@ -69,8 +70,8 @@ async function despertarT(ruta) {
 }
 /** Traduce frases sueltas. Antes las pone en llano (dichos, jerga y ortografía antigua) y después mira si alguna salió mal; a esa le da otra oportunidad por pedazos. Devuelve [{ x, v: dichos, q: por qué dudar }]. */
 export async function traducirT(frases, de, a) {
-  const ruta = rutaT(de, a); if (!ruta) throw new Error('Esa lengua no está todavía'); const h = await despertarT(ruta); const l = frases.map((x) => enLlano(de, deHoy(de, x.replace(/\s+/g, ' ').trim()))); const hay = l.map((y, i) => (/\p{L}/u.test(y.t) ? i : -1)).filter((i) => i >= 0); const s = frases.map((x, i) => ({ x: l[i].t, v: l[i].v, q: '' })); if (!hay.length) return s;
-  const r = await pideT(h, { t: hay.map((i) => l[i].t), ruta }); hay.forEach((i, j) => { s[i].x = r.o[j]; s[i].q = dudosa(l[i].t, r.o[j]); });
-  for (const i of hay) { if (!s[i].q) continue; const p = l[i].t.split(/(?<=[;:,—])\s+/).reduce((z, x) => { if (z.length && z[z.length - 1].length + x.length < 90) z[z.length - 1] += ` ${x}`; else z.push(x); return z; }, []); if (p.length < 2) continue; const y = (await pideT(h, { t: p, ruta })).o.join(' '); const q = dudosa(l[i].t, y); if (!q) { s[i].x = y; s[i].q = ''; } }
+  const ruta = rutaT(de, a); if (!ruta) throw new Error('Esa lengua no está todavía'); const h = await despertarT(ruta); const l = frases.map((x) => enLlano(de, deHoyT(de, x.replace(/\s+/g, ' ').trim()))); const hay = l.map((y, i) => (/\p{L}/u.test(y.t) ? i : -1)).filter((i) => i >= 0); const s = frases.map((x, i) => ({ x: l[i].t, v: l[i].v, q: '' })); if (!hay.length) return s;
+  const r = await pideT(h, { t: hay.map((i) => l[i].t), ruta }); hay.forEach((i, j) => { s[i].x = r.o[j]; s[i].q = dudosaT(l[i].t, r.o[j]); });
+  for (const i of hay) { if (!s[i].q) continue; const p = l[i].t.split(/(?<=[;:,—])\s+/).reduce((z, x) => { if (z.length && z[z.length - 1].length + x.length < 90) z[z.length - 1] += ` ${x}`; else z.push(x); return z; }, []); if (p.length < 2) continue; const y = (await pideT(h, { t: p, ruta })).o.join(' '); const q = dudosaT(l[i].t, y); if (!q) { s[i].x = y; s[i].q = ''; } }
   clearTimeout(siestaT); siestaT = setTimeout(() => { if (!esperaT.size) dormirT(); }, 60000); return s;
 }

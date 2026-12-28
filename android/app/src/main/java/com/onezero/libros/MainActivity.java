@@ -119,7 +119,7 @@ public final class MainActivity extends Activity {
     private void recibir(Intent x) {
         if (x == null || (x.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return; Object o = null;
         // Desde Like Music: un libro que se siente como la canción, o volver al que se estaba leyendo. No se acepta nada más.
-        if (Intent.ACTION_VIEW.equals(x.getAction()) && x.getData() != null && "likebook".equals(x.getData().getScheme())) { String a = x.getDataString().substring("likebook://".length()); if (a.matches("(leer|libro|asi)(/[\\w-]{1,80}){1,2}")) { destinoH = a; entregar(); } return; }
+        if (Intent.ACTION_VIEW.equals(x.getAction()) && x.getData() != null && "likebook".equals(x.getData().getScheme())) { String a = x.getDataString().substring("likebook://".length()); if (a.matches("taller|(leer|libro|asi)(/[\\w-]{1,80}){1,2}")) { destinoH = a; entregar(); } return; }
         if (Intent.ACTION_VIEW.equals(x.getAction())) o = x.getData();
         else if (Intent.ACTION_SEND.equals(x.getAction())) { o = x.getParcelableExtra(Intent.EXTRA_STREAM); if (o == null && x.getCharSequenceExtra(Intent.EXTRA_TEXT) != null) o = x.getCharSequenceExtra(Intent.EXTRA_TEXT).toString(); }
         if (o == null || o instanceof Uri && !"content".equals(((Uri) o).getScheme())) return; synchronized (entradas) { entradas.add(o); } entregar();
@@ -273,7 +273,7 @@ public final class MainActivity extends Activity {
                     case "teclado": ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(web, 0); return;
                     case "vibra": vibrar(o.optJSONArray("p")); return;
                     case "mandar": abrir(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.optString("x")), null)); return;
-                    case "hermana": { String a = o.optString("a"); if (!a.matches("[\\w/-]{0,200}")) return; if (!abrir(new Intent(Intent.ACTION_VIEW, Uri.parse("likemusic://" + a)).setPackage("com.likemusic.app"))) abrir(new Intent(Intent.ACTION_VIEW, Uri.parse("https://juanfeliperico369-stack.github.io/Like-Music/" + (a.isEmpty() ? "" : "#/" + a)))); return; }
+                    case "hermana": { String a = o.optString("a"); if (!a.matches("[\\w/-]{0,60200}")) return; if (!abrir(new Intent(Intent.ACTION_VIEW, Uri.parse("likemusic://" + a)).setPackage("com.likemusic.app"))) abrir(new Intent(Intent.ACTION_VIEW, Uri.parse("https://juanfeliperico369-stack.github.io/Like-Music/" + (a.isEmpty() ? "" : "#/" + a)))); return; }
                     case "afuera": moveTaskToBack(true); return;
                     case "ajustes-voz": if (!abrir(new Intent("com.android.settings.TTS_SETTINGS"))) abrir(new Intent(android.provider.Settings.ACTION_SETTINGS)); return;
                     default:
