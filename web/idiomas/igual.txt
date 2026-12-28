@@ -442,3 +442,5 @@ Europe PMC
 OpenAIRE
 AniList
 DOI <b>{0}</b> {1}
+cantar/{0}
+MusicBrainz

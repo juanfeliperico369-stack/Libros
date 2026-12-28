@@ -80,3 +80,5 @@
   - Europe PMC entrega el texto completo en XML (JATS): de ahí sale el libro con sus títulos y referencias.
   - arXiv, MangaDex, SciELO y Semantic Scholar no dejan consultar desde el navegador; arXiv llega por OpenAlex y a SciELO se va con la búsqueda lista.
   - El teléfono pide la página sin cookies, solo por https y nunca a direcciones de la red de la casa.
+- **28-dic-2026 · 1.25.0.** El puente para cantar: `letraP` y `pu-canta` en `publica.js`. La letra viaja apretada dentro del enlace (`#/cantar/<letras>` en Like Music); en Android, el puente entre las dos apps acepta hasta 60.000 letras.
+  - `jerga.js` y `traductor.js` ahora son idénticos en las dos apps: `dudosa` y `deHoy` pasaron a llamarse `dudosaT` y `deHoyT`.
