@@ -140,6 +140,8 @@ export const FUNCIONES_L = [
   ['copiar', 'Documentos', 'Editar, pasar de un formato a otro, unir fotos en un PDF o hacerlos más livianos', '#/taller/documentos', 'comprimir reducir peso convertir pdf word excel powerpoint csv markdown epub escanear fotos liviano'],
   ['nota', 'Normas y reglas', 'APA, ICONTEC, MLA y muchas más con un toque, o la tuya', '#/taller', 'apa icontec mla chicago ieee vancouver norma formato sangría márgenes numeración título portada universidad tesis significado señal color'],
   ['voz', 'Dictar', 'Hablas y la hoja escribe', '#/taller', 'dictado micrófono hablar voz transcribir audio'],
+  ['nota', 'Notas sueltas', 'Un verso, una idea o un dibujo con el dedo, sin formato', '#/taller/notas', 'apuntes poema canción ideas dibujar ilustrar bloc rápido'],
+  ['voz', 'Maneras de escribir', 'Parlache, espanglish, sin puntos, en mensajes y otras que casi nunca se enseñan', '#/taller/hablas', 'jerga slang estilo anglicismos parlache dialecto manera de hablar'],
   ['gente', 'Tu perfil', 'Tu nombre, tu foto y con qué nombre firmas', '#/perfil', 'cuenta usuario nombre foto firma correo datos perfil'],
   ['taller', 'Aprender calcando', 'Cómo se cuenta lo mismo en un cuento, una película, una noticia, un videojuego o una canción', '#/taller/calcar', 'noticia crónica reportaje entrevista reseña crítica columna periodismo periodista aprender enseñar guía formato base calcar técnica creatividad practicar escribir cine novela videojuego teatro historieta manga'],
   ['buscar', 'Qué pasó con esa idea', 'Lo que se cayó, lo que se comprobó y lo que se olvidó', '#/taller/ideas', 'historia de la ciencia mito mentira verdad descartado verificado olvidado comprobar idea teoría hecho'],

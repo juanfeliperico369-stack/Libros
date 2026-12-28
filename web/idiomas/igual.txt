@@ -353,3 +353,18 @@ Indice
 TOC{0}
 PAGE \* roman
 toc {0}
+ font-weight="800"
+ stroke-dasharray="9 8"
+{0} {1}.jpg
+ComicInfo.xml
+YesAndRightToLeft
+Parlache
+Lunfardo
+Verlan
+Portuñol
+h|{0}|{1}
+{0}[^.!?\n]{0,30}{1}(?:{2}){3}|{4}(?:{5}){6}[^.!?\n,]{0,14}{7}
+{0}\s*(?:\([^)]*\)\s*)?:|{1} (?:{2}){3}|(?:{4}) {5}
+{0}{1}(?:e?[sn])?{2}
+C{0} {1} {2} {3} {4} {5}
+min(100%,{0}vh)

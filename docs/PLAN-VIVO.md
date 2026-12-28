@@ -47,6 +47,20 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.21 · Tu voz, tus notas y tu cómic (fases 16 y 19)
+| Pedido | Estado | Cómo quedó |
+|---|---|---|
+| Cuidado con los anglicismos y la jerga: respetar la voz y recomendar según el caso | ✅ | «Mi manera de hablar», en Revisar. Pregunta para qué es el texto y con eso dice si dejar, cambiar, poner en cursiva o explicar. Lo que dice un personaje no se toca. «Es mía» y no la vuelve a señalar |
+| Glosario | ✅ | Un toque lo pone al final con las palabras de tu tierra |
+| Equilibrio entre escribir bien y sonar a uno | ✅ | «Tu ritmo»: una barra por frase. Muestra, no corrige |
+| Maneras de escribir no académicas | ✅ | 21, del parlache al zuihitsu, con ejemplo propio y «Probarla en una nota» |
+| Notas, poemas, canciones, formatos ambiguos | ✅ | «Notas sueltas»: escribir, hablar, foto o dibujo. «Volverla…» la pasa a cualquier formato sin perder nada |
+| Ilustrar las ideas | ✅ | Dibujo con el dedo o con lápiz, que siente la presión |
+| Huecos de la historia | ✅ | Quién desaparece, quién llega tarde, quién habla después de morir, ojos y edades que cambian, cosas que se quedan esperando. Pregunta y se puede contestar «Es a propósito» |
+| Mapa vivo | ✅ | Los personajes como líneas de metro y las partes como estaciones. Sale del texto |
+| Cómic y manga | ✅ | Once maneras de partir la página, seis globos, derecha a izquierda. Se arma desde el guion con la cara de tus personajes. PDF, CBZ e imagen |
+| Siempre gratis | ✅ | Escrito en las fases y en el relevo |
+
 ## 1.20 · El escritorio (fase 16, segunda parte)
 Pedidos del autor, 27 y 28-dic:
 - ✅ **Una hoja como las que todo el mundo conoce**, y adentro del taller: cinta con pestañas, «¿Qué quieres hacer?», atajos, tablas que suman, imágenes, notas, comentarios, deshacer

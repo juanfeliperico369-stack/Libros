@@ -11,7 +11,8 @@ const CAMPOS_Y = [
 ];
 /** Deja solo lo que un perfil puede tener. Pura. */
 export function fichaLimpia(y) { const r = {}; if (!y || typeof y !== 'object') return r; for (const [, l] of CAMPOS_Y) for (const [k, , , n] of l) if (typeof y[k] === 'string' && y[k].trim()) r[k] = y[k].slice(0, n); if (typeof y.foto === 'string' && y.foto.length < 160000 && FOTO_Y.test(y.foto)) r.foto = y.foto; return r; }
-export const nombreY = (y) => (y?.dicen || (y?.nombre || '').split(' ')[0] || '').trim(); export const firmaY = (y) => (y?.firma || y?.nombre || '').trim();
+export const nombreY = (y) => (y?.dicen || (y?.nombre || '').split(' ')[0] || '').trim();
+export const firmaY = (y) => (y?.firma || y?.nombre || '').trim();
 const deHermanaY = () => { if (ES_ANDROID) return null; try { const y = fichaLimpia(JSON.parse(localStorage.getItem(COPIA_Y(SOY_Y === 'musica' ? 'libros' : 'musica')) || 'null')); return Object.keys(y).length ? y : null; } catch { return null; } };
 const caraY = (y) => (y.foto ? `<img src="${y.foto}" alt="">` : `<b aria-hidden="true">${esc((nombreY(y)[0] || '·').toUpperCase())}</b>`);
 /** La tarjeta chica que lleva al perfil. */

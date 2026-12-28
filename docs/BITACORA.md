@@ -60,3 +60,7 @@
   - El índice con hojas pide armar el PDF dos o tres veces; Word recibe esos mismos números y los actualiza él.
   - «/» en un renglón vacío abre los mandos: por eso el renglón apagado se marca con «%%» y no con «//».
   - Chromium sin lengua UTF-8 llama «download» a todo archivo con tilde. Es del contenedor, no de la app: usar `LC_ALL=C.UTF-8`.
+- **28-dic-2026 · 1.21.0.** Fases 16 y 19 cerradas. `acento.js` (préstamos en ocho lenguas, palabras de lugar y muestras; sin textos de pantalla), `habla.js`, `sueltas.js`, `hilos.js` (mapa y huecos) y `comic.js`. El autor fijó que las apps serán siempre gratis.
+  - Una nota suelta es una obra con `su: 1`: por eso entra en las copias y se deshace sin código nuevo.
+  - La cara de un personaje es un SVG con su `viewBox`: se mete dentro de la viñeta cambiando solo la etiqueta de apertura.
+  - Las listas de palabras dejan por fuera las que en otro lado quieren decir otra cosa («parche», «golpe»). Mejor callar que señalar mal.

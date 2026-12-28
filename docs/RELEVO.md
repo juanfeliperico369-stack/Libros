@@ -1,9 +1,10 @@
-# Relevo de Like Book (28-dic-2026, versión 1.20.0)
+# Relevo de Like Book (28-dic-2026, versión 1.21.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
 
 ## Reglas del autor
+- **Siempre gratis (28-dic):** nadie paga por la app ni por ninguna función.
 - Cada versión, profesional y completa. Diseño original: se inspira, no se copia.
 - Divertida, atractiva, intuitiva y profunda. Poco chat. Se decide lo que no esté contestado y se anota aquí.
 - **La semilla (27-dic):** se crece en Like Music y Like Book, y se dejan listos los puentes con lo demás de Infinite Tree. Mapa: `docs/ECOSISTEMA.md`.
@@ -49,7 +50,8 @@
 | El taller de escribir (`escribir.js` pantallas, `elenco.js` personajes, `fabrica.js` ideas, `retrato.js` cara, `figura.js` cuerpo, `verso.js` sílabas) | ✅ 1.19.0; 70 pruebas y Chromium en español y alemán, claro y oscuro. ⏳ aparatos reales, alguien que escriba de verdad, y la segunda parte de la fase 16 (`docs/PLAN-VIVO.md`) |
 | El escritorio (`hoja.js` editor, `formato.js` formas, `normas.js` y `normar.js` normas y reglas, `dictado.js` y `signos.js` dictar, `oficina.js` Word, `impreso.js` PDF, `documentos.js`) | ✅ 1.20.0; 80 pruebas y Chromium en cuatro anchos. ⏳ dictar en un celular real y abrir los Word en Word de verdad (se miraron en LibreOffice) |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
-| Consulta de la marca, precio, publicación | ⏳ decide el autor |
+| Precio | ✅ siempre gratis (el autor, 28-dic-2026) |
+| Consulta de la marca, publicación | ⏳ decide el autor |
 
 **La web pública** es https://juanfeliperico369-stack.github.io/Libros/ y se renueva al unir a `main`. La muestra es una página privada del autor en claude.ai (se arma con `node tools/enlace.mjs`; identificador `265a2c76-1d52-4b58-9ba9-97510fba5f29`). Ahí no se puede guardar archivos ni consultar Wikcionario.
 
