@@ -47,6 +47,21 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.20 · El escritorio (fase 16, segunda parte)
+Pedidos del autor, 27 y 28-dic:
+- ✅ **Una hoja como las que todo el mundo conoce**, y adentro del taller: cinta con pestañas, «¿Qué quieres hacer?», atajos, tablas que suman, imágenes, notas, comentarios, deshacer
+- ✅ **Normas:** 46 en seis grupos (de hoy, de oficio, para que lo lea todo el mundo, inventadas aquí, poco conocidas y descontinuadas). Un toque acomoda hoja, márgenes, letra, títulos, citas largas y referencias; cada una se ajusta, y se puede crear, guardar y pasar la propia
+- ✅ **Reglas:** la persona decide qué significa cada señal en su trabajo («lo que va entre [ ] está por verificar»), la hoja la pinta y al sacarlo se queda, se limpia o no sale
+- ✅ «Revisar con la norma»: citas largas, frases, tablas sin título, fuentes incompletas y portada vacía. Señala; no bloquea
+- ✅ Sangrías (también francesa), espacios, colores libres, papel y márgenes a la medida, títulos en cinco niveles con ocho numeraciones, siete clases de números en las listas, portada, índice con hojas
+- ✅ Todo eso sale igual en PDF y Word, y un Word vuelve a entrar sin perderlo
+- ✅ **Dictar**, con puntos y comas dichos, en nueve idiomas. ⏳ probarlo en un celular real
+- ✅ Documentos: Excel, CSV, Markdown, RTF, PowerPoint e imágenes; pasar de uno a otro y hacerlos más livianos
+- ✅ Formulario corto que pregunta qué se quiere crear, y perfil editable
+- ✅ Aprender calcando (19 formatos, con los de periodismo) y «Qué pasó con esa idea»
+- ✅ El creador no tiene límites: la app no juzga ni filtra lo que se escribe
+- ⏳ Cada universidad y cada editorial ajusta su norma: la lista es amplia, no es toda la que existe
+
 ## 1.19 · El taller, puerta de escribir (fase 16, primera parte)
 Pedidos del autor (27-dic): herramientas para quienes escriben con Industry Art como base; «es muy importante la creación de personajes… donde decides un montón de cosas sobre él»; y (28-dic) «características personalizables, como elegir el color de piel, de cabello, altura, etc.».
 - ✅ 1.19.0 · **La chispa:** quién, qué y cuándo en tres pedazos; se cambia solo el que no gusta. Sale de la fábrica de ideas de Industry Art
@@ -162,5 +177,5 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ⏳ Estudiar: resumir a mano
 
 ## Descartado
-- ⏹ Lectura veloz, rachas y retos: contradicen las leyes de la lectura
+- ⏹ Rachas que se pierden y lectura en ráfaga. ⏳ Los planes y rutinas sí van: los pidió el autor el 28-dic (fase 20)
 - ⏹ Marco HTML del libro dentro de la app: el contenido nunca llega como HTML a la pantalla

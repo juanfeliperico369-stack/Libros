@@ -157,3 +157,199 @@ x{0}
  cuerpos-e
 {0} cm · {1}′ {2}″
 {0} cm
+aria-describedby="b-c{0}"
+title_and_abstract.search:{0}
+{0}group_by=publication_year
+cuento novela cartas
+micro poema historieta
+cancion sonora poema
+guion historieta videojuego
+memorias cronicav cartas
+poema micro columna
+monologo cancion sonora
+historieta guion teatro
+reportaje ensayo monografia
+noticia columna resena
+entrevista oral sonora
+guion reportaje videojuego
+ensayo monografia articulo
+resena columna documento
+entrevista sonora monologo
+documento historieta guion
+calcar/{0}
+Excel
+{0}mm
+{0}pt
+ res-w
+Ctrl+Z
+Ctrl+Y
+Ctrl+B
+Ctrl+I
+Ctrl+U
+color:#B3202C;border-bottom:3px solid
+Aa
+Ctrl+]
+Ctrl+[
+Shift+F3
+Ctrl+Shift+8
+Ctrl+Shift+7
+Shift+Tab
+Alt+Shift+↑
+Alt+Shift+↓
+Ctrl+A
+{0}x{1}
+Ctrl+K
+Ctrl+Alt+F
+Ctrl+Alt+M
+Ctrl+Enter
+A</b>a
+Ctrl+F
+Ctrl+H
+text-decoration:underline wavy #C81E36
+Alt+Q
+ aria-haspopup="true"
+Digit8
+Digit7
+﻿{0}r
+Relationships
+Relationship
+Georgia
+Verdana
+Arial
+Times
+"Times New Roman",Tinos,"Liberation Serif",serif
+Times New Roman
+"Courier New",Cousine,monospace
+Courier New
+--c:#{0}
+ fin-h
+Times-Roman
+Times-Bold
+Times-Italic
+Times-BoldItalic
+Helvetica
+Helvetica-Bold
+Helvetica-Oblique
+Helvetica-BoldOblique
+Courier
+Courier-Bold
+Courier-Oblique
+Courier-BoldOblique
+{0} rg
+{0} Tw
+BT {0}/{1} {2} Tf {3}{4} {5} Td {6} Tj{7} ET{8}
+{0} RG
+{0}{1} w {2} {3} m {4} {5} l S{6}
+{0} rg {1} {2} {3} {4} re f 0 g
+t{0}
+q {0} 0 0 {1} {2} {3} cm /I{4} Do Q
+0.5 w 0.5 G {0} {1} {2} {3} re S 0 G
+0.8 w {0} {1} 8 8 re S
+Gray
+<</Type/Annot/Subtype/Link/Rect[{0}]/Border[0 0 0]/A<
+{0} 0 R
+<</Type/Page/Parent {0} 0 R/MediaBox[0 0 {1} {2}]/Contents {3} 0 R{4}/Resources<</Font<
+{0} 00000 n 
+{0}-g.jpeg
+media/{0}
+]*>>|/?[^\s/
+Width
+Height
+Filter
+DecodeParms
+ColorSpace
+BitsPerComponent
+<</Width {0}/Height {1}/Filter/DCTDecode/ColorSpace/DeviceRGB/BitsPerComponent 8
+Image
+<</Length {0}
+{0} {1} obj
+{0} {1} n 
+{0} KB
+{0} MB
+{0}/officeDocument/2006/relationships
+Caption
+Celda
+ListParagraph
+Heading2
+Heading3
+Quote
+Codigo
+Title
+Subtitle
+Heading1
+Bibliography
+PAGE
+word/{0}
+ TargetMode="External"
+word/media/f{0}.{1}
+Heading{0}
+heading {0}
+List Paragraph
+FootnoteText
+footnote text
+{0}Z
+Calibri
+{0},ul,ol,tr,td,dl,style,script,meta,title,link,template,noscript
+ppt/{0}
+Arial,"Liberation Sans","LB Voz",sans-serif
+Calibri,Carlito,"LB Voz",sans-serif
+Cambria
+Cambria,Caladea,Georgia,serif
+Garamond
+Garamond,"EB Garamond","LB Libro",serif
+Palatino
+"Palatino Linotype",Palatino,"Book Antiqua","LB Libro",serif
+Palatino Linotype
+Comic Sans
+"Comic Sans MS","Comic Neue","LB Clara",sans-serif
+Comic Sans MS
+margin-left:calc(var(--n)*26px + var(--fi));text-indent:calc(var(--fi)*-1)
+{0}ch
+{0}h{1}
+color:#{0};
+{0}{font-size:{1}em;font-weight:{2};font-style:{3};text-align:{4};text-decoration:{5};text-transform:{6};font-variant-caps:{7};text-indent:{8};{9}{10}}
+{0}:not(:first-child){border-top:2px dashed #73808a66;padding-top:1.6em}
+background-color:#{0};color:#17212b;
+::highlight(regla-{0}){{1}{2}{3}}
+A…
+(Rojas 2020, 14)
+(Rojas 14)
+(Rojas 2020:14)
+Rojas Díaz, Ana
+Medellín
+Rojas Díaz, Ana; Mora, Luis; Paz, Inés
+Ap, No
+Rojas, Ana
+Ap, I.
+Rojas, A.
+Ap I
+Rojas A
+No Ap
+Ana Rojas
+No AP
+Ana ROJAS
+Rojas
+t{0}z
+t{0}a
+m{0}
+autocomplete="{0}"
+--m:#{0};--c:#17212b;
+--c:#{0};
+TODO
+{0}.norma.json
+Harvard
+Vancouver · ICMJE
+Bluebook
+Chicago 17
+w:before="{0}"
+w:after="{0}"
+w:line="{0}" w:lineRule="auto"
+w:hanging="{0}"
+w:firstLine="{0}"
+w:left="{0}"
+w:right="{0}"
+Numerado
+Indice
+TOC{0}
+PAGE \* roman
+toc {0}

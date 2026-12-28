@@ -1,9 +1,10 @@
 // Lector de PDF con texto, hecho aquí. Saca las letras con su lugar en la hoja y rearma renglones y párrafos. No dibuja la página.
 const ESP = new Set([0, 9, 10, 12, 13, 32]); const DEL = new Set([40, 41, 60, 62, 91, 93, 123, 125, 47, 37]);
-const latin = (b, a = 0, z = b.length) => { let s = ''; for (let i = a; i < z; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, Math.min(z, i + 8192))); return s; };
-class Nombre { constructor(n) { this.n = n; } } class Ref { constructor(n) { this.r = n; } } class Orden { constructor(o) { this.o = o; } }
+export const latin = (b, a = 0, z = b.length) => { let s = ''; for (let i = a; i < z; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, Math.min(z, i + 8192))); return s; };
+class Nombre { constructor(n) { this.n = n; } } class Orden { constructor(o) { this.o = o; } }
+export class Ref { constructor(n) { this.r = n; } }
 /** Lee piezas de PDF: números, nombres, textos, listas, diccionarios y órdenes. */
-class Lexico {
+export class Lexico {
   constructor(b, p = 0) { this.b = b; this.p = p; }
   salta() { const { b } = this; for (;;) { while (ESP.has(b[this.p])) this.p++; if (b[this.p] !== 37) return; while (this.p < b.length && b[this.p] !== 10 && b[this.p] !== 13) this.p++; } }
   pieza() {
@@ -19,11 +20,11 @@ class Lexico {
   valor() { const v = this.pieza(); if (typeof v !== 'number' || v % 1 || v < 0) return v; const p = this.p; const g = this.pieza(); if (typeof g === 'number') { const r = this.pieza(); if (r instanceof Orden && r.o === 'R') return new Ref(v); } this.p = p; return v; }
   cadena() { const { b } = this; const r = []; let n = 1; this.p++; while (this.p < b.length) { let c = b[this.p++]; if (c === 92) { c = b[this.p++]; const e = { 110: 10, 114: 13, 116: 9, 98: 8, 102: 12 }[c]; if (e) r.push(e); else if (c >= 48 && c <= 55) { let o = c - 48; for (let i = 0; i < 2 && b[this.p] >= 48 && b[this.p] <= 55; i++) o = o * 8 + b[this.p++] - 48; r.push(o & 255); } else if (c === 13) { if (b[this.p] === 10) this.p++; } else if (c !== 10) r.push(c); } else if (c === 40) { n++; r.push(c); } else if (c === 41) { if (!--n) break; r.push(c); } else r.push(c); } return Uint8Array.from(r); }
 }
-async function inflar(b) {
+export async function inflar(b) {
   const t = new DecompressionStream('deflate'); const w = t.writable.getWriter(); w.write(b).catch(() => {}); w.close().catch(() => {}); const l = []; const r = t.readable.getReader(); try { for (;;) { const { done, value } = await r.read(); if (done) break; l.push(value); } } catch { /* un final dañado no quita lo que ya salió */ }
   let n = 0; for (const x of l) n += x.length; const s = new Uint8Array(n); n = 0; for (const x of l) { s.set(x, n); n += x.length; } return s;
 }
-function predecir(b, d) {
+export function predecir(b, d) {
   const p = d?.Predictor || 1; if (p < 10) return b; const col = d.Columns || 1; const bpp = Math.max(1, ((d.Colors || 1) * (d.BitsPerComponent || 8)) >> 3); const f = Math.ceil((col * (d.Colors || 1) * (d.BitsPerComponent || 8)) / 8); const n = Math.floor(b.length / (f + 1)); const o = new Uint8Array(n * f);
   for (let y = 0; y < n; y++) { const t = b[y * (f + 1)]; for (let x = 0; x < f; x++) { const v = b[y * (f + 1) + 1 + x]; const a = x >= bpp ? o[y * f + x - bpp] : 0; const u = y ? o[(y - 1) * f + x] : 0; const c = y && x >= bpp ? o[(y - 1) * f + x - bpp] : 0; let q = 0; if (t === 1) q = a; else if (t === 2) q = u; else if (t === 3) q = (a + u) >> 1; else if (t === 4) { const e = a + u - c; const pa = Math.abs(e - a); const pb = Math.abs(e - u); const pc = Math.abs(e - c); q = pa <= pb && pa <= pc ? a : pb <= pc ? u : c; } o[y * f + x] = v + q; } } return o;
 }

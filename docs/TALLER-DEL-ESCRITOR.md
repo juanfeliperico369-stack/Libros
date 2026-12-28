@@ -3,6 +3,9 @@ Pedido del autor (27-dic-2026): herramientas para quienes escriben, hermanas de 
 
 **Estado (28-dic-2026):** ✅ en 1.19.0 la chispa, las decisiones de la historia, seis formatos, los personajes completos, los versos en español y las salidas. ⏳ En 1.20 los huecos, el mapa vivo, la corrección, las referencias, el cómic y el manga.
 
+## Para qué existe
+El autor, 27-dic-2026: «enseñar a aprender de forma empírica, más no enseñar a ser robóticos»; democratizar el aprendizaje con entretenimiento de alta calidad «sin ahogar la creatividad de cada quien, sino siendo la chispa que aviva la llama». Y: «el creador no tiene límites: no fomentamos, pero tampoco limitamos». La app no juzga ni filtra lo que alguien escribe.
+
 ## Una regla antes que todas
 **La app no escribe por la persona.** Pregunta, señala, explica y ordena. Quienes escriben cuidan su voz y sienten suya la obra cuando mandan en el proceso ([18 escritores, 2024](https://arxiv.org/html/2411.03137v1); [19 profesionales, 2024](https://arxiv.org/html/2411.13032v1)). Todo lo deducido se puede corregir, y lo corregido manda.
 

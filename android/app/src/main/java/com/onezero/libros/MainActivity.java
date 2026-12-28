@@ -68,7 +68,7 @@ public final class MainActivity extends Activity {
     /** Solo la página propia conoce esta clave: el puente no le sirve a nadie más. */
     private final String clave = UUID.randomUUID().toString();
     private final Handler mano = new Handler(Looper.getMainLooper());
-    private WebView web; private FrameLayout marco; private boolean lista, leyendo, teclas, preguntoAvisos, tele; private Recibidor recibidor; private Vecinos vecinos; private Vecinos.Vecino destino; private String numero = "";
+    private WebView web; private FrameLayout marco; private boolean lista, leyendo, teclas, preguntoAvisos, tele; private Recibidor recibidor; private Oidor oidor; private Vecinos vecinos; private Vecinos.Vecino destino; private String numero = "";
     private ValueCallback<Uri[]> eleccion;
     /** Un archivo que llegó de otro equipo por la red de la casa. */
     private static final class Recibido { final File f; final String n; Recibido(File f, String n) { this.f = f; this.n = n; } }
@@ -136,7 +136,8 @@ public final class MainActivity extends Activity {
     private void mirarFuera() { if (Narrador.suena() || SystemClock.elapsedRealtime() - seFue < 4000) return; otraSuena = ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive(); decirFuera(); }
     private void decirFuera() { if (lista) try { emitir("fuera", new JSONObject().put("si", otraSuena)); } catch (JSONException e) { throw new IllegalStateException(e); } }
     @Override protected void onResume() { super.onResume(); visible = new WeakReference<>(this); mirarFuera(); web.onResume(); if (lista) Narrador.voces(this); encender(); }
-    @Override protected void onStop() { super.onStop(); seFue = SystemClock.elapsedRealtime(); cerrarPuerta(); vecinos.parar(); }
+    @Override protected void onStop() { super.onStop(); seFue = SystemClock.elapsedRealtime(); cerrarPuerta(); vecinos.parar(); if (oidor != null) oidor.parar(); }
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) { super.onRequestPermissionsResult(q, p, r); if (q == Oidor.PIDE_MICRO && oidor != null) oidor.permiso(r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED); }
     @Override protected void onDestroy() { cerrarPuerta(); if (aparatos != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).unregisterAudioDeviceCallback(aparatos); if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
     /** Desde Android 16 el botón atrás ya no pasa por onBackPressed: llega por el despachador (API 33 en adelante). */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { atras(); }
@@ -243,6 +244,7 @@ public final class MainActivity extends Activity {
                     case "recibir": mano.removeCallbacks(cierre); if (o.optBoolean("si")) abrirPuerta(); else mano.postDelayed(cierre, 60000); return;
                     case "vecinos": if (!o.optBoolean("si")) { vecinos.parar(); return; } vecinos.buscar((l) -> { JSONArray a = new JSONArray(); for (Vecinos.Vecino v : l) a.put(v.nombre); try { emitir("vecinos", new JSONObject().put("l", a)); } catch (JSONException e) { throw new IllegalStateException(e); } }); return;
                     case "destino": destino = vecinos.cual(o.optString("n")); numero = o.optString("x").replaceAll("\\D", ""); return;
+                    case "dictar": if (!o.optBoolean("si")) { if (oidor != null) oidor.parar(); return; } if (oidor == null) oidor = new Oidor(MainActivity.this); oidor.empezar(o.optString("l")); return;
                     case "teclado": ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(web, 0); return;
                     case "vibra": vibrar(o.optJSONArray("p")); return;
                     case "mandar": abrir(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.optString("x")), null)); return;
