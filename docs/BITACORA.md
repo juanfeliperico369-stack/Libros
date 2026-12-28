@@ -87,3 +87,8 @@
   - Las páginas web de la persona corren en un `iframe` con `sandbox="allow-scripts"`: no ven sus libros ni sus notas.
   - Lo aprendido vive en `S.ajustes` y viaja en la copia: cada llave nueva tiene que estar en `AJUSTES_BASE` o la copia la bota.
 - **28-dic-2026 · 1.27.0.** El narrador lee con voces propias en inglés, portugués, francés, italiano y alemán (fase 25); cada idioma se baja aparte. La web abre con la copia guardada y se actualiza por detrás (fase 26). 116 pruebas.
+- **28-dic-2026 · Claude · 1.28.0.** Fase 27, leer lo que está en papel: fotos de páginas y PDF escaneados se vuelven libro. 125 pruebas; en Chromium, seis tipos de PDF escaneado, fotos torcidas y con sombra, dos columnas, página de lado, cambio de idioma, pausa y regreso, y cuatro páginas reales de 1857, 1894 y 1919.
+  - Medido aquí: de 1,5 a 3 segundos por página en un computador. En un celular se espera más; falta medirlo.
+  - Lo que más mejoró no fue el motor sino la luz: emparejar la sombra de la foto antes de leer recuperó renglones enteros que se perdían.
+  - Cada foto se toma a otra distancia, así que el tamaño de la letra se compara hoja por hoja; si no, salían títulos falsos.
+- **28-dic-2026 · Claude · 1.28.1.** El francés dejó de mezclar «tu» y «vous»: 436 frases pasaron a «tu», que es como habla el resto de la app. Las escenas de ejemplo conservan el «vous» entre personajes. Lo revisó la misma IA; falta una persona que hable francés.
