@@ -1,13 +1,14 @@
 // Abrir casi cualquier documento para editarlo: Word, Excel, CSV, PowerPoint, OpenDocument, RTF, Markdown, página web, imagen, PDF y EPUB.
 // Todos terminan igual: partes con párrafos { x, r, e }, que es lo que la hoja sabe editar.
 import { abrirZip, leerTexto } from './zip.js';
+import { aLimpio, esMhtml } from './limpia.js';
 import { abrirLibro, queIdioma } from './abrir.js';
 import { bloqueLimpio, cortaF, leeF, limpiaF, textoTabla } from './formato.js';
 import { arbolX, bytesDe, enPartes, leerWord } from './oficina.js';
 import { deCsv, leerXlsx } from './calculo.js';
 import { fotoL } from './ligero.js';
 
-export const ACEPTA_D = '.docx,.xlsx,.csv,.tsv,.pptx,.odt,.ods,.rtf,.md,.markdown,.html,.htm,.txt,.pdf,.epub,image/*';
+export const ACEPTA_D = '.docx,.xlsx,.csv,.tsv,.pptx,.odt,.ods,.rtf,.md,.markdown,.html,.htm,.mhtml,.mht,.txt,.pdf,.epub,image/*';
 /** Una página web, o lo que se pega de otro programa, vuelta bloques. e.h guarda el nivel de los títulos. */
 export function deHtml(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html'); const l = []; let suelto = null; let como = {}; const limpia = (n, pre) => { for (const c of n.childNodes) { if (c.nodeType === 3) { if (!pre) c.data = c.data.replace(/[ \t\r\n]+/g, ' '); } else limpia(c, pre || c.nodeName === 'PRE'); } }; limpia(doc.body, false); const GRANDE = 'p,div,h1,h2,h3,h4,h5,h6,li,table,hr,img,blockquote,pre,section,article';
@@ -61,5 +62,5 @@ export async function abrirDocumento(f) {
   const sale = (p, mas = {}) => ({ ti, au: '', l: queIdioma(p.flatMap((a) => a.ps.map((q) => q.x)).join(' ').slice(0, 6000)), ...mas, caps: p.map((a) => ({ t: a.t, b: a.ps.map((q) => ({ k: 'p', ...q })) })) }); const conTi = (l) => { const uno = l[0]?.e.h === 1 && l.filter((x) => x.e.h === 1).length === 1; const t = uno ? l.shift().x : ''; return sale(enPartes(l), t ? { ti: t } : {}); };
   if (/^image\//.test(f.type) || /^(\xff\xd8\xff|\x89PNG|GIF8)/.test(firma) || (firma.startsWith('RIFF') && ext === 'webp')) { const im = await fotoL(f); return sale([{ t: '', ps: [{ x: '', r: [], e: { k: 'img', w: 100, ...im } }] }]); }
   if (firma.startsWith('PK')) { const z = await abrirZip(f); if (z.has('word/document.xml')) { const w = await leerWord(f, fotoL); return sale(w.p, { ti: w.ti || ti, au: w.au, d: w.d, memo: w.memo, aviso: w.raras ? 'Traía dibujos o fórmulas que la hoja no sabe mostrar. En tu archivo siguen igual.' : '' }); } if (z.has('xl/workbook.xml')) { const w = await leerXlsx(f); return sale(w.p, { aviso: w.cortada ? 'Es muy grande: entraron las primeras mil filas.' : '' }); } if (z.has('ppt/presentation.xml')) return sale(await dePptx(z)); if (z.has('content.xml')) { const { l, hoja } = await deOdf(z); return hoja ? sale(enPartes(l)) : conTi(l); } return deLibro(await abrirLibro(f)); }
-  if (firma.startsWith('{\\rtf')) return conTi(deRtf(new TextDecoder('windows-1252').decode(await f.arrayBuffer()))); if (firma.startsWith('%PDF') || firma.startsWith('\xd0\xcf')) return deLibro(await abrirLibro(f)); if (ext === 'csv' || ext === 'tsv' || f.type === 'text/csv') { const w = await deCsv(f); return sale(w.p, { aviso: w.cortada ? 'Es muy grande: entraron las primeras mil filas.' : '' }); } if (ext === 'md' || ext === 'markdown') return conTi(deMd(await texto())); if (/^x?html?$/.test(ext) || f.type === 'text/html') { const s = await texto(); const l = await fotosListas(deHtml(s)); return conTi(l); } return deLibro(await abrirLibro(f));
+  if (firma.startsWith('{\\rtf')) return conTi(deRtf(new TextDecoder('windows-1252').decode(await f.arrayBuffer()))); if (firma.startsWith('%PDF') || firma.startsWith('\xd0\xcf')) return deLibro(await abrirLibro(f)); if (ext === 'csv' || ext === 'tsv' || f.type === 'text/csv') { const w = await deCsv(f); return sale(w.p, { aviso: w.cortada ? 'Es muy grande: entraron las primeras mil filas.' : '' }); } if (ext === 'md' || ext === 'markdown') return conTi(deMd(await texto())); if (/^(x?html?|mht(ml)?)$/.test(ext) || /^(text\/html|multipart\/related|message\/rfc822)$/.test(f.type)) { const s0 = await texto(); const s = esMhtml(s0) ? aLimpio(new Uint8Array(await f.arrayBuffer()), s0) : aLimpio(null, s0); const l = await fotosListas(deHtml(s)); return conTi(l); } return deLibro(await abrirLibro(f));
 }
