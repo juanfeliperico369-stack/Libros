@@ -204,7 +204,7 @@ test('lo que sale del taller se abre: Word, EPUB, página y texto, con los nombr
 test('las respuestas de afuera entran limpias, y una copia ajena no daña el taller', async () => {
   const F = await import('../web/js/fuentes.js'); const { obraLimpia, nuevaObra, ponerFicha } = await import('../web/js/obra.js'); assert.equal(F.doiDe('https://doi.org/10.5007/1518.'), '10.5007/1518'); assert.equal(F.enFila({ el: [0], canta: [2], gallo: [1] }), 'el gallo canta');
   for (const [k] of F.SERVICIOS) { assert.match(String(F.pedidoDe(k, 'quipus & nudos', { poco: true, lg: 'es' })), /^https:\/\/[\w.]+\/.*quipus/); igual(F.LEER[k]({ results: [], response: { docs: [] } }), []); }
-  const csp = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8').match(/connect-src[^;]*/)[0]; for (const [k] of F.SERVICIOS) assert.ok(csp.includes(new URL(F.pedidoDe(k, 'a')).origin), k); assert.ok(csp.includes('https://api.crossref.org'));
+  const csp = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8').match(/connect-src[^;]*/)[0]; for (const [k] of F.SERVICIOS) { const u = new URL(F.pedidoDe(k, 'a')); assert.ok(csp.includes(u.origin) || csp.includes('https://*.' + u.hostname.split('.').slice(1).join('.')), k); } assert.ok(csp.includes('https://api.crossref.org'));
   const q = nuevaObra('¿Y?'); ponerFicha(q, 'idea', 'Una'); assert.equal(obraLimpia(JSON.parse(JSON.stringify(q))).f.length, 1); for (const mal of [null, 5, {}, { id: '<b>', q: 'x' }]) { const r = obraLimpia(mal); assert.ok(!r || !/[<>]/.test(r.id)); }
 });
 test('una persona nace completa, lo que alguien escogió no lo cambia el azar, y todo vuelve igual de una copia', async () => {

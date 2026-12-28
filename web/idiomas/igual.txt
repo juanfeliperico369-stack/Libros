@@ -157,3 +157,6 @@ x{0}
  cuerpos-e
 {0} cm · {1}′ {2}″
 {0} cm
+aria-describedby="b-c{0}"
+title_and_abstract.search:{0}
+{0}group_by=publication_year
