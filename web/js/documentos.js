@@ -15,7 +15,7 @@ const A_D = [['docx', 'Word'], ['pdf', 'PDF'], ['xlsx', 'Excel'], ['epub', 'EPUB
 /** Un documento en el formato pedido: { b: archivo, faltan: letras que ese formato no tiene }. */
 export async function enFormato(v, d, o) {
   const tipo = { html: 'text/html', md: 'text/markdown', txt: 'text/plain', csv: 'text/csv' }[v]; if (v === 'pdf') { const { blob, faltan } = aPdf(d); return { b: blob, faltan }; } if (tipo) return { b: new Blob([v === 'html' ? aPagina(d) : v === 'md' ? aMarkdown(d) : v === 'csv' ? aCsv(d) : o && o.ge === 'cancion' ? aLetra(o) : aTexto(d)], { type: tipo }), faltan: [] };
-  const b = v === 'docx' ? aWord(d) : v === 'xlsx' ? aXlsx(d) : aEpub(d, o.id); return { b: await aligeraZip(b).catch(() => b), faltan: [] };
+  const b = v === 'docx' ? aWord(d.h?.ix ? { ...d, marcas: aPdf(d).marcas } : d) : v === 'xlsx' ? aXlsx(d) : aEpub(d, o.id); return { b: await aligeraZip(b).catch(() => b), faltan: [] };
 }
 export const avisoFaltan = (l) => `El PDF que hago solo tiene letras latinas: ${plural(l.length, 'signo quedó', 'signos quedaron')} por fuera. Sácalo en Word y de ahí a PDF.`;
 /** Un archivo vuelto obra del taller. */

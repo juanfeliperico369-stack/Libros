@@ -40,7 +40,7 @@ const EN_PLURAL = /(?:\b(?:tras: |unidad = )|=== 1 \? (?:\u0000 : )?|\bplural\((
 const PALABRAS = new Set(['ahora', 'ayer', 'lunes', 'martes', 'jueves', 'viernes', 'domingo', 'italiano', 'euforia', 'ternura', 'deseo', 'nostalgia', 'tristeza', 'rabia', 'miedo', 'esperanza', 'orgullo', 'calma', 'libertad', 'indonesio']);
 // Código que se parece a un texto: selectores, direcciones, atributos, medidas y nombres de error.
 const CODIGO = /:\/\/|rgba\(|registerProcessor|onmessage=\(|^[\w -]{400,}$|^[[#]|^\.[\w-]|\{\d\}px|hsla?\(|xmlns|viewBox|data-|\b(?:style|class|stroke|transform|lang)=|aria-current|^[\w-]+:\{\d\}|\w\(\{|=\{|^\/|Error$|^[\w-]+-\{0\}|\{0\}\.\w+$|\bAND\b|prefers-|image\/|^Content-Type|Bearer|\{0\}(?:&|#|\?\w)/;
-const CODIGO_2 = /^(?:[MLQH]|c[ft])(?:[MLQHVAZzlqhTtSs]|\{\d+\}|[\d\s.,-])+$|^\d{3} \d+px |^HTTP |^rgid:|^\{\d\}(?::00Z|T1| UTC)|^<svg$|^(?:reto|trivia|a|q|n)\{0\}$|^(?:width=device|strict-origin|body\{)|^\{0\}\/(?:files|about|\{1\}\?)/;
+const CODIGO_2 = /^(?:>stream|\{0\} 0 obj|xref|>\nstartxref|>\nstream|\nendstream|\{0\}trailer|\{0\} 0{5} n|\{0\} \{1\} (?:obj|n)|\ufeff)|^(?:[MLQH]|c[ft])(?:[MLQHVAZzlqhTtSs]|\{\d+\}|[\d\s.,-])+$|^\d{3} \d+px |^HTTP |^rgid:|^\{\d\}(?::00Z|T1| UTC)|^<svg$|^(?:reto|trivia|a|q|n)\{0\}$|^(?:width=device|strict-origin|body\{)|^\{0\}\/(?:files|about|\{1\}\?)/;
 const IGUAL = new Set(readFileSync(new URL('web/idiomas/igual.txt', raiz), 'utf8').split('\n').filter(Boolean));
 const ATRIBUTO = /\b(aria-label|placeholder|title|alt|content|label)="([^"]*)"/g;
 const JUNTAS = /^<\/?(?:b|strong|em|q)>$/;
@@ -73,7 +73,7 @@ export function recorrer(trozos, unidad) {
 }
 
 /** Archivos sin textos para la persona: reglas, dibujos y tablas. Lo que se lee de ellos (de qué va cada libro, la jerga) está en nombres.json. */
-export const SIN_TEXTO = new Set(['catalogo', 'jerga', 'fonemas', 'laminas', 'iconos', 'marca', 'parejas', 'musica', 'hermana', 'ambiente', 'mando', 'referencias', 'exportar', 'retrato', 'figura', 'verso', 'testigos']);
+export const SIN_TEXTO = new Set(['catalogo', 'jerga', 'fonemas', 'laminas', 'iconos', 'marca', 'parejas', 'musica', 'hermana', 'ambiente', 'mando', 'referencias', 'exportar', 'retrato', 'figura', 'verso', 'testigos', 'signos']);
 const leer = (r) => readFileSync(new URL(r, raiz), 'utf8');
 /** Lista de textos de un archivo, en orden y sin repetir. */
 export function textos(codigo) { const l = new Set(); recorrer(trocear(codigo), (t) => { l.add(t); return null; }); return [...l]; }

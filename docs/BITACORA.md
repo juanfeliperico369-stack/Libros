@@ -54,3 +54,9 @@
 - **28-dic-2026 · 1.19.0.** Fase 16, primera parte: el taller de escribir. Chispas, seis formatos, historia con su curva, personajes con cara, cuerpo, altura y voz, versos medidos y salida a Fountain, letra e Industry Art, en nueve idiomas. 70 pruebas.
   - Los ids de la fábrica son los nombres de Industry Art sin tildes y con guiones: así las dos apps hablan de lo mismo.
   - Una prueba mostró que «Rosa» y «Rosario» no se marcaban como parecidos: ahora sí, cuando un nombre empieza por el otro.
+- **28-dic-2026 · 1.20.0.** El escritorio: `hoja.js` (editor), `formato.js` (qué se puede), `normas.js` (46 normas y las reglas), `normar.js` (sus pantallas), `dictado.js` y `signos.js`, `oficina.js` (Word, Excel, PowerPoint), `impreso.js` (PDF), `documentos.js`, `crear.js`, `calca.js`, `ideas.js` y `ficha.js`. 80 pruebas y Chromium en 360, 393, 768 y 1280 px, claro y oscuro, español e inglés.
+  - Las reglas se pintan con `CSS.highlights`: el texto no se toca. Donde el navegador no lo tiene, la regla igual se cumple al sacar.
+  - Un Word nuestro lleva la norma, la receta de citas y las reglas en una propiedad propia (`LikeBook`): por eso vuelve entero.
+  - El índice con hojas pide armar el PDF dos o tres veces; Word recibe esos mismos números y los actualiza él.
+  - «/» en un renglón vacío abre los mandos: por eso el renglón apagado se marca con «%%» y no con «//».
+  - Chromium sin lengua UTF-8 llama «download» a todo archivo con tilde. Es del contenedor, no de la app: usar `LC_ALL=C.UTF-8`.

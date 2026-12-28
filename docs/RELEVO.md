@@ -1,4 +1,4 @@
-# Relevo de Like Book (28-dic-2026, versión 1.19.0)
+# Relevo de Like Book (28-dic-2026, versión 1.20.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -47,6 +47,7 @@
 | Nueve idiomas (`tools/idiomas.mjs`, `web/idiomas/`, `Idioma.java`) | ✅ 1.17.0; 61 pruebas, Chromium en inglés, francés, alemán, italiano e indonesio. ⏳ personas que hablen cada lengua y Android real |
 | El taller de investigar (`taller.js`, `mesa.js`, `obra.js`, `referencias.js`, `exportar.js`, `fuentes.js`) | ✅ 1.18.0; 67 pruebas, Chromium en español y alemán, claro y oscuro, con gestos de dos dedos; Word abierto con LibreOffice. ⏳ aparatos reales y las búsquedas desde la app publicada. Sigue la fase 16 (escribir, personajes y canciones) |
 | El taller de escribir (`escribir.js` pantallas, `elenco.js` personajes, `fabrica.js` ideas, `retrato.js` cara, `figura.js` cuerpo, `verso.js` sílabas) | ✅ 1.19.0; 70 pruebas y Chromium en español y alemán, claro y oscuro. ⏳ aparatos reales, alguien que escriba de verdad, y la segunda parte de la fase 16 (`docs/PLAN-VIVO.md`) |
+| El escritorio (`hoja.js` editor, `formato.js` formas, `normas.js` y `normar.js` normas y reglas, `dictado.js` y `signos.js` dictar, `oficina.js` Word, `impreso.js` PDF, `documentos.js`) | ✅ 1.20.0; 80 pruebas y Chromium en cuatro anchos. ⏳ dictar en un celular real y abrir los Word en Word de verdad (se miraron en LibreOffice) |
 | Android firmado | ✅ compila y firma · ⏳ probar en un celular |
 | Consulta de la marca, precio, publicación | ⏳ decide el autor |
 
@@ -87,3 +88,5 @@
 - **Los pedacitos numerados se unen:** las escenas en su acto, las octavas de la Eneida en su libro.
 - **Ajustes ya no está abajo:** se entra por «Tú». Quedaron cinco botones: Inicio, Biblioteca, Buscar, Citas y Tú.
 - **Wikisource, Gutenberg y Standard Ebooks siguen como enlaces** al final de la biblioteca, para quien busque otro.
+- **Las normas (1.20.0)** son datos en `normas.js`: `d` es la hoja, `es` la manera de citar, `rv` lo que se revisa, `re` sus reglas. Lo que cambie de una edición a otra se corrige ahí. La fecha y la fuente de cada dato, en `docs/NORMAS.md`.
+- **Qué sigue:** `docs/FASES.md`, desde la 19. Los pedidos del 28-dic están ahí completos.
