@@ -52,7 +52,7 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 |---|---|---|
 | Un solo diccionario con las palabras de todas las lenguas | ✅ | 84 525 palabras del español, cada una con sus iguales en otras lenguas, y 244 650 de 297 lenguas explicadas en español (náhuatl, quechua, guaraní, maya, wayúu, latín…). Se baja una vez (11 MB) y busca sin internet |
 | Buen léxico y buena ortografía | ✅ | Por qué lleva tilde, con qué rima, cómo se conjuga, las que más se confunden, buscar por lo que significa, y «Ortografía» y «Otra palabra» en el escritorio |
-| Palabras propias de cada lengua | ✅ | «Solo existe allá»: *saudade*, *mamihlapinatapai*, *tlazohcamati* y otras, y se puede recorrer una lengua entera |
+| Palabras propias de cada lengua | ✅ | «Solo existe allá»: *jólabókaflóð*, *mamihlapinatapai*, *ñandutí* y otras, y se puede recorrer una lengua entera |
 | Figuras literarias | ✅ | Treinta y tres, con ejemplo propio, para qué sirve y algo poco conocido. También las busca en los libros que ya leíste |
 | Aprender a escribir | ✅ | «El oficio»: doce pasos con antes, después y algo para probar |
 | Buscador propio, Infinite Tree | ✅ | Obra, artista o frase, en varias fuentes abiertas a la vez, sin servidor |
