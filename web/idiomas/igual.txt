@@ -368,4 +368,54 @@ h|{0}|{1}
 {0}{1}(?:e?[sn])?{2}
 C{0} {1} {2} {3} {4} {5}
 min(100%,{0}vh)
-
+Las meninas
+Totó la Momposina
+jólabókaflóð
+ñandutí
+morriña
+nci quz gn yua arn ay quc kuz yag alc ote zai la ja grc eu ain haw lad pap
+náhuatl
+yagán
+kawésqar
+otomí
+tú
+él, ella, usted
+ellos, ustedes
+él o ella
+de {0}
+Las que más se confunden
+{0} de <b>{1}</b>
+(?<!\p{L}){0}(?!\p{L})
+como|igual que|parecid[oa]s? a|cual
+like|as if
+como|igual a
+comme|ainsi que|tel(?:le)? qu
+come|quasi fosse
+wie ein(?:e[rmns]?)?|als ob
+als een|alsof
+com un[as]?|igual que
+e|né
+(?<=\p{L}[\p{L}, ]{6,})(?<!\p{L})(?:{0}) (?:un[ao]?s?|el|la|los|las|si|a|an|the|um|uma|o|a|une?|les?|uno|il|lo)(?!\p{L})
+(?<!\p{L})(?:{0})(?!\p{L})
+(?<![\p{L}&#]){0}(?!\p{L})
+Wikiquote
+Wikipedia
+Wikidata
+Open Library
+Internet Archive
+(texts OR audio)
+Apple Music
+JustWatch
+Google Arts & Culture
+Europeana
+WorldCat
+ISBN <b>{0}</b> {1}
+{0} m
+{0} km
+Wikipedia, CC BY-SA
+YouTube
+Discord
+Reddit
+Facebook
+{0} painting
+Google Lens

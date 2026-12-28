@@ -69,3 +69,8 @@
   - Al soltar un enlace hay un tope de 6 MB: uno corto podría inflarse hasta llenar la memoria.
   - La firma es ECDSA P-256 del navegador. La llave privada vive en `varios/firma` y va en la copia de seguridad.
   - El código QR llega ahora a la versión 20 (666 letras). Se comprobó leyéndolo con OpenCV.
+- **28-dic-2026 · 1.23.0.** Fase 21 en Like Book. `lexico.js` (el diccionario, puro), `consulta.js` (pantallas), `figuras.js` y `aprende.js`; `arbol.js` (fuentes, puro) y `raices.js` (pantallas), que son el mismo archivo en Like Music. 97 pruebas.
+  - El diccionario sale de Wikcionario en español (CC BY-SA 4.0), por la extracción de kaikki.org: `python3 -I tools/diccionario.py es-extract.jsonl.gz web/diccionario`, y después se pone la firma nueva en `FIRMA_LX`. No va dentro del APK.
+  - Wikidata: con los números puestos en la consulta y los nombres pedidos afuera, pasa de 25 segundos a menos de uno.
+  - Internet Archive: se dejan afuera las copias subidas por cualquiera sin licencia. «Gratis, completo» solo sale si hay licencia, colección conocida o es de antes de 1931.
+  - Desde esta máquina Wikipedia y Apple contestan 429 y 403 por la dirección compartida; la app sigue con las demás y lo dice.

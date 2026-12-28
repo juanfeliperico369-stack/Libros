@@ -47,6 +47,21 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.23 · Diccionario, figuras e Infinite Tree (fase 21)
+| Pedido | Estado | Cómo quedó |
+|---|---|---|
+| Un solo diccionario con las palabras de todas las lenguas | ✅ | 84 525 palabras del español, cada una con sus iguales en otras lenguas, y 244 650 de 297 lenguas explicadas en español (náhuatl, quechua, guaraní, maya, wayúu, latín…). Se baja una vez (11 MB) y busca sin internet |
+| Buen léxico y buena ortografía | ✅ | Por qué lleva tilde, con qué rima, cómo se conjuga, las que más se confunden, buscar por lo que significa, y «Ortografía» y «Otra palabra» en el escritorio |
+| Palabras propias de cada lengua | ✅ | «Solo existe allá»: *jólabókaflóð*, *mamihlapinatapai*, *ñandutí* y otras, y se puede recorrer una lengua entera |
+| Figuras literarias | ✅ | Treinta y tres, con ejemplo propio, para qué sirve y algo poco conocido. También las busca en los libros que ya leíste |
+| Aprender a escribir | ✅ | «El oficio»: doce pasos con antes, después y algo para probar |
+| Buscador propio, Infinite Tree | ✅ | Obra, artista o frase, en varias fuentes abiertas a la vez, sin servidor |
+| Dónde conseguir un libro | ✅ | Gratis y legal, biblioteca, universidad, librerías de tu país, usados, ofertas y sitios cerca de ti en el mapa. ⏳ Ningún mapa sabe qué hay hoy en el estante: se dice, y sale el teléfono |
+| Raíces, contexto y obras parecidas | ✅ | Con Wikidata y Wikipedia; se abre también desde el taller con lo que estás escribiendo |
+| Opiniones y crítica | ✅ | Cómo la recibieron, estudios abiertos y análisis en video |
+| Comunidades | ✅ | Lemmy adentro; Reddit, Discord, Facebook, Mastodon y Telegram con su búsqueda lista (no dejan leer desde afuera) |
+| «Shazam para arte» | ✅ por una línea o una foto | La frase se busca dentro de libros y canciones. La foto se compara aquí mismo con lo que traen unas palabras: no sale del equipo. ⏳ Por sonido llega con la fase 23 |
+
 ## 1.22 · Leer con ganas y publicar sin servidores (fases 17 y 20)
 | Pedido | Estado | Cómo quedó |
 |---|---|---|
