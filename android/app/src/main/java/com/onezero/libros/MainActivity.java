@@ -48,6 +48,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -142,6 +145,27 @@ public final class MainActivity extends Activity {
     /** Desde Android 16 el botón atrás ya no pasa por onBackPressed: llega por el despachador (API 33 en adelante). */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { atras(); }
     private void atras() { if (lista) emitir("atras", null); else moveTaskToBack(true); }
+
+    // ---- Una página que la persona pidió ----
+    /** Baja una sola página, la que la persona compartió o escribió, como lo haría su navegador: sin cookies, sin seguir enlaces y sin tocar la red de la casa. */
+    private void traerPagina(String u0) {
+        new Thread(() -> {
+            HttpURLConnection c = null; try {
+                String u = u0; for (int i = 0; ; i++) {
+                    URL x = new URL(u); if (!"https".equals(x.getProtocol()) || i > 5) throw new IOException("direccion"); for (InetAddress a : InetAddress.getAllByName(x.getHost())) if (a.isSiteLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress() || (a.getAddress()[0] & 0xfe) == 0xfc) throw new IOException("red propia");
+                    c = (HttpURLConnection) x.openConnection(); c.setInstanceFollowRedirects(false); c.setConnectTimeout(15000); c.setReadTimeout(20000); c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) LikeBook (reader app)"); c.setRequestProperty("Accept", "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.5"); c.setRequestProperty("Accept-Language", Locale.getDefault().toLanguageTag());
+                    int r = c.getResponseCode(); if (r >= 300 && r < 400 && c.getHeaderField("Location") != null) { u = new URL(x, c.getHeaderField("Location")).toString(); c.disconnect(); continue; } if (r != 200) throw new IOException("respuesta " + r); break;
+                }
+                String t = String.valueOf(c.getContentType()).toLowerCase(Locale.ROOT); boolean pdf = t.contains("pdf"); if (!pdf && !t.contains("html") && !t.contains("text/")) throw new IOException("tipo"); File d = recibidos(); if (!d.isDirectory() && !d.mkdirs()) throw new IOException("carpeta"); File f = File.createTempFile("pagina", pdf ? ".pdf" : ".html", d);
+                try (InputStream in = c.getInputStream(); FileOutputStream s = new FileOutputStream(f)) {
+                    if (pdf) { byte[] b = new byte[65536]; long total = 0; for (int n; (n = in.read(b)) > 0; ) { if ((total += n) > 60_000_000) throw new IOException("grande"); s.write(b, 0, n); } }
+                    else { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[65536]; for (int n; (n = in.read(b)) > 0; ) { if (o.size() + n > 8_000_000) throw new IOException("grande"); o.write(b, 0, n); } java.util.regex.Matcher m = java.util.regex.Pattern.compile("charset\\s*=\\s*[\"']?([\\w-]+)").matcher(t + " " + new String(o.toByteArray(), 0, Math.min(o.size(), 2048), StandardCharsets.ISO_8859_1)); java.nio.charset.Charset ju = StandardCharsets.UTF_8; if (m.find()) try { ju = java.nio.charset.Charset.forName(m.group(1)); } catch (IllegalArgumentException e) { /* un nombre raro: casi siempre es UTF-8 */ } s.write(("<!--likebook " + u.replaceAll("[\\s>]", "") + "-->" + new String(o.toByteArray(), ju)).getBytes(StandardCharsets.UTF_8)); }
+                }
+                String n = pdf ? new URL(u).getPath().replaceAll(".*/", "") : "Pagina.html"; synchronized (entradas) { entradas.add(new Recibido(f, n.isEmpty() ? "Pagina.pdf" : n)); } runOnUiThread(this::entregar);
+            } catch (IOException | SecurityException e) { try { emitir("pagina-no", new JSONObject().put("u", u0)); } catch (JSONException y) { throw new IllegalStateException(y); } }
+            finally { if (c != null) c.disconnect(); }
+        }).start();
+    }
 
     // ---- Recibir de otro equipo ----
     private File recibidos() { return new File(getCacheDir(), "recibidos"); }
@@ -245,6 +269,7 @@ public final class MainActivity extends Activity {
                     case "vecinos": if (!o.optBoolean("si")) { vecinos.parar(); return; } vecinos.buscar((l) -> { JSONArray a = new JSONArray(); for (Vecinos.Vecino v : l) a.put(v.nombre); try { emitir("vecinos", new JSONObject().put("l", a)); } catch (JSONException e) { throw new IllegalStateException(e); } }); return;
                     case "destino": destino = vecinos.cual(o.optString("n")); numero = o.optString("x").replaceAll("\\D", ""); return;
                     case "dictar": if (!o.optBoolean("si")) { if (oidor != null) oidor.parar(); return; } if (oidor == null) oidor = new Oidor(MainActivity.this); oidor.empezar(o.optString("l")); return;
+                    case "pagina": traerPagina(o.optString("u")); return;
                     case "teclado": ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(web, 0); return;
                     case "vibra": vibrar(o.optJSONArray("p")); return;
                     case "mandar": abrir(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.optString("x")), null)); return;

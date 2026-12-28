@@ -419,3 +419,26 @@ Reddit
 Facebook
 {0} painting
 Google Lens
+f{0}
+sin texto
+javascript:(()=>{const s=getSelection(),q=document.createElement('div');if(s&&String(s).length>200)for(let i=0;i<s.rangeCount;i++)q.append(s.getRangeAt(i).cloneContents());const h='
+'+(q.textContent.length>200?'
+'+document.head.innerHTML+'
+'+q.innerHTML+'
+Wattpad
+Inkitt
+Royal Road
+Booknet
+Archive of Our Own
+Tapas
+Substack
+Medium
+Zenodo
+Peliplat
+Letterboxd
+Tower of God
+La casa de papel
+Europe PMC
+OpenAIRE
+AniList
+DOI <b>{0}</b> {1}

@@ -74,3 +74,9 @@
   - Wikidata: con los números puestos en la consulta y los nombres pedidos afuera, pasa de 25 segundos a menos de uno.
   - Internet Archive: se dejan afuera las copias subidas por cualquiera sin licencia. «Gratis, completo» solo sale si hay licencia, colección conocida o es de antes de 1931.
   - Desde esta máquina Wikipedia y Apple contestan 429 y 403 por la dirección compartida; la app sigue con las demás y lo dice.
+- **28-dic-2026 · 1.24.0.** Más cobertura. `limpia.js` (de página a artículo, puro) y `deweb.js` (pantallas de «Traer una página»); modos en `arbol.js` y `raices.js`; «Llevarla a otra plataforma» en `publica.js`; orden `pagina` en Android. 104 pruebas.
+  - Una página web no puede leer otra (CORS). Por eso hay tres caminos: el celular la pide él mismo, el botón la manda de pestaña a pestaña con `postMessage`, o llega en archivo.
+  - `.mhtml` es un correo: partes con *quoted-printable* y *base64*. Se lee sin librerías y las imágenes vienen adentro.
+  - Europe PMC entrega el texto completo en XML (JATS): de ahí sale el libro con sus títulos y referencias.
+  - arXiv, MangaDex, SciELO y Semantic Scholar no dejan consultar desde el navegador; arXiv llega por OpenAlex y a SciELO se va con la búsqueda lista.
+  - El teléfono pide la página sin cookies, solo por https y nunca a direcciones de la red de la casa.

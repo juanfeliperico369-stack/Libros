@@ -47,6 +47,15 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.24 · Más cobertura
+| Pedido | Estado | Cómo quedó |
+|---|---|---|
+| Artículos y tesis, de academia y de ciencia | ✅ | «Artículos» y «Tesis» en Infinite Tree: OpenAlex, DOAJ, Europe PMC, HAL y OpenAIRE. Cada uno dice qué tan firme es: revista, sin revisar, tesis o retirado. Los de Europe PMC se leen adentro |
+| Pseudociencias | ✅ | «Al margen»: lo que decían y lo que se midió después, uno al lado del otro. La etiqueta la pone Wikidata, no la app, y no se esconde nada |
+| Wattpad, WEBTOON, Peliplat y otras | ✅ | «Historietas y series» (AniList y TVmaze) con el sitio oficial de cada una; búsqueda lista en veinticinco sitios; y al revés, «Llevarla a otra plataforma» copia lo escrito con su formato, por capítulos. ⏹ Leer adentro lo que está en Wattpad o WEBTOON: no lo permiten |
+| Traer páginas para que el sistema las procese | ✅ | «Traer una página»: compartir el enlace (Android), botón «A Like Book» en el navegador, o archivo .html, .mhtml y PDF. Llega sin menús ni avisos, con autor, fecha y enlace |
+| Expandir la cobertura | ✅ Like Book · 🔄 Like Music | El mismo motor pasa a Like Music en la 3.20.0 |
+
 ## 1.23 · Diccionario, figuras e Infinite Tree (fase 21)
 | Pedido | Estado | Cómo quedó |
 |---|---|---|

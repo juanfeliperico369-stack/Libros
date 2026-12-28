@@ -11,6 +11,7 @@ App de lectura para Android y web, de Infinite Tree. El repositorio se llama `Li
 - **Un taller para investigar:** una mesa donde se unen ideas y citas, fuentes abiertas de todo el mundo, y el trabajo sale en Word, EPUB o página web con su bibliografía.
 - **Un taller para escribir:** una chispa para empezar, personajes con cara, cuerpo, altura y voz propias, y la obra sale en Word, EPUB, Fountain o como letra de canción.
 - **Habla nueve idiomas:** español, inglés, portugués, francés, italiano, alemán, neerlandés, catalán e indonesio. Se pone solo en el de tu equipo.
+- **Traer una página:** un artículo, un blog o una tesis de la web llega limpio y se lee, se oye y se subraya sin internet.
 - **Infinite Tree:** escribe una obra, un artista o una frase y dice dónde conseguirla gratis o comprarla, qué biblioteca queda cerca, de qué raíces salió, qué se ha dicho de ella y con quién hablarla. Pregunta en fuentes abiertas, sin servidor propio.
 - **Un solo diccionario:** el español completo y palabras de 297 lenguas, desde el inglés hasta el náhuatl y el quechua. Se baja una vez y busca sin internet. Datos de Wikcionario, CC BY-SA 4.0.
 - **Enseña a escribir:** 33 figuras literarias, que también busca en tus libros, y el oficio en doce pasos.
