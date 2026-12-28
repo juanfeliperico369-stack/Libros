@@ -846,7 +846,6 @@
 "<b>Idioma</b>": "<b>Idioma</b>",
 "Las voces «en línea» envían el texto a quien las hace. Las demás hablan sin salir del equipo.": "Les veus «en línia» envien el text a qui les fa. Les altres parlen sense sortir de l’aparell.",
 "<b>Voz</b>": "<b>Veu</b>",
-"Este equipo no trae otras voces en español.": "Aquest aparell no porta altres veus en castellà.",
 "No hay voces para este idioma.": "No hi ha veus per a aquest idioma.",
 "Se instalan en los ajustes de Android, en «Salida de texto a voz».": "S’instal·len als ajustos d’Android, a «Síntesi de veu».",
 "Prueba en Chrome, Edge o Safari, o instala una en tu sistema.": "Prova amb Chrome, Edge o Safari, o instal·la’n una al teu sistema.",
@@ -4454,5 +4453,7 @@
 "Donde hay un punto, el equipo vibra.": "On hi ha un punt, l’equip vibra.",
 "Donde hay un punto, suena.": "On hi ha un punt, sona.",
 "Cierra los ojos y pasa el dedo despacio. {0}": "Tanca els ulls i passa el dit a poc a poc. {0}",
-"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "A Android es demana avisar, per mostrar els controls del narrador amb la pantalla apagada. El micròfon es demana només si vols dictar o gravar-te per comparar com pronuncies. Aquest enregistrament no es desa ni surt de l’equip. No es demana veure els teus fitxers: només arriba el que tu triïs."
+"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "A Android es demana avisar, per mostrar els controls del narrador amb la pantalla apagada. El micròfon es demana només si vols dictar o gravar-te per comparar com pronuncies. Aquest enregistrament no es desa ni surt de l’equip. No es demana veure els teus fitxers: només arriba el que tu triïs.",
+"Este equipo no trae otras voces para este idioma.": "Aquest equip no porta altres veus per a aquest idioma.",
+"Cómo se pronuncia cada idioma lo aprendió del Wikcionario (CC BY-SA 4.0), que reúne kaikki.org. En inglés, también de Misaki (Apache 2.0) y del diccionario CMU.": "Com es pronuncia cada idioma ho ha après del Viccionari (CC BY-SA 4.0), que recull kaikki.org. En anglès, també de Misaki (Apache 2.0) i del diccionari CMU."
 }

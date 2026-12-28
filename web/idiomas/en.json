@@ -846,7 +846,6 @@
 "<b>Idioma</b>": "<b>Language</b>",
 "Las voces «en línea» envían el texto a quien las hace. Las demás hablan sin salir del equipo.": "“Online” voices send the text to whoever makes them. The others speak without leaving the device.",
 "<b>Voz</b>": "<b>Voice</b>",
-"Este equipo no trae otras voces en español.": "This device has no other Spanish voices.",
 "No hay voces para este idioma.": "There are no voices for this language.",
 "Se instalan en los ajustes de Android, en «Salida de texto a voz».": "They’re installed in Android settings, under “Text-to-speech output”.",
 "Prueba en Chrome, Edge o Safari, o instala una en tu sistema.": "Try Chrome, Edge or Safari, or install one on your system.",
@@ -4454,5 +4453,7 @@
 "Donde hay un punto, el equipo vibra.": "Where there’s a dot, the device vibrates.",
 "Donde hay un punto, suena.": "Where there’s a dot, it makes a sound.",
 "Cierra los ojos y pasa el dedo despacio. {0}": "Close your eyes and slide your finger slowly. {0}",
-"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "On Android it asks to notify you, to show the narrator’s controls with the screen off. It asks for the microphone only if you are going to dictate or record yourself to compare how you pronounce. That recording isn’t saved and doesn’t leave the device. It doesn’t ask to see your files: only the one you choose comes in."
+"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "On Android it asks to notify you, to show the narrator’s controls with the screen off. It asks for the microphone only if you are going to dictate or record yourself to compare how you pronounce. That recording isn’t saved and doesn’t leave the device. It doesn’t ask to see your files: only the one you choose comes in.",
+"Este equipo no trae otras voces para este idioma.": "This device has no other voices for this language.",
+"Cómo se pronuncia cada idioma lo aprendió del Wikcionario (CC BY-SA 4.0), que reúne kaikki.org. En inglés, también de Misaki (Apache 2.0) y del diccionario CMU.": "It learned how each language is pronounced from Wiktionary (CC BY-SA 4.0), gathered by kaikki.org. For English, also from Misaki (Apache 2.0) and the CMU dictionary."
 }

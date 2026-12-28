@@ -846,7 +846,6 @@
 "<b>Idioma</b>": "<b>Bahasa</b>",
 "Las voces «en línea» envían el texto a quien las hace. Las demás hablan sin salir del equipo.": "Suara “daring” mengirim teks ke pembuatnya. Yang lain berbicara tanpa keluar dari perangkat.",
 "<b>Voz</b>": "<b>Suara</b>",
-"Este equipo no trae otras voces en español.": "Perangkat ini tidak punya suara bahasa Spanyol lain.",
 "No hay voces para este idioma.": "Tidak ada suara untuk bahasa ini.",
 "Se instalan en los ajustes de Android, en «Salida de texto a voz».": "Dipasang di pengaturan Android, di “Output text-to-speech”.",
 "Prueba en Chrome, Edge o Safari, o instala una en tu sistema.": "Coba di Chrome, Edge, atau Safari, atau pasang satu di sistemmu.",
@@ -4454,5 +4453,7 @@
 "Donde hay un punto, el equipo vibra.": "Di tempat ada titik, perangkat bergetar.",
 "Donde hay un punto, suena.": "Di tempat ada titik, terdengar bunyi.",
 "Cierra los ojos y pasa el dedo despacio. {0}": "Tutup mata dan geser jari pelan-pelan. {0}",
-"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "Di Android diminta izin memberi tahu, untuk menampilkan kendali narator saat layar mati. Mikrofon hanya diminta jika kamu akan mendikte atau merekam diri untuk membandingkan pelafalan. Rekaman itu tidak disimpan dan tidak keluar dari perangkat. Tidak diminta melihat berkasmu: yang masuk hanya yang kamu pilih."
+"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "Di Android diminta izin memberi tahu, untuk menampilkan kendali narator saat layar mati. Mikrofon hanya diminta jika kamu akan mendikte atau merekam diri untuk membandingkan pelafalan. Rekaman itu tidak disimpan dan tidak keluar dari perangkat. Tidak diminta melihat berkasmu: yang masuk hanya yang kamu pilih.",
+"Este equipo no trae otras voces para este idioma.": "Perangkat ini tidak punya suara lain untuk bahasa ini.",
+"Cómo se pronuncia cada idioma lo aprendió del Wikcionario (CC BY-SA 4.0), que reúne kaikki.org. En inglés, también de Misaki (Apache 2.0) y del diccionario CMU.": "Cara mengucapkan tiap bahasa dipelajari dari Wiktionary (CC BY-SA 4.0), yang dihimpun kaikki.org. Untuk bahasa Inggris, juga dari Misaki (Apache 2.0) dan kamus CMU."
 }

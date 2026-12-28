@@ -1,23 +1,23 @@
 // El narrador. En Android habla un servicio, y por eso sigue con la pantalla apagada; en la web, la voz del navegador. El libro no se envía a ningún lado… salvo que la voz escogida diga que es «en línea».
 import { ES_ANDROID, espera } from './base.js';
 import { S } from './estado.js';
-import { GA, RECETAS, adelantarG, alcanzaG, callarG, decirG, haciendoDe, recetaDe } from './garganta.js';
+import { RECETAS, adelantarG, alcanzaG, callarG, decirG, estadoG, hablaG, haciendoDe, recetaDe } from './garganta.js';
 import { cadenaVoz } from './salida.js';
 export const V = { suena: false, cola: [], i: 0, al: null, voces: [], pide: null, turno: 0, dormir: 0, finCap: false };
 const orden = (o) => window.LBAndroid.orden(JSON.stringify(o));
-/** Las voces de la casa. Se bajan una vez y hablan sin internet; leen en español. */
-export const PROPIAS = [{ id: 'propia:faro', n: 'Faro', d: 'Hombre, voz grave y pareja. Para oír una hora seguida.', l: 'es', propia: 'faro' }, { id: 'propia:marea', n: 'Marea', d: 'Mujer, voz serena y con aire entre frases.', l: 'es', propia: 'marea' }, { id: 'propia:mia', n: 'A tu medida', d: 'La armas tú con cinco perillas.', l: 'es', propia: 'mia' }];
-const guardadasV = () => (S.ajustes.mias || []).map((x) => ({ id: `propia:mia:${x.id}`, n: x.n, d: 'Voz tuya.', l: 'es', propia: `mia:${x.id}` }));
+/** Las voces de la casa. Se bajan una vez por idioma y hablan sin internet. */
+export const PROPIAS = [{ id: 'propia:faro', n: 'Faro', d: 'Hombre, voz grave y pareja. Para oír una hora seguida.', propia: 'faro' }, { id: 'propia:marea', n: 'Marea', d: 'Mujer, voz serena y con aire entre frases.', propia: 'marea' }, { id: 'propia:mia', n: 'A tu medida', d: 'La armas tú con cinco perillas.', propia: 'mia' }];
+const guardadasV = () => (S.ajustes.mias || []).map((x) => ({ id: `propia:mia:${x.id}`, n: x.n, d: 'Voz tuya.', propia: `mia:${x.id}` }));
 /** Las cinco perillas de una voz armada por la persona. */
 export const medidaDe = (cual) => (cual === 'mia' ? S.ajustes.medida : (S.ajustes.mias || []).find((x) => `mia:${x.id}` === cual)?.medida);
-const hayPropias = () => GA.estado === 'lista' && !V.sinPropia;
+const hayPropias = (l) => estadoG(l) === 'lista' && !V.sinPropia;
 /** Cómo suena una voz propia en un pedazo: un personaje cambia un poco el tamaño de la garganta y las identidades, y sigue siendo la misma persona actuando. Pura. */
 export const recetaPara = (cual, tono = 1, medida = {}) => haciendoDe(cual.startsWith('mia') ? recetaDe(medida) : RECETAS[cual] || RECETAS.faro, tono);
 /** Las voces instaladas: [{ id, n: nombre, l: idioma, red }]. Primero las de la casa. */
-export function vocesDe(idioma) { const l = V.voces.filter((v) => v.l.slice(0, 2).toLowerCase() === idioma); return [...(idioma === 'es' && hayPropias() ? [...PROPIAS, ...guardadasV()] : []), ...ordenarV(l)]; }
+export function vocesDe(idioma) { const l = V.voces.filter((v) => v.l.slice(0, 2).toLowerCase() === idioma); return [...(hayPropias(idioma) ? [...PROPIAS, ...guardadasV()] : []), ...ordenarV(l)]; }
 const ordenarV = (l) => l.sort((a, b) => (b.co || 0) - (a.co || 0) || Number(a.red) - Number(b.red) || a.n.localeCompare(b.n));
 export function cargarVoces() { if (ES_ANDROID) return orden({ o: 'voces' }); const s = window.speechSynthesis; if (!s) return undefined; const lee = () => { V.voces = s.getVoices().map((v) => ({ id: v.voiceURI, n: v.name.replace(/^(Microsoft|Google) /, ''), l: v.lang.replace('_', '-'), red: !v.localService, co: /es[-_](CO|MX|US|419)/i.test(v.lang) ? 1 : 0 })); V.al?.('voces'); }; lee(); s.addEventListener?.('voiceschanged', lee); return undefined; }
-export const hayVoz = () => ES_ANDROID || typeof window.speechSynthesis === 'object' || GA.estado !== 'no';
+export const hayVoz = () => ES_ANDROID || typeof window.speechSynthesis === 'object' || hablaG('es');
 const ajuste = (p) => ({ ritmo: Math.max(0.4, Math.min(3, S.ajustes.ritmo * (S.ajustes.actuar ? p.ritmo : 1))), tono: Math.max(0.5, Math.min(1.8, S.ajustes.tono * (S.ajustes.actuar ? p.tono : 1))) });
 const vozDe = (l) => { const id = S.ajustes.voz[l]; const v = vocesDe(l); return v.find((x) => x.id === id) || v[0]; };
 /** La voz de un pedazo: la del personaje, si la persona le escogió una y está instalada, o la del narrador. */
@@ -38,7 +38,7 @@ function mandar(nueva) { const l = V.cola.slice(nueva ? V.i : V.mandado); V.mand
 async function decirWeb(turno) {
   const s = window.speechSynthesis; while (V.suena && turno === V.turno) { if (V.i >= V.cola.length - 6 && V.pide) { const mas = await V.pide(); if (mas?.length) V.cola.push(...mas); else V.pide = null; } const p = V.cola[V.i]; if (!p) { V.suena = false; if (ES_ANDROID) orden({ o: 'callar' }); V.al('fin'); return; } V.al('pedazo', p); const a = ajuste(p); const pr = recetaDePedazo(p);
     if (pr) {
-      const r = recetaDePedazo; const sig = V.cola[V.i + 1]; let siguio = true; try { siguio = await decirG(p.t, pr, { vel: a.ritmo, sale: cadenaVoz, alEmpezar: () => { const rs = sig && turno === V.turno && r(sig); if (rs) adelantarG(sig.t, rs, ajuste(sig).ritmo); }, alPalabra: (x, z) => { if (turno === V.turno) V.al('palabra', { p, a: x, z }); } }); } catch (e) { console.warn(e); siguio = null; } if (turno !== V.turno) return;
+      const r = recetaDePedazo; const sig = V.cola[V.i + 1]; let siguio = true; try { siguio = await decirG(p.t, pr, { l: p.l, vel: a.ritmo, sale: cadenaVoz, alEmpezar: () => { const rs = sig && turno === V.turno && r(sig); if (rs) adelantarG(sig.t, rs, ajuste(sig).ritmo, sig.l); }, alPalabra: (x, z) => { if (turno === V.turno) V.al('palabra', { p, a: x, z }); } }); } catch (e) { console.warn(e); siguio = null; } if (turno !== V.turno) return;
       if (siguio === null || (!alcanzaG() && (ES_ANDROID || s?.getVoices().length))) { V.sinPropia = siguio === null ? 'falla' : 'lenta'; if (siguio) V.i++; V.al('sinpropia'); if (ES_ANDROID) { mandar(true); return; } continue; }
       if (siguio) { await espera((S.ajustes.actuar ? p.pausa : 160) / S.ajustes.ritmo); if (turno !== V.turno) return; V.i++; if (revisarSueno(p)) return; } continue;
     } if (!s) { V.suena = false; V.al('fallo'); return; }

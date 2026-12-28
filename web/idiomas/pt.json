@@ -846,7 +846,6 @@
 "<b>Idioma</b>": "<b>Idioma</b>",
 "Las voces «en línea» envían el texto a quien las hace. Las demás hablan sin salir del equipo.": "As vozes “online” enviam o texto a quem as faz. As outras falam sem sair do aparelho.",
 "<b>Voz</b>": "<b>Voz</b>",
-"Este equipo no trae otras voces en español.": "Este aparelho não traz outras vozes em espanhol.",
 "No hay voces para este idioma.": "Não há vozes para este idioma.",
 "Se instalan en los ajustes de Android, en «Salida de texto a voz».": "Instalam-se nos ajustes do Android, em “Conversão de texto em voz”.",
 "Prueba en Chrome, Edge o Safari, o instala una en tu sistema.": "Tente no Chrome, Edge ou Safari, ou instale uma no seu sistema.",
@@ -4454,5 +4453,7 @@
 "Donde hay un punto, el equipo vibra.": "Onde há um ponto, o aparelho vibra.",
 "Donde hay un punto, suena.": "Onde há um ponto, soa.",
 "Cierra los ojos y pasa el dedo despacio. {0}": "Feche os olhos e passe o dedo devagar. {0}",
-"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "No Android pede-se para avisar, para mostrar os controles do narrador com a tela apagada. O microfone só é pedido se você for ditar ou se gravar para comparar como pronuncia. Essa gravação não é guardada nem sai do aparelho. Não se pede para ver seus arquivos: só chega o que você escolher."
+"En Android se pide avisar, para mostrar los controles del narrador con la pantalla apagada. El micrófono se pide solo si vas a dictar o a grabarte para comparar cómo pronuncias. Esa grabación no se guarda ni sale del equipo. No se pide ver tus archivos: solo llega el que tú escojas.": "No Android pede-se para avisar, para mostrar os controles do narrador com a tela apagada. O microfone só é pedido se você for ditar ou se gravar para comparar como pronuncia. Essa gravação não é guardada nem sai do aparelho. Não se pede para ver seus arquivos: só chega o que você escolher.",
+"Este equipo no trae otras voces para este idioma.": "Este aparelho não tem outras vozes para este idioma.",
+"Cómo se pronuncia cada idioma lo aprendió del Wikcionario (CC BY-SA 4.0), que reúne kaikki.org. En inglés, también de Misaki (Apache 2.0) y del diccionario CMU.": "Ela aprendeu como se pronuncia cada idioma com o Wikcionário (CC BY-SA 4.0), reunido pelo kaikki.org. Em inglês, também com o Misaki (Apache 2.0) e o dicionário CMU."
 }
