@@ -64,3 +64,8 @@
   - Una nota suelta es una obra con `su: 1`: por eso entra en las copias y se deshace sin código nuevo.
   - La cara de un personaje es un SVG con su `viewBox`: se mete dentro de la viñeta cambiando solo la etiqueta de apertura.
   - Las listas de palabras dejan por fuera las que en otro lado quieren decir otra cosa («parche», «golpe»). Mejor callar que señalar mal.
+- **28-dic-2026 · 1.22.0.** Fases 17 y 20. `ganas.js` (cuentas y preguntas) y `rumbo.js` (pantallas); `firmar.js` (enlace, firma y EPUB sellado) y `publica.js` (pantallas).
+  - Lo que viaja sale de `documentoO`, no de la obra: así nunca se van los nombres tapados, los borradores ni la mesa.
+  - Al soltar un enlace hay un tope de 6 MB: uno corto podría inflarse hasta llenar la memoria.
+  - La firma es ECDSA P-256 del navegador. La llave privada vive en `varios/firma` y va en la copia de seguridad.
+  - El código QR llega ahora a la versión 20 (666 letras). Se comprobó leyéndolo con OpenCV.

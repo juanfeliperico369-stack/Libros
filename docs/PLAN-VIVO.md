@@ -47,6 +47,19 @@ El plan de las dos apps, por fases, está en `docs/FASES.md`. Lo que pide la gen
 - ✅ 1.6.0 · **Tu propia letra** (TTF, OTF o WOFF), pedida por quienes usan una para dislexia
 - ✅ 1.10.0 · Más colores para subrayar, series, índices de varios niveles
 
+## 1.22 · Leer con ganas y publicar sin servidores (fases 17 y 20)
+| Pedido | Estado | Cómo quedó |
+|---|---|---|
+| Predecir cuánto le va a durar el libro a cada persona | ✅ | En la ficha del libro, con dos fechas y no una. Cuenta los días sin leer y la velocidad en ese libro |
+| Planes y rutinas de lectura | ✅ | «Leer con ganas»: cinco rumbos, cuánto y después de qué. Propone parar al final de un capítulo. Recordatorio en el calendario del equipo |
+| Exámenes o trivia | ✅ | «¿Qué recuerdo?»: tres preguntas sacadas del mismo libro, solo de lo ya leído, y «Ver dónde está» |
+| Rehabilitar la atención | ✅ | Ratos que crecen 25 % si se fueron volando y bajan si costaron. Lo que da vueltas en la cabeza se anota y se suelta |
+| «Adictas a lo bueno», sin trampas | ✅ | Sin rachas, sin puntos que se pierden, con un final a la vista: «Por hoy está» |
+| Escoger sin prejuicios | ✅ | «Tres comienzos» sin título ni autor |
+| Publicar sin servidores | ✅ | La obra viaja en el enlace, después del `#`, o en un EPUB firmado que abre cualquier lector |
+| Estanterías propias | ✅ | Una página con todas tus obras, para poner donde quieras |
+| Contestarle a quien escribe | ✅ | «Una carta», con lo que se subrayó |
+
 ## 1.21 · Tu voz, tus notas y tu cómic (fases 16 y 19)
 | Pedido | Estado | Cómo quedó |
 |---|---|---|

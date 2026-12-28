@@ -1,4 +1,4 @@
-# Relevo de Like Book (28-dic-2026, versión 1.21.0)
+# Relevo de Like Book (28-dic-2026, versión 1.22.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
