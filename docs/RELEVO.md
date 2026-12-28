@@ -1,5 +1,7 @@
 # Relevo de Like Book (28-dic-2026, versión 1.30.0)
 
+> **Expediente (28-dic):** los diecisiete documentos están en `docs/expediente/`; los de negocio y derechos, en `privado/`, que no se sube. La página oficial es `web/oficial/` y la arma `tools/oficial.mjs`. **Lo que sigue, en orden:** otra IA audita (`06-PROMPT-DE-AUDITORIA.md`) y deja sus notas en `docs/auditorias/` · se arreglan · se cierra el plan de negocio · se muda lo privado a un repositorio privado.
+
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
 

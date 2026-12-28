@@ -28,4 +28,6 @@ npm run -s construir   # dist/index.html, un solo archivo, y los recursos de And
 npm run -s prueba      # 97 pruebas, unos tres segundos
 ```
 
+**Conocerla:** https://juanfeliperico369-stack.github.io/Libros/oficial/
+**Todos los documentos:** [`docs/expediente/`](docs/expediente/README.md). **Auditarla:** [`docs/expediente/06-PROMPT-DE-AUDITORIA.md`](docs/expediente/06-PROMPT-DE-AUDITORIA.md).
 Para trabajar aquí: `CLAUDE.md`, y después `docs/RELEVO.md`.
