@@ -1,4 +1,4 @@
-# Relevo de Like Book (28-dic-2026, versión 1.28.1)
+# Relevo de Like Book (28-dic-2026, versión 1.29.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -68,6 +68,7 @@
 ## Decisiones tomadas mientras el autor contesta
 - **Los libros abiertos en la 1.0** aprenden solos los lugares nuevos. Para ver sus notas al pie y sus tablas hay que volver a abrir el archivo: se conserva por dónde iba, las citas y lo corregido.
 - **Nombre: Like Book, definitivo** (el autor, 26-dic: «el nombre es like book, ese es el nombre definitivo»). Se cambia en `nombre`, en `package.json`, y sale en todas partes. El repositorio y la dirección web siguen llamándose `Libros` para no romper los enlaces. Pendiente del autor: «Likebook» es marca de unos lectores electrónicos de Boyue; hay que consultarlo en la SIC antes de publicar en tiendas.
+- **Quién es quién (1.29.0):** `siluetas.js` es puro (sin `document`). `repartoDe(l, caps)` en `app.js` guarda el último reparto, con la llave en el libro, el lugar y las correcciones; todo recibe `hasta` y nada mira más allá. Las palabras de cada rasgo y animal están por idioma en `RASGOS_SI` y `BICHOS`: van sin tildes, porque el texto pasa por `llano`. Un patrón con `\p{L}` y `u` costaba tres veces más que `[a-z]`.
 - **Leer papel (1.28.0):** `lupa.js` lee una hoja dibujada y `escaneado.js` lleva la fila, la pausa y el libro. Las piezas (`web/lupa/*.bin`) se arman con `tools/lupa.mjs`, que imprime la tabla de firmas; si cambia una pieza, sube el número del archivo (`-1.bin`) y el de la bodega. `aclararLu` empareja la sombra: sin eso el motor perdía renglones enteros en fotos.
 - **Voces en seis idiomas (1.27.0):** `lecturas.js` y `garganta.js`, iguales en Like Music. `estadoG(idioma)` dice si están bajadas; `S.ajustes.voz` guarda una por idioma. Las 27 fases de `docs/FASES.md` están hechas; falta probar en aparatos reales.
 - **Las voces de la casa (1.6.0)** se bajan de la página de Like Music (`Like-Music/voces/`), una vez y con huella comprobada: así las dos apps usan los mismos archivos. `garganta.js`, `fonemas.js`, `obertura.js`, `compania.js` y `hermana.js` son iguales en los dos repositorios: se cambian en uno y se copian al otro.

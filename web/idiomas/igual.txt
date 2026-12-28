@@ -486,3 +486,23 @@ EncodedByteAlign
 BlackIs1
 Columns
 Rows
+entonces cuando luego después pero así aunque mientras también ya aquí allí ahí ahora ese esa este esta esto eso nadie alguien todo toda todos cada otro otra otros al del nunca siempre quizás tal vez then when after but so while also here there this that these those nobody someone every another now never perhaps he she it i they we you the el la los las un una dios señor señora god sir madam enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre lunes martes miércoles jueves viernes sábado domingo monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december usted ustedes capítulo chapter parte spanish french english american german italian españa christmas navidad sí no yo tú él ella ellos mi tu su qué quién cómo cuándo dónde por para con sin pues bueno bien vaya vamos mira miren oh ah ay hola adiós claro acaso well yes come look oui non alors eh bien mon ma mes mein meine herr
+Madrid Toledo Sevilla Barcelona Zaragoza Salamanca Cádiz París Paris Londres London Roma Rome Venecia Venice Venezia Florencia Firenze Nápoles Napoli Milano Berlin Berlín Viena Wien Vienna Moscú Moscow Petersburgo Lisboa Lisbon Coimbra Amsterdam Rouen Marseille Lyon Bruselas América America Amérique Europa Europe Asia África Africa Francia France Inglaterra England Alemania Germany Deutschland Italia Italy Italie Portugal Rusia Russia México Bogotá Medellín Cartagena Popayán Caracas Lima Quito Santiago Habana Cuba Colombia Perú Chile Argentina Brasil Hermandad Biblia Evangelio Providencia
+tenia|tiene|llevaba|lleva|usaba|usa|lucia|con|traia|se puso|puso|calo|acaricio|meso|quito
+had|has|wore|wears|wearing|with|in|put on|took off|stroked|pulled
+elderly|aged|old man|old woman|old lady|old gentleman
+little|young master
+aveva|ha|portava|porta|con|si mise|si tolse
+tenia|te|portava|porta|duia|amb|es va posar
+{0}{1}{2}(?:,? [a-z]+){0,3},? (?:{3}) {4}(?:{5}){6}(?! (?:de|of|von|van|di|d) )|{7}(?:{8}) (?:de|del|of|do|da|di|von|van) (?:don |dona |the |la |el )?{9}{10}|{11}{12}['’]s (?:[a-z]+ ){0,2}(?:{13}){14}
+|{0}{1},? (?:el|la|un|una|the|a|an|o|le|un|une|il|der|die|ein|eine|de|een|en) (?:[a-z]+ )?(?:{2}){3}
+{0}(?:{1}) (?:don |dona |mr\.? |mrs\.? )?{2}{3}{4}
+{0}(?:{1}),? (?:de nombre |llamado |llamada |named |called |nomme |nommee |chiamato |namens |que se llamaba )?{2}{3}|{4}{5},? (?:el|la|un|una|su|the|a|an|his|her|le|un|une|son|il|der|die|ein|sein|de|een|zijn|o|a|seu|sua) (?:[a-z]+ )?(?:{6}){7}
+was|is|had(?= (?:a|an|the|no|his|her)(?![a-z]))|seemed|looked like|wore
+(?:^|[,;.] |^[¡¿«“"(])(?:(?:y|e|and|et|und|en|i|el|la|los|the|don|dona|senor|senora|mr\.|mrs\.|miss|lord|lady|monsieur|madame|herr|frau) ){0,2}(?:{0})(?:,[^,.;]{3,60},)? (?:{1}) (?!que |quien |to |not |no |[a-z]+(?:ndo|ado|ido|ada|ida|ing|ed|ato|ito|endo|ant)(?![a-z]))
+perfil {0}
+translate(97 3) scale(-.94 .94)
+translate(3 3) scale(.94)
+translate(9 17) scale(.8)
+translate(5.5 13) scale(.87)
+translate(100 0) scale(-1 1) 
