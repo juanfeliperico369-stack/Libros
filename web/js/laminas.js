@@ -9,8 +9,8 @@ const GUSTO = { mar: [0, 9, 6], lluvia: [9, 4, 3, 6], bosque: [1, 6, 8], ciudad:
 export const tintasDe = (semilla, tema = '') => { const g = GUSTO[tema] || GUSTO['']; return TINTAS[g[huella(`${semilla}·`) % g.length]]; };
 const f = (n) => +n.toFixed(1); const TAU = Math.PI * 2;
 /** Un tajo de gubia: entra fino, se ensancha y sale fino. */
-const tajo = (x1, y1, x2, y2, g) => { const d = Math.hypot(x2 - x1, y2 - y1) || 1; const nx = (-(y2 - y1) / d) * g; const ny = ((x2 - x1) / d) * g; const mx = (x1 + x2) / 2; const my = (y1 + y2) / 2; return `M${f(x1)} ${f(y1)}Q${f(mx + nx)} ${f(my + ny)} ${f(x2)} ${f(y2)}Q${f(mx - nx)} ${f(my - ny)} ${f(x1)} ${f(y1)}z`; };
-const pinta = (d, c, mas = '') => (d ? `<path d="${d}" fill="${c}"${mas}/>` : ''); const caja = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}z`; const disco = (x, y, r) => `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(r * 2)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-r * 2)} 0z`;
+export const tajo = (x1, y1, x2, y2, g) => { const d = Math.hypot(x2 - x1, y2 - y1) || 1; const nx = (-(y2 - y1) / d) * g; const ny = ((x2 - x1) / d) * g; const mx = (x1 + x2) / 2; const my = (y1 + y2) / 2; return `M${f(x1)} ${f(y1)}Q${f(mx + nx)} ${f(my + ny)} ${f(x2)} ${f(y2)}Q${f(mx - nx)} ${f(my - ny)} ${f(x1)} ${f(y1)}z`; };
+export const pinta = (d, c, mas = '') => (d ? `<path d="${d}" fill="${c}"${mas}/>` : ''); export const caja = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}z`; export const disco = (x, y, r) => `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(r * 2)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-r * 2)} 0z`;
 /** Rayos tallados alrededor de un astro. */
 const rayos = (az, x, y, r, R, n, g) => { let d = ''; for (let i = 0; i < n; i++) { const a = (i / n) * TAU + az() * 0.05; let q = r + az() * 2; while (q < R) { const l = 5 + az() * 13; d += tajo(x + Math.cos(a) * q, y + Math.sin(a) * q, x + Math.cos(a) * (q + l), y + Math.sin(a) * (q + l), g * (0.6 + (q / R) * 1.1)); q += l + 1.5 + az() * 3; } } return d; };
 /** Surcos concéntricos: el cielo alrededor de la luna. */

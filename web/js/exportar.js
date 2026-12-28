@@ -2,6 +2,7 @@
 import { esc, llano } from './base.js';
 import { zipDe } from './zip.js';
 import { LISTA_R, comoRef, enTextoR, personasR } from './referencias.js';
+import { quienEsG } from './elenco.js';
 import { deTipo, fichaT, fuenteT, parrafosO, tapar, tituloO } from './obra.js';
 
 const TIENE_CITA = /\([^()]{0,160}?\b(?:1[4-9]|20)\d\d[a-z]?[^()]{0,80}\)|\[\d{1,3}(?:\s?[,–-]\s?\d{1,3})*\]/;
@@ -42,3 +43,14 @@ export function aWord(d) {
     ['word/styles.xml', `${X}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:lang w:val="${d.lg}"/></w:rPr></w:rPrDefault></w:docDefaults>${estilo('Normal', 'Normal', '<w:spacing w:after="160" w:line="360" w:lineRule="auto"/>', '')}${estilo('Title', 'Title', '<w:spacing w:before="600" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>', '<w:b/><w:sz w:val="40"/>', '<w:next w:val="Normal"/>')}${estilo('Subtitle', 'Subtitle', '<w:spacing w:after="480"/><w:jc w:val="center"/>', '')}${estilo('Heading1', 'heading 1', '<w:keepNext/><w:spacing w:before="480" w:after="160"/><w:outlineLvl w:val="0"/>', '<w:b/><w:sz w:val="28"/>', '<w:next w:val="Normal"/>')}${estilo('Quote', 'Quote', '<w:ind w:left="567" w:right="567"/>', '<w:i/>')}${estilo('Bibliography', 'Bibliography', '<w:ind w:left="720" w:hanging="720"/>', '')}</w:styles>`],
     ['docProps/core.xml', `${X}<cp:coreProperties xmlns:cp="${O}/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${e(d.ti)}</dc:title><dc:creator>${e(d.au)}</dc:creator><dc:language>${d.lg}</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`]], `${RW}.document`);
 }
+
+// ---- Historias ----
+/** Un guion en Fountain: el formato de texto que abren Highland, Final Draft, Fade In y WriterDuet. */
+export function aFountain(o) {
+  const d = documentoO(o); const l = [`Title: ${d.ti}`, ...(d.au ? [`Author: ${d.au}`] : []), '']; d.partes.forEach((a, i) => { const t = a.t || String(i + 1); l.push('', /^(?:INT|EXT|EST|INT\.?\/EXT|I\/E)[. ]/i.test(t) ? t.toUpperCase() : `.${t.toUpperCase()}`, ''); for (const x of a.ps) for (const y of x.split('\n').filter((z) => z.trim())) { const q = quienEsG(y, o.e); if (!q) { l.push(y === y.toUpperCase() && /\p{L}/u.test(y) ? `!${y}` : y, ''); continue; } const par = y.slice(0, q.d).match(/\(([^)]*)\)/)?.[1]; l.push(q.n.toUpperCase(), ...(par ? [`(${par})`] : []), y.slice(q.d).trim() || '…', ''); } }); return `${l.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+/** Una letra en texto limpio, con sus partes entre corchetes, como las leen las apps de música. */
+export const aLetra = (o) => { const d = documentoO(o); return `${[d.ti, d.au].filter(Boolean).join('\n')}\n\n${d.partes.map((a) => [a.t && `[${a.t}]`, a.ps.join('\n\n')].filter(Boolean).join('\n')).join('\n\n')}\n`; };
+const AIRE_IA = { drama: 'Drama', misterio: 'Misterio', terror: 'Terror', romance: 'Romance', comedia: 'Comedia', aventura: 'Aventura', fantasia: 'Fantasía', 'ciencia-ficcion': 'Ciencia ficción', crimen: 'Crimen', historico: 'Histórico' };
+/** El paquete que recibe Industry Art en «Usar material». Allá caben 60 letras de título, 10 nombres y 40 letras por nombre. */
+export const aIndustria = (o) => JSON.stringify({ tipo: 'paquete-industry-art', v: 1, materiales: [{ tit: tituloO(o).slice(0, 60), gen: [AIRE_IA[o.h.ai] || 'Drama'], pers: o.e.map((p) => p.n.trim().slice(0, 40)).filter(Boolean).slice(0, 10) }] });

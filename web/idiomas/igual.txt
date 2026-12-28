@@ -146,3 +146,14 @@ BibTeX
 DOI
 placeholder="{0}"
 :scope > textarea
+g{0}{1}
+r{0}
+ tintes-e
+ca{0}
+Fountain
+italic 500 40px "LB Libro"
+italic 500 42px "LB Libro",serif
+x{0}
+ cuerpos-e
+{0} cm · {1}′ {2}″
+{0} cm

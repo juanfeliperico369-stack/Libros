@@ -51,3 +51,6 @@
   - Una prueba encontró que un nombre tapado seguía saliendo en la bibliografía y en la cita entre paréntesis («Díaz, 2020»). `fuTapada` lo tapa al derecho y al revés, en todas las salidas y en el nombre del archivo.
   - Los hilos entre dos fichas de la misma columna quedaban escondidos detrás: ahora se curvan hacia un lado.
   - Poco citado no quiere decir malo ni bueno. OpenAlex sí dice cuáles trabajos retiró la revista, y la app lo avisa.
+- **28-dic-2026 · 1.19.0.** Fase 16, primera parte: el taller de escribir. Chispas, seis formatos, historia con su curva, personajes con cara, cuerpo, altura y voz, versos medidos y salida a Fountain, letra e Industry Art, en nueve idiomas. 70 pruebas.
+  - Los ids de la fábrica son los nombres de Industry Art sin tildes y con guiones: así las dos apps hablan de lo mismo.
+  - Una prueba mostró que «Rosa» y «Rosario» no se marcaban como parecidos: ahora sí, cuando un nombre empieza por el otro.

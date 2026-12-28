@@ -24,8 +24,8 @@ const vozDe = (l) => { const id = S.ajustes.voz[l]; const v = vocesDe(l); return
 const vozPara = (p) => (S.ajustes.actuar && p.v && V.voces.find((x) => x.id === p.v)) || vozDe(p.l);
 /** Con qué voz de la casa se dice un pedazo, o null si le toca a una del equipo. Orden: la que la persona le puso al personaje, la del reparto y la del narrador. */
 function recetaDePedazo(p) {
-  const narra = vozDe(p.l)?.propia || (ES_ANDROID ? 'faro' : ''); const con = (cual, t) => recetaPara(cual, t, medidaDe(cual)); const t = ajuste(p).tono; if (!S.ajustes.actuar || !p.q) return narra ? con(narra, t) : null; const suya = p.v && vocesDe(p.l).find((x) => x.id === p.v); const solo = Math.max(0.5, Math.min(1.8, S.ajustes.tono * (p.tonoR || 1)));
-  if (suya?.propia) return con(suya.propia, solo); if (suya && !ES_ANDROID) return null; if (narra && !suya && S.ajustes.reparto && p.papel) return haciendoDe(recetaDe(p.papel), solo); return narra ? con(narra, t) : null;
+  const narra = vozDe(p.l)?.propia || (ES_ANDROID ? 'faro' : ''); const con = (cual, t) => recetaPara(cual, t, medidaDe(cual)); const t = ajuste(p).tono; if ((!S.ajustes.actuar && !p.suyo) || !p.q) return narra ? con(narra, t) : null; const suya = p.v && vocesDe(p.l).find((x) => x.id === p.v); const solo = Math.max(0.5, Math.min(1.8, S.ajustes.tono * (p.tonoR || 1)));
+  if (suya?.propia) return con(suya.propia, solo); if (suya && !ES_ANDROID) return null; if (narra && !suya && (S.ajustes.reparto || p.suyo) && p.papel) return haciendoDe(recetaDe(p.papel), solo); return narra ? con(narra, t) : null;
 }
 /** ¿Lee una voz de la casa? Entonces habla la página, también en Android; el servicio solo la acompaña para que siga con la pantalla apagada. */
 const conPropia = () => { const p = V.cola[V.i] || V.cola[0]; return !!p && !!vozDe(p.l)?.propia; };

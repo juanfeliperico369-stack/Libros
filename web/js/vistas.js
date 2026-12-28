@@ -133,6 +133,8 @@ export const FUNCIONES_L = [
   ['sigue', 'Que la hoja pase sola', 'A tu ritmo, sin tocar la pantalla', '@pasa-sola', 'automático automática manos libres teleprompter solo desplazar scroll avanzar', 1],
   ['mano', 'Modo fácil', 'Una pantalla con botones enormes', '#/facil', 'mayores abuelos simple grande sencillo accesibilidad'],
   ['compartir', 'Seguir en otra pantalla', 'El libro y tu lugar pasan por el wifi', '@pasar', 'tele tablet computador enviar mandar pasar', 1],
+  ['taller', 'Taller para escribir', 'Cuentos, novelas, guiones, teatro, poemas y canciones, desde la primera chispa', '#/taller/escribir', 'escribir escritor escritora cuento novela guion teatro poema poesía canción letra historia idea inspiración bloqueo fountain'],
+  ['dado', 'Crear personajes', 'Con su cara, su altura, su voz, lo que quieren y lo que callan. Está dentro de cada obra', '#/taller/escribir', 'personaje personajes crear avatar retrato elenco nombre carácter piel cabello altura cuerpo ropa industry art'],
   ['taller', 'Taller para investigar', 'De una pregunta a un trabajo terminado, con sus fuentes', '#/taller', 'investigar investigación tesis ensayo artículo monografía escribir trabajo universidad bibliografía apa icontec word mesa'],
   ['buscar', 'Lo poco conocido', 'Estudios, libros viejos y papeles que casi nadie ha abierto', '#/taller/sala', 'investigaciones estudios fuentes archivo revistas raro curioso desconocido openalex'],
   ['citas', 'Tus citas', 'Lo que subrayaste, para compartir o llevar', '#/citas', 'subrayados notas frases resaltado marcador'],
