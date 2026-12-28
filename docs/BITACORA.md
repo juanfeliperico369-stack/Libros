@@ -82,3 +82,7 @@
   - El teléfono pide la página sin cookies, solo por https y nunca a direcciones de la red de la casa.
 - **28-dic-2026 · 1.25.0.** El puente para cantar: `letraP` y `pu-canta` en `publica.js`. La letra viaja apretada dentro del enlace (`#/cantar/<letras>` en Like Music); en Android, el puente entre las dos apps acepta hasta 60.000 letras.
   - `jerga.js` y `traductor.js` ahora son idénticos en las dos apps: `dudosa` y `deHoy` pasaron a llamarse `dudosaT` y `deHoyT`.
+- **28-dic-2026 · 1.26.0.** «Aprender» (fase 24): leer, idiomas, pronunciar, Braille, señas, código y pedir bien. 115 pruebas.
+  - El Python es propio (`serpiente.js`), un generador que avanza línea por línea: por eso se puede ver paso a paso y cortar lo que no termina. Se comparó con CPython en los programas de la prueba.
+  - Las páginas web de la persona corren en un `iframe` con `sandbox="allow-scripts"`: no ven sus libros ni sus notas.
+  - Lo aprendido vive en `S.ajustes` y viaja en la copia: cada llave nueva tiene que estar en `AJUSTES_BASE` o la copia la bota.

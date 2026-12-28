@@ -32,6 +32,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -64,7 +65,7 @@ import org.json.JSONObject;
 /** La pantalla: muestra la web empacada en la app y le presta lo que un navegador no puede hacer. */
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    private static final int PIDE_ARCHIVO = 1, PIDE_AVISOS = 2;
+    private static final int PIDE_ARCHIVO = 1, PIDE_AVISOS = 2, PIDE_ECO = 4;
     private static final long PANTALLA = 10 * 60 * 1000L;
     private static WeakReference<MainActivity> visible = new WeakReference<>(null);
 
@@ -140,7 +141,7 @@ public final class MainActivity extends Activity {
     private void decirFuera() { if (lista) try { emitir("fuera", new JSONObject().put("si", otraSuena)); } catch (JSONException e) { throw new IllegalStateException(e); } }
     @Override protected void onResume() { super.onResume(); visible = new WeakReference<>(this); mirarFuera(); web.onResume(); if (lista) Narrador.voces(this); encender(); }
     @Override protected void onStop() { super.onStop(); seFue = SystemClock.elapsedRealtime(); cerrarPuerta(); vecinos.parar(); if (oidor != null) oidor.parar(); }
-    @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) { super.onRequestPermissionsResult(q, p, r); if (q == Oidor.PIDE_MICRO && oidor != null) oidor.permiso(r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED); }
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) { super.onRequestPermissionsResult(q, p, r); if (q == PIDE_ECO && microfono != null) { PermissionRequest m = microfono; microfono = null; if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) m.grant(m.getResources()); else m.deny(); } if (q == Oidor.PIDE_MICRO && oidor != null) oidor.permiso(r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED); }
     @Override protected void onDestroy() { cerrarPuerta(); if (aparatos != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).unregisterAudioDeviceCallback(aparatos); if (visible.get() == this) visible.clear(); marco.removeView(web); web.destroy(); web = null; super.onDestroy(); }
     /** Desde Android 16 el botón atrás ya no pasa por onBackPressed: llega por el despachador (API 33 en adelante). */
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { atras(); }
@@ -238,7 +239,15 @@ public final class MainActivity extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (HOST.equals(r.getUrl().getHost()) || !r.isForMainFrame()) return false; if ("https".equals(r.getUrl().getScheme())) abrir(new Intent(Intent.ACTION_VIEW, r.getUrl())); return true; }
     }
     private static byte[] todo(InputStream in) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[65536]; for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n); return o.toByteArray(); }
+    private PermissionRequest microfono;
     private final class Cromo extends WebChromeClient {
+        /** Solo el micrófono y solo para la propia app: es para oírse al aprender a pronunciar. */
+        @Override public void onPermissionRequest(PermissionRequest r) {
+            String[] q = r.getResources(); if (!HOST.equals(r.getOrigin().getHost()) || q.length != 1 || !PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(q[0])) { r.deny(); return; }
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { r.grant(q); return; }
+            if (microfono != null) microfono.deny(); microfono = r; requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, PIDE_ECO);
+        }
+        @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (microfono == r) microfono = null; }
         @SuppressWarnings("deprecation") @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
             if (eleccion != null) eleccion.onReceiveValue(null); eleccion = c; Intent x = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             try { startActivityForResult(x, PIDE_ARCHIVO); return true; } catch (ActivityNotFoundException e) { eleccion = null; return false; }

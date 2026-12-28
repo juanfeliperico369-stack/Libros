@@ -1,4 +1,4 @@
-# Relevo de Like Book (28-dic-2026, versión 1.25.0)
+# Relevo de Like Book (28-dic-2026, versión 1.26.0)
 
 ## Prompt para quien sigue
 > Sigues el desarrollo de **Like Book** (repositorio `Libros`), la app de lectura de Infinite Tree, hermana de Like Music. Lee `docs/PLAN-VIVO.md` y la skill `libros-desarrollo`. Trabaja en rama, comprueba con `npm run -s construir && npm run -s prueba`, documenta y entrega una versión completa, nunca una demo a medias.
@@ -27,6 +27,7 @@
 | Lector por hojas, de corrido y una frase | ✅ |
 | Grabados, luz y sonido por lugar | ✅ |
 | Narrador (web y Android) | ✅ en web con voz simulada · ⏳ en celular |
+| «Aprender»: leer, idiomas, pronunciar, Braille, señas, código y pedir | ✅ en Chromium · ⏳ con personas y en celular |
 | Citas, notas, tarjetas, búsqueda, estadísticas, copia | ✅ |
 | Corregir lugares y personajes, voz por personaje, notas al pie, tablas | ✅ 1.1.0 |
 | TV, modo «En grande», recibir por wifi, otros formatos | ✅ 1.2.0; ⏳ sin probar en una TV |
