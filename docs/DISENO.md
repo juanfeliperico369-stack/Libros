@@ -50,4 +50,4 @@ Estéticas y letras propias, escenas, idiomas, buscador que perdona errores, `ca
 - Al leer en silencio también trabajan zonas del cerebro que oyen voces: la «voz interior» se ha medido.
 
 ## Decide el autor
-Nombre; si se cobra igual que Like Music (sin anuncios, pago único); y si algún día se pagan voces de estudio.
+Nombre; ~~si se cobra~~ (28-dic: siempre gratis); y si algún día se pagan voces de estudio.

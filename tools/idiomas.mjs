@@ -73,7 +73,7 @@ export function recorrer(trozos, unidad) {
 }
 
 /** Archivos sin textos para la persona: reglas, dibujos y tablas. Lo que se lee de ellos (de qué va cada libro, la jerga) está en nombres.json. */
-export const SIN_TEXTO = new Set(['catalogo', 'jerga', 'fonemas', 'laminas', 'iconos', 'marca', 'parejas', 'musica', 'hermana', 'ambiente', 'mando', 'referencias', 'exportar', 'retrato', 'figura', 'verso', 'testigos', 'signos']);
+export const SIN_TEXTO = new Set(['catalogo', 'jerga', 'acento', 'fonemas', 'laminas', 'iconos', 'marca', 'parejas', 'musica', 'hermana', 'ambiente', 'mando', 'referencias', 'exportar', 'retrato', 'figura', 'verso', 'testigos', 'signos']);
 const leer = (r) => readFileSync(new URL(r, raiz), 'utf8');
 /** Lista de textos de un archivo, en orden y sin repetir. */
 export function textos(codigo) { const l = new Set(); recorrer(trocear(codigo), (t) => { l.add(t); return null; }); return [...l]; }
