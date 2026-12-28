@@ -23,6 +23,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Base64;
 import android.view.KeyEvent;
@@ -65,7 +66,7 @@ import org.json.JSONObject;
 /** La pantalla: muestra la web empacada en la app y le presta lo que un navegador no puede hacer. */
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    private static final int PIDE_ARCHIVO = 1, PIDE_AVISOS = 2, PIDE_ECO = 4;
+    private static final int PIDE_ARCHIVO = 1, PIDE_AVISOS = 2, PIDE_ECO = 4, PIDE_FOTO = 8;
     private static final long PANTALLA = 10 * 60 * 1000L;
     private static WeakReference<MainActivity> visible = new WeakReference<>(null);
 
@@ -121,6 +122,7 @@ public final class MainActivity extends Activity {
         if (x == null || (x.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return; Object o = null;
         // Desde Like Music: un libro que se siente como la canción, o volver al que se estaba leyendo. No se acepta nada más.
         if (Intent.ACTION_VIEW.equals(x.getAction()) && x.getData() != null && "likebook".equals(x.getData().getScheme())) { String a = x.getDataString().substring("likebook://".length()); if (a.matches("taller|(leer|libro|asi)(/[\\w-]{1,80}){1,2}")) { destinoH = a; entregar(); } return; }
+        if (Intent.ACTION_SEND_MULTIPLE.equals(x.getAction())) { List<Uri> l = x.getParcelableArrayListExtra(Intent.EXTRA_STREAM); if (l != null) synchronized (entradas) { for (Uri u : l) if (u != null && "content".equals(u.getScheme()) && entradas.size() < 600) entradas.add(u); } entregar(); return; }
         if (Intent.ACTION_VIEW.equals(x.getAction())) o = x.getData();
         else if (Intent.ACTION_SEND.equals(x.getAction())) { o = x.getParcelableExtra(Intent.EXTRA_STREAM); if (o == null && x.getCharSequenceExtra(Intent.EXTRA_TEXT) != null) o = x.getCharSequenceExtra(Intent.EXTRA_TEXT).toString(); }
         if (o == null || o instanceof Uri && !"content".equals(((Uri) o).getScheme())) return; synchronized (entradas) { entradas.add(o); } entregar();
@@ -239,7 +241,7 @@ public final class MainActivity extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (HOST.equals(r.getUrl().getHost()) || !r.isForMainFrame()) return false; if ("https".equals(r.getUrl().getScheme())) abrir(new Intent(Intent.ACTION_VIEW, r.getUrl())); return true; }
     }
     private static byte[] todo(InputStream in) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[65536]; for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n); return o.toByteArray(); }
-    private PermissionRequest microfono;
+    private PermissionRequest microfono; private File foto;
     private final class Cromo extends WebChromeClient {
         /** Solo el micrófono y solo para la propia app: es para oírse al aprender a pronunciar. */
         @Override public void onPermissionRequest(PermissionRequest r) {
@@ -249,13 +251,17 @@ public final class MainActivity extends Activity {
         }
         @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (microfono == r) microfono = null; }
         @SuppressWarnings("deprecation") @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
-            if (eleccion != null) eleccion.onReceiveValue(null); eleccion = c; Intent x = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            if (eleccion != null) eleccion.onReceiveValue(null); eleccion = c;
+            // La cámara del celular toma la foto y la deja en un archivo nuestro: así no hay que pedir permiso de cámara ni de ver las fotos.
+            if (p.isCaptureEnabled()) try { foto = Compartidos.nuevaFoto(MainActivity.this); Uri u = Compartidos.de(MainActivity.this, foto); Intent y = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, u).addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION); y.setClipData(ClipData.newRawUri(null, u)); startActivityForResult(y, PIDE_FOTO); return true; } catch (ActivityNotFoundException | SecurityException | IOException e) { foto = null; }
+            Intent x = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             try { startActivityForResult(x, PIDE_ARCHIVO); return true; } catch (ActivityNotFoundException e) { eleccion = null; return false; }
         }
     }
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int q, int r, Intent d) {
-        if (q != PIDE_ARCHIVO || eleccion == null) return; List<Uri> l = new ArrayList<>();
+        if ((q != PIDE_ARCHIVO && q != PIDE_FOTO) || eleccion == null) return; List<Uri> l = new ArrayList<>();
+        if (q == PIDE_FOTO) { if (r == RESULT_OK && foto != null && foto.length() > 0) l.add(Compartidos.de(this, foto)); foto = null; } else
         if (r == RESULT_OK && d != null) { ClipData c = d.getClipData(); if (c != null) for (int j = 0; j < c.getItemCount(); j++) l.add(c.getItemAt(j).getUri()); else if (d.getData() != null) l.add(d.getData()); }
         eleccion.onReceiveValue(l.isEmpty() ? null : l.toArray(new Uri[0])); eleccion = null;
     }

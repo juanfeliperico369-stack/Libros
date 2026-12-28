@@ -2,7 +2,7 @@
 Estados: ✅ hecho · 🔄 en proceso · ⏳ pendiente · ⏹ descartado
 
 ## 1.0 · Tu libro, preparado
-- ✅ Abrir EPUB, PDF con texto, Word, HTML y texto, con mensajes claros para los que no se pueden (con candado, escaneados, Kindle, Word antiguo)
+- ✅ Abrir EPUB, PDF con texto, Word, HTML y texto, con mensajes claros para los que no se pueden (con candado, Kindle, Word antiguo)
 - ✅ Estante de lomos y de carátulas; carátula tallada para el libro que no trae
 - ✅ Lector: hojas (dos en pantalla ancha), de corrido y una frase; letra, papel, espacio, ancho, renglón guía
 - ✅ Grabado de su lugar al abrir cada capítulo; luz del lugar
@@ -123,7 +123,7 @@ Pedidos del autor (27-dic): herramientas para quienes escriben con Industry Art 
 - ✅ 1.19.0 · **«¿Qué haría si…?»:** situaciones para conocerlos; la respuesta se lleva al texto
 - ✅ 1.19.0 · **Mientras se escribe:** las caras a la mano, quién habla en teatro y guion, y sílabas y rima al lado de cada verso en español
 - ✅ 1.19.0 · **Oírla con cada voz,** y sacarla en Word, EPUB, página web, Markdown, Fountain, letra o paquete para Industry Art
-- ⏳ 1.20 · Huecos de la historia, mapa vivo, línea de tiempo, corrección que enseña, referencias, cómic y manga, y fichas con imagen y sonido
+- ✅ Cómic y manga (1.21.0), referencias y contexto (1.23.0) · ⏳ Huecos de la historia, mapa vivo, línea de tiempo y fichas con imagen y sonido
 - ⏳ Contar sílabas en otras lenguas: hoy solo en español, porque las reglas cambian en cada una
 
 ## 1.18 · El taller, puerta de investigar (fase 15)
@@ -223,7 +223,7 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 - ⏳ Leer la letra o la historia de una canción como si fuera un libro
 
 ## 1.3 · Documentos
-- ⏳ PDF escaneado (leer las letras de una foto), PDF de dos columnas difíciles
+- ✅ 1.28.0 · PDF escaneado y fotos de páginas (fase 27) · ⏳ PDF con letras en dos columnas difíciles
 - ✅ 1.4.0 · Llevarse las citas en un archivo de texto, por libro y capítulo
 - ⏳ Estudiar: resumir a mano
 
@@ -234,6 +234,19 @@ Pedido del autor (27-dic): más idiomas y traducciones, libros públicos por pa�
 ## 1.25 · El puente para cantar
 - ✅ «Cantarla en Like Music»: una canción o un poema del taller pasa con sus estrofas y su coro, sin copiar ni pegar; allá sale sobre un ritmo, una canción o a capela, y se graba
 - ✅ En Infinite Tree, una canción dice quién hizo la letra y la música, quién más la grabó y qué ediciones tiene
+
+## 1.28 · Leer lo que está en papel (fase 27)
+Libertad creativa sobre un pendiente de la 1.3: un PDF escaneado ya no se rechaza, se lee.
+| Qué | Estado | Dónde |
+|---|---|---|
+| Fotos de páginas y PDF escaneados se vuelven libro, sin internet después de bajar el lector una vez (3 a 4 MB) | ✅ | `lupa.js` (el motor), `escaneado.js` (la pantalla `#/papel`) |
+| Los seis tipos de imagen que traen los PDF escaneados: JPEG, JPEG 2000, fax, JBIG2, sin pérdida y máscaras; y páginas giradas | ✅ | `fotoDe` en `pdf.js`, `hojaPdfLu` |
+| Sombras, hoja torcida, foto de lado, dos columnas y otro idioma: se arregla solo | ✅ | `aclararLu`, `leerHojaLu`, `lineasDe` |
+| Pausar, cerrar la app y seguir; hacer el libro con lo leído | ✅ | tienda `varios`, llaves `lupa…` |
+| Los dibujos y las páginas borrosas quedan con su foto adentro del libro | ✅ | `deHojasFo` |
+| Tomar la foto desde la app y recibir varias desde la galería (Android) | ✅ compila · ⏳ en celular | `MainActivity.java`, `Compartidos.java` |
+| Letra a mano | ⏹ por ahora: no hay un modelo libre y liviano que lo haga bien en español | |
+| Francés: hay frases de «tu» y de «vous» mezcladas en los menús | ⏳ unificar | `web/idiomas/fr.json` |
 
 ## 1.27 · Voces en más idiomas y rendimiento (fases 25 y 26)
 | Pedido | Estado | Dónde |

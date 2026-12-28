@@ -472,4 +472,17 @@ que estilo contexto limites salida
 que quien datos pasos limites comprobar
 que piezas datos pasos limites comprobar
 que quien pasos ejemplo limites salida
-
+Tesseract
+pdf.js
+Jbig2Image
+JpxImage
+Indexed
+CalRGB
+Lab
+DeviceN
+Separation
+EndOfLine
+EncodedByteAlign
+BlackIs1
+Columns
+Rows
