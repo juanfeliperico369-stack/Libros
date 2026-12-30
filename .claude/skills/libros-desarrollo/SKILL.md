@@ -80,3 +80,9 @@ Están en `docs/RELEVO.md`. La primera: mientras se lee no se mueve nada.
 - **1.24:** `limpia.js` (puro: `aLimpio`, `deMhtml`, `esPagina`, `deJats`; la marca `<!--likebook https://…-->` lleva la dirección) → `deweb.js` (`#/traer`, botón del navegador, orden `pagina` de Android). Modos de `raices.js`: `papel`, `tesis`, `dibujo`, `margen`; las puertas de afuera van en `SIGUE_EN`. Los sitios que no dejan sacar sus obras van en `CASA_PROPIA` y solo se enlazan.
 - **1.25:** `publica.js` manda una letra a Like Music (`letraP`, `aprieta` → `abrirHermana('cantar/…')`). `jerga.js`, `traductor.js`, `arbol.js` y `raices.js` son idénticos en Like Music: se copian tal cual, con nombres que no choquen en ninguna de las dos.
 - **1.26 · Aprender:** `laminario.js` (datos: palabras con dibujo, orden de letras, pares), `letrado.js`, `braille.js`, `serpiente.js` y `retos.js` son puros y tienen prueba. Las pantallas: `aprender.js` (`#/aprender/…`), `codigo.js`, `guion.js`. Una función de Python nueva va en `serpiente.js` con su prueba contra CPython; un error nuevo, en `explicaC` de `codigo.js`; un reto nuevo, en `RETOS_C` y su explicación en `codigo.js`. El armador no ve `export function*`: se exporta un envoltorio.
+
+## PDF de varias columnas
+`tramosP` junta lo de una misma altura, `canales` dice dónde empieza cada columna y `renglones` arma el orden. Si el archivo casi no salta de columna, manda su orden. Un renglón con `col` viene de una hoja de columnas: solo ahí `aParrafos` aparta notas y rótulos.
+
+## La página oficial
+`web/oficial/pagina.html` y `oficial.js`; las junta `tools/oficial.mjs` en `dist/oficial/` con las letras y `base.js`, `marca.js`, `laminas.js` de la app. Sus nombres terminan en `_` o en `_O` para no chocar con los de la app. Todo texto nuevo va en español y en inglés (`data-en`).
