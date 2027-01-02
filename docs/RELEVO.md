@@ -1,5 +1,7 @@
 # Relevo de Like Book (28-dic-2026, versión 1.31.0)
 
+> **Cierre de la IA de apoyo (2-ene-2027):** lo hecho, lo que falta y lo que hay que verificar está en [`ENTREGA-IA-DE-APOYO-2027-01-02.md`](ENTREGA-IA-DE-APOYO-2027-01-02.md).
+
 > **Expediente (28-dic):** los diecisiete documentos están en `docs/expediente/`; los de negocio y derechos, en `privado/`, que no se sube. La página oficial es `web/oficial/` y la arma `tools/oficial.mjs`. **Lo que sigue, en orden:** otra IA audita (`06-PROMPT-DE-AUDITORIA.md`) y deja sus notas en `docs/auditorias/` · se arreglan · se cierra el plan de negocio · se muda lo privado a un repositorio privado.
 
 ## Prompt para quien sigue
